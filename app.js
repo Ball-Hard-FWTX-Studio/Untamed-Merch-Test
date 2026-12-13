@@ -783,7 +783,7 @@
 
 /* ===== v24 MEMBERSHIP DESK + MUSIC + MANAGER'S OFFICE =====
    MUSIC PLAYLIST — KG/Derrick: drop MP3 files into assets/music/ and
-   uncomment / add one line per song below. Strait Up track 1 + Swagged Up track 2 + 4eva Doin' This track 3 + Ain't Done Yet track 4 + Big Bad Actor 2.0 track 5 (v35),
+   uncomment / add one line per song below. Strait Up track 1 + Swagged Up track 2 + 4eva Doin' This track 3 + Ain't Done Yet track 4 + Big Bad Actor 2.0 track 5 + Blazed track 6 (v36),
    and missing files are silent (no errors, shopping never breaks).
    Example:
      { title: 'KG Beat 1', src: 'assets/music/kg-beat-1.mp3' },
@@ -801,6 +801,8 @@ var UNTAMED_PLAYLIST = [
   { title: "Ain't Done Yet (Prod. by Rambo)", src: 'assets/music/aint-done-yet.mp3' },
   /* v35: Big Bad Actor 2.0, balanced -14 LUFS (orig -21.52/-2.95 LOW) */
   { title: 'Big Bad Actor 2.0 (Prod. by Rambo)', src: 'assets/music/big-bad-actor.mp3' },
+  /* v36: Blazed, balanced -14 LUFS (orig -13.92/+0.62 clipping) */
+  { title: 'Blazed (Prod. by Rambo)', src: 'assets/music/blazed.mp3' },
   // { title: 'Track 2', src: 'assets/music/track-2.mp3' },
   // { title: 'Track 3', src: 'assets/music/track-3.mp3' },
 ];
