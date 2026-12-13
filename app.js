@@ -807,12 +807,17 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
   var session=lsGet('untamedSession',!!member); /* logged in right now */
   var guestSeen=lsGet('untamedGuestSeen',false);
   var returnFlow=false,walkTimers=[];
+  /* v29 KG OWNER: persistent owner record, seeded once, survives updates */
+  var OWNER_EMAIL='untamedfitapp@gmail.com';
+  if(!lsGet('untamedOwner',null))lsSet('untamedOwner',{name:'Kevin “KG” Gilliam',email:OWNER_EMAIL,role:'owner',note:'Founder of Untamed Fitness Center — train Untamed. 🦁'});
+  function isOwner(){return !!(session&&member&&(member.role==='owner'||member.email===OWNER_EMAIL));}
+  function withRole(m){if(m&&m.email===OWNER_EMAIL)m.role='owner';return m;}
   var mode='signup';
   function hashPw(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36);}
   function chip(){
     var c=$('memberChip');if(!c)return;
     var on=session&&member;
-    c.textContent=on?('🦁 '+member.name):'👋 Guest';
+    c.textContent=on?(isOwner()?('👑 '+member.name+' · OWNER'):('🦁 '+member.name)):'👋 Guest';
     c.title=on?('Member: '+member.name+' ('+member.email+')'):'Shopping as guest';
   }
   function enterStoreDirect(){
@@ -886,11 +891,11 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
     if(mode==='login'){
       if(!member||member.email!==email)return err('No account with that email on this device yet — sign up, or continue as guest.');
       if(member.pwHash&&member.pwHash!==hashPw(pass))return err('Wrong password for this device account — try again, or continue as guest.');
-      session=true;lsSet('untamedSession',true);
+      session=true;withRole(member);lsSet('untamedMember',member);lsSet('untamedSession',true);
       lsSet('untamedGuestSeen',false);guestSeen=false;chip();renderAccount();
       return handCard(member.name,{returning:true});
     }
-    member={name:name,email:email,pwHash:hashPw(pass),since:new Date().toISOString().slice(0,10)};
+    member=withRole({name:name,email:email,pwHash:hashPw(pass),since:new Date().toISOString().slice(0,10)});
     session=true;lsSet('untamedMember',member);lsSet('untamedSession',true);
     lsSet('untamedGuestSeen',false);guestSeen=false;
     chip();renderAccount();handCard(name);
@@ -1044,9 +1049,13 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
     this.textContent='Aa — '+(f?f.getAttribute('data-tip').replace('Title font: ','').replace(' — tap for next',''):'menu font')+' (tap for next)';
   });
   function renderAccount(){
+    var ow=lsGet('untamedOwner',{})||{};
+    if($('ownerNote'))$('ownerNote').textContent=ow.note||'';
+    if($('ownerEdit'))$('ownerEdit').hidden=!isOwner();
+    if($('ownerWallHint'))$('ownerWallHint').textContent=isOwner()?'👑 You are the owner — this wall is yours to edit.':'🚪 KG holds the door — “Go ahead.” Owner info is read-only.';
     var box=$('officeAccount');if(!box)return;
     if(session&&member){
-      box.innerHTML='<b>🦁 '+member.name+'</b><br>'+member.email+
+      box.innerHTML='<b>'+(isOwner()?'👑 ':'🦁 ')+member.name+(isOwner()?' · OWNER':'')+'</b><br>'+member.email+
         (member.since?'<br><small>Member since '+member.since+' • saved on this device</small>':'')+
         '<button id="acctCard" type="button">🪪 Show my membership card</button>'+
         '<button id="acctLogout" type="button">Log out</button>';
@@ -1064,8 +1073,28 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
       $('acctSignup').addEventListener('click',function(){$('office').hidden=true;showDesk(member?'login':'signup');});
     }
   }
-  $('gearBtn').addEventListener('click',function(){
-    syncThemeUI();syncMusicUI();renderAccount();$('office').hidden=false;
+  var officeCutPlayed=false;
+  function openOffice(){
+    syncThemeUI();syncMusicUI();renderAccount();
+    if(isOwner()&&!officeCutPlayed){
+      officeCutPlayed=true;
+      var cut=$('officeCut'),say=$('officeCutSay');
+      cut.hidden=false;
+      var bg=cut.querySelector('.office-cut-bg');var clone=bg.cloneNode(true);bg.parentNode.replaceChild(clone,bg);
+      say.textContent='🔑 KG unlocks the office door…';
+      var steps=[[1100,'🚪 Owner coming through — door swings open…'],[2200,'🪑 KG takes his seat at the desk. 👑']];
+      steps.forEach(function(st){setTimeout(function(){if(!cut.hidden)say.textContent=st[1];},st[0]);});
+      var done=function(){cut.hidden=true;$('office').hidden=false;};
+      cut.onclick=done;
+      setTimeout(function(){if(!cut.hidden)done();},3400);
+    }else{$('office').hidden=false;}
+  }
+  window.__untamedOpenOffice=openOffice;
+  $('gearBtn').addEventListener('click',openOffice);
+  if($('ownerNoteSave'))$('ownerNoteSave').addEventListener('click',function(){
+    if(!isOwner())return;
+    var ow=lsGet('untamedOwner',{})||{};ow.note=$('ownerNoteInput').value.trim()||ow.note;
+    lsSet('untamedOwner',ow);renderAccount();
   });
   $('officeClose').addEventListener('click',function(){$('office').hidden=true;});
   $('office').addEventListener('click',function(e){if(e.target===$('office'))$('office').hidden=true;});

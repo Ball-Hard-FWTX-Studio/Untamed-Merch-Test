@@ -1,3 +1,9 @@
+# What's Changed — Untamed Merch v29.0.0
+
+- Floating fake phone removed. Real phone lies flat flush on the counter in front of the worker in the entrance scene (glowing green lion screen); tap it / Pick up the phone label opens the phone flow.
+- KG owner office: sign in with untamedfitapp@gmail.com = 👑 OWNER. Owner cutscene (unlock door → sit at desk, tap skip, once per session), owner wall with KG photo/name/gold OWNER tag, owner-only note edit persisted. Guests/members: KG holds the door, owner wall read-only.
+- Everything else kept (61 items, phone OS, login, music, themes, checkout).
+
 # What's Changed — Untamed Merch v28.0.0
 
 - Sidebar list header: small logo next to X/Aa removed; logo now sits right of UNTAMED in the title.

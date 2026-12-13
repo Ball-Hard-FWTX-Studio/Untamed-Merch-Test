@@ -1,4 +1,4 @@
-# Patch Notes v28.0.0 (2026-12-13)
+# Patch Notes v29.0.0 (2026-12-13)
 - PHONE BRANDING ONLY (v25 flow/features kept): branded icons assets/icon-{fit,center,music,merch,browser,photos,settings}.png (real lion logo for Fit; green/black Untamed style for the rest).
 - 4 WALLPAPERS from logo pack: assets/wallpaper-{lion-green,text-black,gym,flame-lion}.jpg; Settings app inside phone picks + persists (localStorage untamedPhoneWallpaper), manager's office still linked inside Settings.
 - UNTAMED MUSIC: renamed/rebranded music page, search+play wraps the video player inside (no outside branding except player itself).

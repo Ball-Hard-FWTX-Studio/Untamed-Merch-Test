@@ -863,3 +863,22 @@ body.door-open .fc-stage{transform:scale(2.2);transform-origin:88% 34%;transitio
 #gtaMenu .font-list-btn{border-style:dashed;color:#fff}
 #gtaMenu .gta-item{font-family:var(--um-list-font,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif)}
 @media(max-width:640px){#gtaMenu .title-logo{width:28px;height:28px}#gtaMenu .font-btn{width:38px}}
+
+/* ===== v29 flat phone in scene (no floating overlay) + KG owner office ===== */
+.counter-phone{display:none!important}
+.fc-phone{left:6%;top:62%;width:17%;height:15%}
+.fc-phone .fc-chip.always{top:-30px}
+.owner-wall{display:flex;gap:13px;align-items:center;background:rgba(0,0,0,.45);border:1.5px solid #d4af37;border-radius:15px;padding:12px;box-shadow:0 0 18px rgba(212,175,55,.35)}
+.owner-wall img{width:76px;height:86px;object-fit:cover;border-radius:12px;border:2px solid #d4af37}
+.owner-wall b{color:#fff;font-size:17px}
+.owner-tag{background:linear-gradient(135deg,#f6d365,#b8860b);color:#201600;font-weight:900;border-radius:99px;padding:3px 10px;font-size:12px;letter-spacing:1px;white-space:nowrap}
+#ownerNote{color:#eafff0;margin:7px 0}
+#ownerEdit input{width:100%;padding:10px;border-radius:10px;border:1px solid #d4af37;background:#020604;color:#fff;margin-bottom:8px}
+#ownerNoteSave{width:100%;padding:10px;border-radius:10px;border:1.5px solid #d4af37;background:#201600;color:#f6d365;font-weight:900;cursor:pointer}
+#officeCut{position:fixed;inset:0;z-index:95;background:#000;overflow:hidden;cursor:pointer}
+#officeCut[hidden]{display:none}
+.office-cut-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:officeCutZoom 3.4s ease both}
+@keyframes officeCutZoom{from{transform:scale(1.18) translateX(-2%)}to{transform:scale(1.02)}}
+.office-cut-door{position:absolute;left:6%;top:34%;font-size:clamp(54px,9vw,120px);filter:drop-shadow(0 10px 24px #000);animation:doorSwing 3.4s ease both;transform-origin:left center}
+@keyframes doorSwing{0%,25%{transform:perspective(500px) rotateY(0)}55%,100%{transform:perspective(500px) rotateY(-72deg);opacity:.25}}
+#officeCutSay{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.85);color:#f6d365;border:1.5px solid #d4af37;border-radius:999px;padding:12px 22px;font-weight:900;box-shadow:0 0 22px rgba(212,175,55,.45)}

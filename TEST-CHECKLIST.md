@@ -1,3 +1,13 @@
+# Test Checklist — Untamed Merch v29.0.0
+
+- [ ] Entrance: no floating phone; flat phone on counter in front of worker, full phone visible
+- [ ] Tap flat phone / Pick up label: grab → POV → phone OS still works
+- [ ] Sign up/log in untamedfitapp@gmail.com: 👑 OWNER chip
+- [ ] Owner tap ⚙️: cutscene unlock → desk, tap skips, then office
+- [ ] Owner wall: KG photo/name/gold OWNER, edit note saves after reload
+- [ ] Guest/member ⚙️: no cutscene, KG holds door note, owner wall read-only
+- [ ] Store 61 items, themes/music/checkout still work
+
 # Test Checklist — Untamed Merch v28.0.0
 
 - [ ] Open store list: logo beside title word (right of UNTAMED), no logo next to X
