@@ -1,5 +1,11 @@
 # Patch Notes
 
+## v20.0.0 (2026-12-13)
+- SETUP PAGE, NO FILE EDITING: app creates .env itself with all
+  lines ready; open /setup on localhost, paste Printify token +
+  Stripe key in boxes, hit Save — app writes .env. Localhost only,
+  saved key values never shown.
+
 ## v19.0.0 (2026-12-13)
 - SEAMLESS IN-APP CHECKOUT (Derrick approved ASAP): buyers pay by
   card inside the app (Stripe Checkout), server resolves each item
