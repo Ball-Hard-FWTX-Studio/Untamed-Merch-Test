@@ -550,3 +550,86 @@ a.big-btn:hover,a.big-btn:focus-visible,.back:hover{
  button:hover,.big-btn:hover{animation:none}}
 
 #sectionsBtn{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;border:2px solid #86efac}
+
+/* ===== v39/v23: shaped highlights, wall sign, theme switcher ===== */
+:root{--theme:#16a34a;--theme2:#4ade80;--theme-soft:rgba(34,197,94,.45);--scene-filter:none}
+html[data-theme="blue"]{--theme:#1e88e5;--theme2:#7df3ff;--theme-soft:rgba(30,136,229,.45);--scene-filter:hue-rotate(18deg) saturate(1.1)}
+html[data-theme="christmas"]{--theme:#d32f2f;--theme2:#2e7d32;--theme-soft:rgba(211,47,47,.45);--scene-filter:hue-rotate(-12deg) saturate(1.15)}
+html[data-theme="halloween"]{--theme:#8e24aa;--theme2:#fb8c00;--theme-soft:rgba(142,36,170,.5);--scene-filter:hue-rotate(28deg) saturate(1.1)}
+html[data-theme="gold"]{--theme:#c9a227;--theme2:#ffe082;--theme-soft:rgba(201,162,39,.45);--scene-filter:sepia(.28) saturate(1.2)}
+html[data-scene-tint="off"]{--scene-filter:none}
+.shop-bg,.entrance-bg,.fc-bg{filter:var(--scene-filter)}
+/* Fitting sign ON the back wall: no plaque, no box, smaller, way back */
+.fitting-sign{background:none!important;border:none!important;border-radius:0!important;padding:0!important;backdrop-filter:none!important;
+ font-size:clamp(13px,2.1vw,28px)!important;opacity:.96;
+ transform:translate(-50%,-50%) rotate(-1.5deg) perspective(420px) rotateX(9deg)!important;
+ text-shadow:0 0 3px #fff,0 0 8px var(--theme2),0 0 16px var(--theme),0 0 30px var(--theme),0 2px 3px rgba(0,0,0,.85)!important}
+/* Shaped section highlights — NO square box */
+.shop-hot{border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;transition:transform .25s ease,filter .25s ease}
+.shop-hot:hover,.shop-hot:focus-visible{border:none!important;box-shadow:none!important;transform:scale(1.018);filter:brightness(1.13) saturate(1.12)}
+.shop-hot .shape-outline{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s;pointer-events:none;
+ filter:drop-shadow(0 0 5px var(--theme)) drop-shadow(0 0 14px var(--theme))}
+.shop-hot .shape-outline polygon{fill:var(--theme-soft);fill-opacity:.22;stroke:var(--theme2);stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.shop-hot:hover .shape-outline,.shop-hot:focus-visible .shape-outline,.shop-hot.picked .shape-outline{opacity:1}
+.shop-hot.picked{outline:none!important;box-shadow:none!important}
+.shop-hot span{color:var(--theme2)!important;border-color:var(--theme)!important;box-shadow:0 0 12px var(--theme-soft)}
+/* Entrance buildings: theme color, not blue */
+.bldg-outline{filter:drop-shadow(0 0 6px var(--theme)) drop-shadow(0 0 16px var(--theme))!important}
+.bldg-outline polygon{fill:var(--theme-soft)!important;fill-opacity:.2;stroke:var(--theme2)!important}
+.door-hotspot{border:none!important;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.door-hotspot:hover,.door-hotspot:focus-visible{border:none!important;background:var(--theme-soft)!important;box-shadow:none!important;filter:brightness(1.2)}
+/* Theme colors across UI */
+.big-btn:not(.ghost),#sectionsBtn,.cart-add-btn{background:linear-gradient(180deg,var(--theme2),var(--theme))!important;border-color:var(--theme2)!important;color:#000!important}
+.shop-title,.gta-title b{text-shadow:0 0 8px var(--theme),0 0 20px var(--theme)!important}
+.gta-item:hover,.gta-item:focus-visible,.gta-item.sel,.sec-pick:hover,.sec-pick:focus-visible,.sec-pick.peek,
+.dept-btn:hover,.dept-btn:focus-visible,.addr-item:hover,.addr-item.sel{
+ background:linear-gradient(90deg,var(--theme) 0%,var(--theme2) 38%,rgba(255,255,255,.92) 62%,rgba(192,192,192,.75) 78%,var(--theme-soft) 100%)!important;background-size:220% 100%!important}
+button:not(.shop-hot):not(.gta-item):not(.sec-pick):not(.addr-item):hover,
+button:not(.shop-hot):not(.gta-item):not(.sec-pick):not(.addr-item):focus-visible,
+a.big-btn:hover,.back:hover{border-color:var(--theme2)!important;box-shadow:0 0 18px var(--theme-soft),0 0 24px var(--theme-soft)!important}
+*{scrollbar-color:var(--theme) #0a0a0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--theme2),var(--theme),#c0c0c0)!important;box-shadow:0 0 10px var(--theme-soft)!important}
+.app-tip{border-color:var(--theme2)!important;box-shadow:0 0 16px var(--theme-soft),0 10px 30px rgba(0,0,0,.8)!important}
+/* Theme switcher */
+#themeBtn{position:fixed;right:12px;bottom:12px;z-index:300;width:48px;height:48px;border-radius:50%;font-size:22px;
+ background:rgba(0,0,0,.85);border:2px solid var(--theme2);box-shadow:0 0 14px var(--theme-soft);cursor:pointer}
+#themePanel{position:fixed;right:12px;bottom:68px;z-index:300;background:rgba(5,5,8,.96);border:2px solid var(--theme);
+ border-radius:16px;padding:12px;box-shadow:0 0 22px var(--theme-soft);display:flex;flex-direction:column;gap:8px;min-width:190px}
+#themePanel[hidden]{display:none}
+#themePanel b{color:#fff;font-size:13px;letter-spacing:1px}
+#themePanel button{text-align:left;background:#14141c;color:#fff;border:1.5px solid #333;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}
+#themePanel button.on{border-color:var(--theme2);box-shadow:0 0 12px var(--theme-soft)}
+#themePanel label{color:#ccc;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+
+/* v23 fitness-center entrance scene (blue card page deleted) */
+#center{overflow:hidden!important;padding:0!important;background:#020604}
+.fc-stage{position:fixed;inset:0;overflow:hidden;background:#020604}
+.fc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+body.zoom-phone .fc-stage{transform:scale(2.6);transform-origin:13% 90%;transition:transform .92s ease-in}
+body.door-open .fc-stage{transform:scale(2.2);transform-origin:88% 34%;transition:transform .95s ease-in}
+.fc-title{position:absolute;left:16px;top:12px;z-index:6;color:#fff;font-weight:900;letter-spacing:2px;
+ font-size:clamp(17px,3vw,30px);text-shadow:0 0 10px var(--theme),0 2px 6px #000;pointer-events:none}
+.fc-title span{color:var(--theme2)}
+.fc-hot{position:absolute;z-index:5;background:transparent;border:none;cursor:pointer;padding:0;transition:transform .25s,filter .25s}
+.fc-phone{left:4%;top:79%;width:20%;height:19%}
+.fc-merch{left:77%;top:9%;width:23%;height:52%}
+.fc-hot:hover,.fc-hot:focus-visible{transform:scale(1.03);filter:brightness(1.16)}
+.fc-hot .shape-outline{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s;pointer-events:none;
+ filter:drop-shadow(0 0 5px var(--theme)) drop-shadow(0 0 14px var(--theme))}
+.fc-hot .shape-outline polygon{fill:var(--theme-soft);fill-opacity:.2;stroke:var(--theme2);stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fc-hot:hover .shape-outline,.fc-hot:focus-visible .shape-outline{opacity:1}
+.fc-chip{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.8);
+ color:var(--theme2);border:1.5px solid var(--theme);border-radius:999px;padding:5px 12px;font-weight:800;
+ font-size:clamp(11px,1.6vw,15px);opacity:0;transition:opacity .2s;box-shadow:0 0 12px var(--theme-soft)}
+.fc-hot:hover .fc-chip,.fc-hot:focus-visible .fc-chip{opacity:1}
+.fc-promo-btn{position:absolute;left:14px;bottom:14px;z-index:6;background:rgba(0,0,0,.85);color:#fff;
+ border:2px solid var(--theme);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;box-shadow:0 0 14px var(--theme-soft)}
+#promoPanel{position:absolute;left:14px;bottom:62px;z-index:7;max-width:min(380px,86vw);background:rgba(4,10,6,.96);
+ border:2px solid var(--theme);border-radius:16px;padding:16px 18px;color:#eafff0;box-shadow:0 0 22px var(--theme-soft)}
+#promoPanel h2{margin:0 24px 6px 0;font-size:19px}#promoPanel p{margin:0;color:#cdeeda}
+#promoClose{position:absolute;right:8px;top:8px;background:none;border:none;color:#fff;font-size:17px;cursor:pointer}
+.fc-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;margin:0;white-space:nowrap;
+ background:rgba(0,0,0,.72);color:#fff;border:1px solid var(--theme);border-radius:999px;padding:6px 14px;
+ font-weight:700;font-size:clamp(11px,1.7vw,15px);pointer-events:none}
+.fc-foot{position:absolute;right:76px;bottom:16px;z-index:5;color:#cdeeda;font-size:12px;text-shadow:0 1px 4px #000;pointer-events:none}
+@media(max-width:640px){.fc-foot{display:none}.fc-phone{left:2%;width:30%}.fc-merch{left:68%;width:32%}}

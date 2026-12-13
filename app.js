@@ -722,3 +722,61 @@
   })();
 
 })();
+
+/* ===== v39/v23 shaped highlights + theme switcher ===== */
+(function(){
+ var shapes={
+  'Tees':'3,8 62,2 97,14 94,78 70,97 8,94 2,45',
+  'All Merch':'18,4 82,4 98,30 92,92 50,100 8,92 2,30',
+  'Hoodies':'8,6 70,2 96,20 90,96 30,100 4,80',
+  '__fitting':'14,8 38,2 64,2 88,9 96,42 93,94 64,100 36,100 7,93 4,40',
+  'Beanies & Hats':'6,14 50,3 94,14 96,80 60,97 10,92',
+  'Long Sleeve':'22,2 78,6 96,40 84,98 18,96 4,42',
+  '__counter':'4,28 60,8 97,22 94,88 40,99 6,84',
+  'Jewelry':'3,34 40,10 97,18 96,82 55,99 8,90',
+  'Home & Living':'4,22 45,6 96,16 93,80 60,98 10,92',
+  'Kids':'6,10 60,3 95,26 90,96 25,100 3,70',
+  'Home':'4,22 45,6 96,16 93,80 60,98 10,92',
+  'Jackets & Activewear':'3,55 30,30 72,22 98,45 95,95 40,100 5,88'
+ };
+ document.querySelectorAll('.shop-hot').forEach(function(h){
+  var pts=shapes[h.dataset.section]||'8,6 92,6 97,60 88,96 12,96 3,55';
+  var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','shape-outline');svg.setAttribute('viewBox','0 0 100 100');
+  svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+  var p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  p.setAttribute('points',pts);svg.appendChild(p);h.insertBefore(svg,h.firstChild);
+ });
+ /* Theme switcher: one tap, whole app, persisted */
+ var KEY='untamedTheme', TKEY='untamedThemeTint';
+ var themes=[['default','🦁 Untamed Green'],['blue','🔵 Blue'],['christmas','🎄 Christmas'],['halloween','🎃 Halloween'],['gold','👑 Gold']];
+ function apply(t,tint){
+  if(t&&t!=='default')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
+  document.documentElement.dataset.sceneTint=tint?'on':'off';
+  try{localStorage.setItem(KEY,t||'default');localStorage.setItem(TKEY,tint?'on':'off')}catch(e){}
+  panel.querySelectorAll('button[data-theme]').forEach(function(b){b.classList.toggle('on',b.dataset.theme===(t||'default'))});
+  tintBox.checked=!!tint;
+ }
+ var btn=document.createElement('button');btn.id='themeBtn';btn.textContent='🎨';
+ btn.setAttribute('aria-label','Change app theme colors');btn.setAttribute('data-tip','Theme colors — tap to change the whole app');
+ var panel=document.createElement('div');panel.id='themePanel';panel.hidden=true;
+ panel.innerHTML='<b>🎨 THEME COLORS</b>'+themes.map(function(t){
+  return '<button data-theme="'+t[0]+'">'+t[1]+'</button>'}).join('')+
+  '<label><input type="checkbox" id="themeTint"> Tint the store scene too</label>';
+ document.body.appendChild(btn);document.body.appendChild(panel);
+ var tintBox=panel.querySelector('#themeTint');
+ btn.addEventListener('click',function(){panel.hidden=!panel.hidden});
+ panel.querySelectorAll('button[data-theme]').forEach(function(b){
+  b.addEventListener('click',function(){apply(b.dataset.theme,tintBox.checked)});
+ });
+ tintBox.addEventListener('change',function(){
+  apply(document.documentElement.dataset.theme||'default',tintBox.checked)});
+ var saved='default',tint=true;
+ try{saved=localStorage.getItem(KEY)||'default';tint=localStorage.getItem(TKEY)!=='off'}catch(e){}
+ apply(saved,tint);
+})();
+
+/* v23 promotions panel on entrance scene */
+(function(){var b=document.getElementById('promoBtn'),p=document.getElementById('promoPanel');
+ if(!b||!p)return;b.addEventListener('click',function(){p.hidden=!p.hidden});
+ document.getElementById('promoClose').addEventListener('click',function(){p.hidden=true});})();

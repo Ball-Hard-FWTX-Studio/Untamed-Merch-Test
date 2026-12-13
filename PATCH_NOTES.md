@@ -1,3 +1,10 @@
+# Patch Notes v23.0.0 (2026-12-13)
+- BLUE ENTRANCE CARD PAGE DELETED. New GTA fitness-center scene: curved front counter, workers/computers, phone on counter (tap = pick up phone -> Fit app, zoom), gym behind, UNTAMED MERCH store back-right (tap = zoom in). Promotions = themed button/panel bottom-left.
+- Fitting Rooms neon cursive ON back wall, black oval plaque DELETED.
+- Square hover boxes GONE: shaped green polygon outlines trace sections, pop+brightness, invisible until hover.
+- Theme switcher 🎨: Untamed Green / Blue / Christmas / Halloween / Gold, whole app + optional scene tint, remembered.
+- 61 items intact. Cache-bust ?v=23. New asset assets/fitness-center-entrance.jpg.
+
 # Patch Notes
 
 ## v22.0.0 (2026-12-13)

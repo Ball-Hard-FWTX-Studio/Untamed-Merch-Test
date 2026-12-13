@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/store-scene.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=22">
+<link rel="stylesheet" href="app.css?v=23">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -58,39 +58,26 @@
 
 <!-- FITNESS CENTER ENTRANCE -->
 <main id="center" aria-label="Untamed Fitness Center entrance">
-  <header>
-    <img class="head-logo" src="assets/logo.png" alt="">
-    <h1>UNTAMED<br><span>FITNESS CENTER</span></h1>
-    <p>Welcome in. Pick where you're headed.</p>
-  </header>
-
-  <section class="scene">
-    <!-- Choice 1: phone on a bench -->
-    <button id="phoneChoice" class="choice" aria-label="Pick up the phone — Untamed Fit app">
-      <span class="bench"></span>
-      <span class="phone"><span class="phone-screen">
-        <img src="assets/logo.png" alt="">
-        <b>UNTAMED FIT</b><small>Train with KG</small>
-      </span></span>
-      <span class="choice-label">📱 Pick up the phone<br><small>Untamed Fit app</small></span>
+  <div class="fc-stage">
+    <img class="fc-bg" src="assets/fitness-center-entrance.jpg" alt="Inside the Untamed Fitness Center — curved front counter with workers and computers, phone on the counter, gym behind, Untamed Merch store in the back right">
+    <div class="fc-title">UNTAMED <span>FITNESS CENTER</span></div>
+    <button id="phoneChoice" class="fc-hot fc-phone" aria-label="Pick up the phone on the counter — Untamed Fit app">
+      <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="6,38 58,8 96,30 72,92 22,96 3,66"/></svg>
+      <span class="fc-chip">📱 Pick up the phone</span>
     </button>
-
-    <!-- Choice 2: merch door -->
-    <button id="doorChoice" class="choice" aria-label="Walk into the merch store">
-      <span class="door-frame"><span class="door">
-        <span class="door-sign">UNTAMED<br>MERCH</span><span class="knob"></span>
-      </span><span class="door-glow"></span></span>
-      <span class="choice-label">🚪 Walk in the merch door<br><small>Shop the store</small></span>
+    <button id="doorChoice" class="fc-hot fc-merch" aria-label="Walk into the Untamed Merch store">
+      <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="10,4 92,2 99,40 96,96 30,99 4,70 3,26"/></svg>
+      <span class="fc-chip">🛍️ Untamed Merch →</span>
     </button>
-  </section>
-
-  <!-- Promotion placeholder -->
-  <section class="promo">
-    <h2>🔥 Promotions</h2>
-    <p id="promoText">New drops, deals &amp; KG announcements land here.
-    <!-- PLACEHOLDER: Derrick/KG — edit this text in index.html, or wire a feed later. --></p>
-  </section>
-  <footer>Untamed Merch • Train Untamed. Dress Untamed.</footer>
+    <button id="promoBtn" class="fc-promo-btn" aria-haspopup="dialog">🔥 Promotions</button>
+    <div id="promoPanel" hidden role="dialog" aria-label="Promotions">
+      <button id="promoClose" aria-label="Close promotions">✕</button>
+      <h2>🔥 Promotions</h2>
+      <p id="promoText">New drops, deals &amp; KG announcements land here.</p>
+    </div>
+    <p class="fc-hint">Tap the phone on the counter, or walk into the merch store 🎮</p>
+    <footer class="fc-foot">Untamed Merch • Train Untamed. Dress Untamed.</footer>
+  </div>
 </main>
 
 <!-- FIT APP PAGE (phone zoom lands here) -->
@@ -129,7 +116,7 @@
   <button class="shop-hot" data-section="Long Sleeve" style="left:54%;top:53.5%;width:12.5%;height:30%" aria-label="Long sleeve and jackets rack"><span>🧥 LONG SLEEVE</span></button>
   <button class="shop-hot" data-section="Home & Living" style="left:33.5%;top:44.5%;width:27%;height:9%" aria-label="Bags and home shelf under the sign"><span>🛋️ HOME — walk up</span></button>
   <button class="shop-hot" data-section="Kids" style="left:0.5%;top:60.5%;width:14.5%;height:32%" aria-label="Kids and pets corner"><span>🧒 KIDS & PETS</span></button>
-  <div class="fitting-sign" style="left:86%;top:22.5%;width:28%;text-align:center" aria-hidden="true">Fitting Rooms</div>
+  <div class="fitting-sign" style="left:88%;top:23%;width:24%;text-align:center" aria-hidden="true">Fitting Rooms</div>
   <button class="shop-hot" data-section="__fitting" style="left:73%;top:18%;width:27%;height:50%" aria-label="Fitting rooms — try items on"><span>🚪 FITTING ROOMS — try it on</span></button>
   <button class="shop-hot" data-section="Jackets & Activewear" style="left:66.5%;top:68.5%;width:33.5%;height:25%" aria-label="Weight platform — train in Untamed activewear"><span>🏋️ TRAINING — walk up</span></button>
   </div>
@@ -280,6 +267,6 @@
 </div>
 
 <script src="catalog.js"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

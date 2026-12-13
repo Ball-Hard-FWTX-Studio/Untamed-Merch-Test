@@ -1,4 +1,4 @@
-# Untamed Merch App v22.0.0
+# Untamed Merch App v23.0.0
 
 KG's Untamed Fitness store as an installable web app (PWA), rebuilt from Derrick's
 Untamed Merch PWA Master Workflow. Splash screen with logo first (no black screen),
