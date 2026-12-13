@@ -1,5 +1,38 @@
 # Patch Notes
 
+## v13.0.0 (2026-12-12)
+- WEIGHT PLATFORM IN THE STORE (Kevin's call): the big jewelry glass
+  case bottom-right is GONE from prime floor space. In its place: a
+  little weight-room lifting platform — black rubber mat with green
+  trim, barbell, dumbbell rack, kettlebells, weight plates — with a
+  Black lifter working out (dumbbell curls) wearing Untamed gear sold
+  in the store depicted on him: black lion tank + black Untamed shorts.
+  Tap the platform = 🏋️ TRAINING walk-up → Jackets & Activewear menu.
+- JEWELRY MOVED ELSEWHERE: smaller slim glass jewelry case tucked by
+  the back-right wall; tap it = 💎 JEWELRY walk-up, same glass-case
+  close-up scene/menu as before. Jewelry dept unchanged.
+- NO FITTING ROOMS: the "Fitting Rooms" neon (upper right) is removed,
+  replaced with a green UNTAMED FIT neon sign.
+- Same room/lion wall logo/tees wall/center racks + shopper/hats/kids
+  corner, GTA V PS5 animated-but-somewhat-realistic style, no white
+  character. Hotspots + section zoom origins remapped to the new
+  layout (jewelry case, training platform, long-sleeve center rack).
+  Note: the scene edit took out the right-wall checkout counter/
+  cashier visual — checkout still runs from the Cart button into the
+  counter scene, unchanged. Includes everything from v12 (Printify
+  API server) — first version combining both.
+
+## v12.0.0 (2026-12-12)
+- PRINTIFY API SERVER: zero-dependency Node `server.js` reads
+  PRINTIFY_API_TOKEN from local `.env` only (never committed;
+  `.env.example` + `.gitignore` included). `GET /api/catalog`
+  fetches shops/products live and strict-auto-categorizes
+  (shorts→Bottoms etc.); `POST /api/order/calculate` does DRAFT
+  shipping/total calculation only — never creates/sends an order.
+  App tries live catalog first, silently falls back to catalog.js
+  on GitHub Pages/file://. Startup banner shows port 9689.
+  HOW-TO has Derrick's paste-token steps.
+
 ## v11.0.0 (2026-12-12)
 - BLACK MAIN CHARACTER (Derrick: white GTA-looking man in first store
   view — "we can't use him"): store-scene main shopper replaced with a

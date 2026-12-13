@@ -24,7 +24,7 @@
   var counterPage = document.getElementById('counterPage');
 
 
-  (function renderProducts(){
+  function renderProducts(){var g0=document.getElementById('productGrid');if(g0)g0.innerHTML='';
     var g=document.getElementById('productGrid');
     catalog.products.forEach(function(p){
       var a=document.createElement('a');a.className='product-card';a.href=p.url;a.target='_blank';a.rel='noopener';
@@ -33,7 +33,10 @@
       var s=document.createElement('span');s.textContent=p.price+'  ·  '+catOf(p)+'  ·  Buy on Printify ↗';
       a.appendChild(img);a.appendChild(b);a.appendChild(s);g.appendChild(a);
     });
-  })();
+  }
+  renderProducts();
+  /* Printify API live catalog (local server) — silent fallback to catalog.js on GitHub Pages/file:// */
+  if(/^https?:$/.test(location.protocol))fetch('api/catalog').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.products&&d.products.length){catalog.products=d.products;window.__printifyLive=d.source;renderProducts();}}).catch(function(){});
   function showGrid(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeScene.hidden=true;counterPage.hidden=true;storeGrid.hidden=false;}
   function showShop(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeGrid.hidden=true;counterPage.hidden=true;storeScene.hidden=false;}
 
@@ -330,11 +333,11 @@
       storeSceneEl=document.getElementById('storeScene'),
       zoomOutBtn=document.getElementById('zoomOutBtn');
   var ZOOM={'Tees':[10,46,2.05],'Hoodies':[34,70,1.9],
-    'Beanies & Hats':[66,45,2.2],'Long Sleeve':[81,48,2.05],
-    'Jewelry':[86,81,1.85],'Accessories':[86,81,1.85],
-    'Bags':[47,49,1.9],'Phone Cases':[86,62,1.9],
+    'Beanies & Hats':[66,45,2.2],'Long Sleeve':[60,68,1.9],
+    'Jewelry':[75,59,2.0],'Accessories':[75,59,2.0],
+    'Bags':[47,49,1.9],'Phone Cases':[47,49,1.9],
     'Drinkware':[47,49,1.9],'Home & Living':[47,49,1.9],
-    'Kids':[7,77,1.9],'Pets':[7,77,1.9],'Bottoms':[10,62,1.9],'Shoes':[10,62,1.9],'Jackets & Activewear':[81,48,1.9],'Dresses & Swim':[10,46,1.9],'Socks':[66,45,1.9],'Keychains & Pins':[86,81,1.85],'Stationery':[47,49,1.9],'All Merch':[46,30,1.0]};
+    'Kids':[7,77,1.9],'Pets':[7,77,1.9],'Bottoms':[10,62,1.9],'Shoes':[10,62,1.9],'Jackets & Activewear':[84,79,1.65],'Dresses & Swim':[10,46,1.9],'Socks':[66,45,1.9],'Keychains & Pins':[75,59,2.0],'Stationery':[47,49,1.9],'All Merch':[46,30,1.0]};
   function zoomTo(sec){var z=ZOOM[sec]||[50,50,1.8];
     shopWorld.style.transformOrigin=z[0]+'% '+z[1]+'%';
     shopWorld.style.transform='scale('+z[2]+')';
