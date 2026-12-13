@@ -1,4 +1,4 @@
-# Untamed Merch App v8.0.0
+# Untamed Merch App v22.0.0
 
 KG's Untamed Fitness store as an installable web app (PWA), rebuilt from Derrick's
 Untamed Merch PWA Master Workflow. Splash screen with logo first (no black screen),
@@ -6,12 +6,12 @@ then the **Untamed Fitness Center** entrance:
 
 - 📱 **Pick up the phone** on the bench → zoom into the phone → Untamed Fit app page
   (link placeholder — drop the real Fit app link in `index.html`, search "PLACEHOLDER").
-- 🚪 **Walk in the merch door** → door opens → blue splash → GTA-style
+- 🚪 **Walk in the merch door** → door opens → GTA green-lion splash → GTA-style
   **Untamed Pro Shop** (green/black/white lion theme): whole-store scene,
   tap a section to zoom into its department page + menu, try items on,
   add to cart, checkout at the counter (payment finishes on Printify:
   https://untamed-fitness-training.printify.me/). Catalog snapshot in
-  `catalog.js` (all 24 live products; mockup images pending live refresh).
+  `catalog.js` (42 live products, each with its real Printify mockup image and strict department).
 - 🔥 Promotion section placeholder on the entrance (edit text in `index.html`).
 
 Master workflow rules kept: HTML splash (no iOS startup images), **no service

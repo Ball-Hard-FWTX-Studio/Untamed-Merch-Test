@@ -14,7 +14,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/gym-interior.jpg">
 <link rel="preload" as="image" href="assets/store-scene.jpg">
-<link rel="stylesheet" href="app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=22">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -127,11 +129,11 @@
   <button class="shop-hot" data-section="Long Sleeve" style="left:54%;top:53.5%;width:12.5%;height:30%" aria-label="Long sleeve and jackets rack"><span>🧥 LONG SLEEVE</span></button>
   <button class="shop-hot" data-section="Home & Living" style="left:33.5%;top:44.5%;width:27%;height:9%" aria-label="Bags and home shelf under the sign"><span>🛋️ HOME — walk up</span></button>
   <button class="shop-hot" data-section="Kids" style="left:0.5%;top:60.5%;width:14.5%;height:32%" aria-label="Kids and pets corner"><span>🧒 KIDS & PETS</span></button>
+  <div class="fitting-sign" style="left:86%;top:22.5%;width:28%;text-align:center" aria-hidden="true">Fitting Rooms</div>
   <button class="shop-hot" data-section="__fitting" style="left:73%;top:18%;width:27%;height:50%" aria-label="Fitting rooms — try items on"><span>🚪 FITTING ROOMS — try it on</span></button>
   <button class="shop-hot" data-section="Jackets & Activewear" style="left:66.5%;top:68.5%;width:33.5%;height:25%" aria-label="Weight platform — train in Untamed activewear"><span>🏋️ TRAINING — walk up</span></button>
   </div>
-  <button id="zoomOutBtn" class="big-btn" hidden>← Whole store</button>
-  <!-- v16 TRY-ON: real product image (white bg keyed out in app.js) animates
+    <!-- v16 TRY-ON: real product image (white bg keyed out in app.js) animates
        from the right-side menu onto the center character: torso for tops,
        head for beanies/hats, big floating preview for pillows/other items.
        Inside .shop-stage so % coords track the scene at every viewport. -->
@@ -146,12 +148,21 @@
  </div>
  <div class="shop-top"><button class="back" data-back>← Fitness Center</button><span class="shop-title">UNTAMED PRO SHOP</span>
  <button class="big-btn ghost" id="shopGridBtn">▦ Grid view</button>
+ <button id="zoomOutBtn" class="big-btn ghost" hidden>← Whole store</button>
  <button class="big-btn" id="cartBtn">🛒 Cart (0)</button>
- <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Full store ↗</a></div>
- <nav id="deptRail" aria-label="Store departments"><button class="dept-btn" data-section="Tees">👕 Tees</button><button class="dept-btn" data-section="Hoodies">🦁 Hoodies</button><button class="dept-btn" data-section="Long Sleeve">👔 Long Sleeve</button><button class="dept-btn" data-section="Bottoms">🩳 Bottoms</button><button class="dept-btn" data-section="Shoes">👟 Shoes</button><button class="dept-btn" data-section="Jackets & Activewear">🧥 Jackets & Activewear</button><button class="dept-btn" data-section="Dresses & Swim">👗 Dresses & Swim</button><button class="dept-btn" data-section="Socks">🧦 Socks</button><button class="dept-btn" data-section="Beanies & Hats">🧢 Beanies & Hats</button><button class="dept-btn" data-section="Jewelry">💎 Jewelry</button><button class="dept-btn" data-section="Accessories">⌚ Accessories</button><button class="dept-btn" data-section="Keychains & Pins">🔑 Keychains & Pins</button><button class="dept-btn" data-section="Bags">🎒 Bags</button><button class="dept-btn" data-section="Phone Cases">📱 Phone Cases</button><button class="dept-btn" data-section="Drinkware">☕ Drinkware</button><button class="dept-btn" data-section="Home & Living">🛋️ Home & Living</button><button class="dept-btn" data-section="Stationery">📓 Stationery</button><button class="dept-btn" data-section="Kids">🧒 Kids</button><button class="dept-btn" data-section="Pets">🐾 Pets</button><button class="dept-btn" data-section="All Merch">🦁 All Merch</button></nav>
+ <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Untamed Printify ↗</a></div>
+ <button id="sectionsBtn" class="big-btn" aria-haspopup="dialog">☰ Store Sections</button>
+ <div id="sectionsPicker" hidden role="dialog" aria-label="Pick a store section">
+   <img id="sectionsBg" src="assets/store-scene.jpg" alt="">
+   <div class="sections-shade"></div>
+   <div class="sections-card">
+     <div class="sections-head"><b>☰ STORE SECTIONS</b><small>Hover / tap to peek inside · click to walk in</small><button id="sectionsClose" aria-label="Close sections">✕</button></div>
+     <div id="sectionsList"></div>
+   </div>
+ </div>
  <p class="shop-hint">🚶 Walk the store — tap a section to zoom in close 🎮</p>
  <div id="gtaMenu" hidden role="dialog" aria-label="Shop menu">
-   <div class="gta-head"><img src="assets/lion-logo.png" alt=""><div><b>UNTAMED</b><small id="gtaSection">TEES</small></div><button id="gtaClose" aria-label="Close menu">✕</button></div>
+   <div class="gta-head"><div class="gta-title"><b>UNTAMED</b><small id="gtaSection">TEES</small></div><button id="fontBtn" data-tip="Menu font — tap for next" aria-label="Change menu font">Aa</button><img class="gta-logo" src="assets/lion-logo.png" alt="Untamed lion logo"><button id="gtaClose" aria-label="Close menu">✕</button></div>
    <div class="gta-body"><div id="gtaList" role="listbox" aria-label="Items"></div></div>
    <div id="gtaItemInfo" aria-live="polite"></div>
    <div class="gta-foot">↑↓ / scroll to browse · tap = details</div>
@@ -246,7 +257,7 @@
 </section>
 <section id="storeGrid" hidden aria-label="Untamed merch storefront">
  <div class="storegrid-top"><button class="back" data-back>← Fitness Center</button><h2>🛍️ UNTAMED MERCH <span id="productCount" class="product-count"></span></h2>
- <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Open full store ↗</a></div>
+ <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Untamed Printify ↗</a></div>
  <button class="big-btn ghost" id="gridToShop">🎮 Back to Pro Shop</button><p class="tag">Tap a product to buy it on Printify — thanks for the support! 🦁</p>
  <div id="productGrid" class="product-grid"></div>
 </section>
@@ -269,6 +280,6 @@
 </div>
 
 <script src="catalog.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

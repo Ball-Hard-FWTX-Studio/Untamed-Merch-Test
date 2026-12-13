@@ -1,5 +1,23 @@
 # Patch Notes
 
+## v22.0.0 (2026-12-13)
+- KG GETS EVERYTHING BALL HARD GOT (v36+v37+v38), GREEN:
+  address autocomplete (free Photon, no key, pick fills
+  street/city/state/ZIP), white-item glitch fix, full-window
+  cover scenes (no black bars), Whole Store button top by Grid,
+  "Full store" renamed "Untamed Printify", bottom rail gone ->
+  one centered Store Sections picker (hover previews scene,
+  counts, Coming Soon), menu header black bar with GREEN neon
+  letters + real lion logo by the X, Aa font cycler (remembered),
+  sections button un-overlapped, UNTAMED PRO SHOP neon green title.
+- HUSTLEBUILDER FILE-TREE HOVER, GREEN: lists hover/selected like
+  Builder's file tree (gradient + neon glow + slow 2.2s pulse),
+  green with silver/white sheen, black text, slight pop.
+- Buttons pop/grow neon green on hover; scrollbars themed green
+  neon (never plain); tooltips themed (no plain gray box);
+  neon cursive green "Fitting Rooms" sign over the real stalls.
+- 61 items intact. Cache-bust ?v=22.
+
 ## v21.0.0 (2026-12-13)
 - KEYS PASTE-ONCE FOREVER: Setup page now saves keys OUTSIDE the
   app folder (~/.untamed-merch/.env), so unzipping a new version never

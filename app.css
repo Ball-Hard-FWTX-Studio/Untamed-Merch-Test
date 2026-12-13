@@ -437,3 +437,116 @@ body.door-open #center{transition:opacity 1s .35s;opacity:0;pointer-events:none}
 .co-card .co-big{font-size:20px;font-weight:900;color:#a5d6a7}
 .co-card ol{margin:10px 0;padding-left:22px}
 .co-card .big-btn{width:100%;margin:8px 0}
+
+/* ===== v22: full-bleed scenes, sections picker, neon header, autocomplete
+   (ported from Ball Hard v36/v37, green for KG) ===== */
+.shop-stage{width:100vw;height:100dvh;aspect-ratio:auto;max-height:none;border-radius:0}
+.shop-bg,#sectionScene,#jewelCase{object-fit:cover;object-position:center}
+.counter-bg{width:100vw;height:100dvh;aspect-ratio:auto;object-fit:cover;object-position:center}
+.splash-bg{width:100%;height:100%;object-fit:cover}
+#zoomOutBtn{position:static;bottom:auto;left:auto;padding:10px 16px;font-size:14px;margin:0}
+#sectionsBtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;width:auto;
+ padding:13px 26px;font-size:16px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 18px rgba(34,197,94,.55)}
+#storeScene.zoomed #sectionsBtn{bottom:18px}
+#sectionsPicker{position:absolute;inset:0;z-index:20}
+#sectionsPicker[hidden]{display:none}
+#sectionsBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.75);transition:opacity .3s}
+.sections-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.78))}
+.sections-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);
+ max-height:88dvh;display:flex;flex-direction:column;background:rgba(2,10,5,.86);border:2px solid #22c55e;
+ border-radius:18px;box-shadow:0 30px 90px #000,0 0 34px rgba(34,197,94,.45);overflow:hidden}
+.sections-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#000;border-bottom:2px solid #22c55e}
+.sections-head b{font-family:var(--um-font,'Anton',Impact,sans-serif);color:#4ade80;font-size:24px;letter-spacing:2px;
+ text-shadow:0 0 6px #fff,0 0 14px rgba(74,222,128,.9),0 0 30px rgba(34,197,94,.7)}
+.sections-head small{color:#bbf7d0}
+#sectionsClose{margin-left:auto;background:#000;color:#fff;border:1px solid #22c55e;border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:17px}
+#sectionsList{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:14px;overflow-y:auto}
+.sec-pick{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;cursor:pointer;
+ background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(34,197,94,.55);border-radius:12px;padding:13px 14px;font-size:15px;font-weight:800}
+.sec-pick small{color:#86efac;white-space:nowrap;font-weight:700}
+.sec-pick.empty{opacity:.62}.sec-pick.empty small{color:#bbf7d0}
+@media(max-width:640px){#sectionsList{grid-template-columns:1fr 1fr}.sec-pick{font-size:13px;padding:11px}.sections-head small{display:none}}
+/* neon black header, real lion logo aligned with X */
+#gtaMenu .gta-head{background:#000;border-bottom:2px solid #22c55e;padding:10px 14px;display:flex;align-items:center;gap:10px}
+#gtaMenu .gta-title{flex:1;min-width:0}
+#gtaMenu .gta-head b{font-family:var(--um-font,'Anton',Impact,sans-serif);color:#4ade80;font-size:27px;letter-spacing:3px;font-weight:400;
+ text-shadow:0 0 5px #fff,0 0 12px rgba(255,255,255,.85),0 0 24px rgba(74,222,128,.95),0 0 44px rgba(34,197,94,.75)}
+#gtaMenu .gta-head small{display:block;font-family:var(--um-font,'Anton',Impact,sans-serif);color:#86efac;font-size:14px;letter-spacing:2px;
+ text-shadow:0 0 5px rgba(255,255,255,.9),0 0 16px rgba(74,222,128,.9)}
+#gtaMenu .gta-logo{position:static;width:46px;height:46px;object-fit:contain;border-radius:10px;border:1px solid rgba(34,197,94,.7);flex:none}
+#fontBtn{background:#000;color:#86efac;border:1px solid #22c55e;border-radius:8px;width:38px;height:38px;cursor:pointer;font-weight:900;flex:none}
+#gtaMenu #gtaClose{margin-left:0;background:#000;color:#fff;border:1px solid #22c55e;border-radius:8px;width:38px;height:38px;flex:none;font-size:17px}
+/* address autocomplete dropdown */
+.addr-wrap{position:relative;display:block;flex:1;min-width:0}
+.addr-wrap input{width:100%;box-sizing:border-box}
+.co-grid .addr-wrap{min-width:0}
+.addr-drop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:#04140a;
+ border:2px solid #22c55e;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px #000}
+.addr-drop[hidden]{display:none}
+.addr-item{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;
+ border-bottom:1px solid rgba(255,255,255,.12);padding:11px 13px;cursor:pointer;font-size:14px}
+.shop-top .big-btn{padding:10px 16px;font-size:14px;margin:0;width:auto;flex:none}
+#gtaPreviewImg.raw{aspect-ratio:1;object-fit:contain}
+.shop-hint{bottom:74px}
+.shop-title{font-family:var(--um-font,'Anton',Impact,sans-serif);color:#4ade80;font-size:20px;
+ text-shadow:0 0 5px #fff,0 0 14px rgba(74,222,128,.95),0 0 30px rgba(34,197,94,.8)}
+
+/* ===== v22 hover: HustleBuilder file-tree hover, recolored =====
+   Exact Builder recipe (FileTreeItem.tsx + index.css): gradient
+   from-color/30 via-color/30 to-transparent, shadow
+   0 0 18px color .7 / 0 0 24px color2 .6, animate-neon-pulse
+   2.2s ease-in-out infinite (shadow breathing), transition-all,
+   backdrop-blur. Recolored per Derrick: strong theme gradient +
+   silver/white sheen sweeping through, BLACK text kept. */
+@keyframes neonPulse38{0%,100%{box-shadow:0 0 12px rgba(34,197,94,.55),0 0 18px rgba(34,197,94,.45),inset 0 0 0 1px #4ade80}
+ 50%{box-shadow:0 0 20px rgba(34,197,94,.85),0 0 28px rgba(34,197,94,.65),inset 0 0 0 1px #fff}}
+@keyframes sheen38{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.gta-item,.sec-pick,.dept-btn,.addr-item{transition:all .22s ease;backdrop-filter:blur(4px)}
+.gta-item:hover,.gta-item:focus-visible,.gta-item.sel,
+.sec-pick:hover,.sec-pick:focus-visible,.sec-pick.peek,
+.dept-btn:hover,.dept-btn:focus-visible,
+.addr-item:hover,.addr-item.sel{
+ background:linear-gradient(90deg,#16a34a 0%,#4ade80 38%,rgba(255,255,255,.92) 62%,rgba(192,192,192,.75) 78%,rgba(34,197,94,.25) 100%)!important;
+ background-size:220% 100%!important;color:#000!important;font-weight:800;
+ border-color:#fff!important;outline:none;transform:scale(1.02) translateX(2px);
+ animation:neonPulse38 2.2s ease-in-out infinite,sheen38 2.2s ease-in-out infinite}
+.gta-item:hover b,.gta-item.sel b,.gta-item:hover span,.gta-item.sel span,
+.sec-pick:hover small,.sec-pick.peek small,.sec-pick:hover span{color:#000!important}
+/* Buttons pop/grow with neon outline glow (hotspots keep scene glow) */
+button:not(.shop-hot):not(.gta-item):not(.sec-pick):not(.addr-item),.big-btn,.back{transition:all .2s ease}
+button:not(.shop-hot):not(.gta-item):not(.sec-pick):not(.addr-item):hover,
+button:not(.shop-hot):not(.gta-item):not(.sec-pick):not(.addr-item):focus-visible,
+a.big-btn:hover,a.big-btn:focus-visible,.back:hover{
+ transform:scale(1.04);border-color:#4ade80!important;outline:none;
+ box-shadow:0 0 18px rgba(34,197,94,.75),0 0 24px rgba(34,197,94,.55);
+ animation:neonPulse38 2.2s ease-in-out infinite}
+#sectionsBtn:hover,#sectionsBtn:focus-visible{transform:translateX(-50%) scale(1.04)}
+.choice:hover{transform:scale(1.02)}
+/* Themed scrollbars everywhere — never plain white/gray.
+   Slow pulse only while hovering the bar (performance). */
+*{scrollbar-width:thin;scrollbar-color:#16a34a #03140a}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#03140a;border-radius:99px;box-shadow:inset 0 0 6px rgba(34,197,94,.35)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#4ade80,#16a34a,#c0c0c0);border-radius:99px;
+ border:2px solid #03140a;box-shadow:0 0 10px rgba(34,197,94,.7)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fff,#4ade80,#16a34a);
+ box-shadow:0 0 18px rgba(34,197,94,.95),0 0 24px rgba(34,197,94,.6)}
+::-webkit-scrollbar-corner{background:#03140a}
+/* Themed tooltip (replaces plain gray native title box) */
+.app-tip{position:fixed;z-index:200;pointer-events:none;opacity:0;transform:translateY(4px);
+ transition:opacity .15s ease,transform .15s ease;background:rgba(0,0,0,.94);color:#fff;
+ border:1.5px solid #4ade80;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;
+ font-family:var(--um-font,'Anton',Impact,sans-serif);letter-spacing:.5px;max-width:78vw;
+ box-shadow:0 0 16px rgba(34,197,94,.8),0 10px 30px rgba(0,0,0,.8)}
+.app-tip.on{opacity:1;transform:none}
+/* Neon cursive Fitting Rooms sign over the real stalls.
+   Position tweak: left/top below (scene %). Clicks pass through. */
+.fitting-sign{position:absolute;z-index:3;pointer-events:none;white-space:nowrap;
+ font-family:'Pacifico',cursive;font-size:clamp(18px,3.4vw,44px);color:#fff;
+ transform:translate(-50%,-50%) rotate(-2deg);background:rgba(3,2,1,.94);padding:6px 22px 12px;border-radius:999px;backdrop-filter:blur(2px);
+ text-shadow:0 0 4px #fff,0 0 10px #4ade80,0 0 20px #4ade80,0 0 38px #16a34a,0 0 64px rgba(34,197,94,.8)}
+@media(prefers-reduced-motion:reduce){
+ .gta-item:hover,.gta-item.sel,.sec-pick:hover,.sec-pick.peek,
+ button:hover,.big-btn:hover{animation:none}}
+
+#sectionsBtn{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;border:2px solid #86efac}
