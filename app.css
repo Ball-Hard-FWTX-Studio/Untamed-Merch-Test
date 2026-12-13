@@ -413,3 +413,27 @@ body.door-open #center{transition:opacity 1s .35s;opacity:0;pointer-events:none}
 #storeScene.whole-tryon #tryOn.wear-case .tryon-glow{left:38%;top:60%}
 #storeScene.whole-tryon #tryOn.wear-case .tryon-scan{left:38%;top:36%;width:28%}
 #storeScene.whole-tryon #tryOn.wear-case .tryon-caption{left:38%}
+
+/* ===== SEQUENTIAL PRINTIFY CHECKOUT (item 1 of N checklist) ===== */
+.co-progress{padding:10px 16px 2px;font-weight:800;font-size:15px}
+.co-bar{height:10px;margin:6px 16px 10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.co-bar i{display:block;height:100%;background:#43a047;border-radius:999px;transition:width .35s}
+.co-list{display:flex;flex-direction:column;gap:8px;padding:0 14px}
+.co-row{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:10px}
+.co-row.current{border-color:#43a047;box-shadow:0 0 14px #43a04755}
+.co-row.done{opacity:.65;border-color:#43a047}
+.co-check{font-size:22px;flex:none}
+.co-info{flex:1;min-width:0}
+.co-info b{display:block;font-size:14px}
+.co-specs{font-size:13px;opacity:.92}
+.co-open{flex:none;border:2px solid #43a047;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer}
+.co-reminder{margin:12px 14px;padding:14px;border:2px dashed #43a047;border-radius:14px;background:rgba(0,0,0,.55);line-height:1.5}
+.co-reminder b{font-size:16px}
+.co-reminder .co-big{font-size:18px;font-weight:900;color:#a5d6a7}
+#coOverlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#coOverlay[hidden]{display:none}
+.co-card{max-width:520px;width:100%;background:#14100c;border:3px solid #43a047;border-radius:18px;padding:22px;color:#fff;box-shadow:0 24px 80px #000;line-height:1.55}
+.co-card h3{margin:0 0 8px;font-size:22px}
+.co-card .co-big{font-size:20px;font-weight:900;color:#a5d6a7}
+.co-card ol{margin:10px 0;padding-left:22px}
+.co-card .big-btn{width:100%;margin:8px 0}

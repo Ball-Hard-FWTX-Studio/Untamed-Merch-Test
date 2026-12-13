@@ -432,6 +432,124 @@
   document.getElementById('detailAdd').addEventListener('click',function(){openCartForm(detailProduct||curItems[curIdx]);});
   /* remember which product the detail popup is showing */
   var _openDetail=openDetail;openDetail=function(p){detailProduct=p;_openDetail(p);};
+
+  /* ===== SEQUENTIAL PRINTIFY CHECKOUT =====
+     Printify Pop-Up stores expose no public cart/add-to-cart URL
+     parameters and no customer cart API, and their pages cannot be
+     framed/overlaid cross-origin. Closest seamless flow: walk the
+     buyer item-by-item (1 of N), open each product tab in sequence,
+     show a big size/color/qty reminder overlay in-app + copy button,
+     checklist progress saved on-device until the cart changes. */
+  var coKey='untamedCheckout', coState={sig:'',done:[],opened:-1};
+  try{coState=JSON.parse(localStorage.getItem(coKey)||'{}');}catch(e){}
+  if(!coState||typeof coState!=='object')coState={sig:'',done:[],opened:-1};
+  function cartSig(){return cart.map(function(i){return i.url+'|'+i.size+'|'+i.color+'|'+i.qty;}).join(';');}
+  function coSave(){try{localStorage.setItem(coKey,JSON.stringify(coState));}catch(e){}}
+  function coSync(){var s=cartSig();if(coState.sig!==s){coState={sig:s,done:cart.map(function(){return false;}),opened:-1};coSave();}
+    if(!Array.isArray(coState.done)||coState.done.length!==cart.length)coState.done=cart.map(function(_,ix){return !!(coState.done&&coState.done[ix]);});}
+  function specsOf(i){return 'Size: '+(i.size||'One size')+'  ·  Color: '+(i.color||'As shown')+'  ·  Qty: '+i.qty;}
+  function coOverlay(idx){
+    var i=cart[idx];if(!i)return;
+    var ov=document.getElementById('coOverlay');
+    if(!ov){ov=document.createElement('div');ov.id='coOverlay';document.body.appendChild(ov);}
+    ov.innerHTML='';
+    var card=document.createElement('div');card.className='co-card';
+    var h=document.createElement('h3');h.textContent='🛒 Item '+(idx+1)+' of '+cart.length+' opened on Printify';card.appendChild(h);
+    var nm=document.createElement('p');nm.innerHTML='<b></b>';nm.firstChild.textContent=i.name;card.appendChild(nm);
+    var big=document.createElement('p');big.className='co-big';big.textContent=specsOf(i);card.appendChild(big);
+    var ol=document.createElement('ol');
+    ['In the Printify tab, pick that exact size + color and quantity.',
+     'Tap ADD TO CART on Printify (don\'t pay yet if more items are left).',
+     'Come back to this tab and tap the button below — the next item opens automatically.'].forEach(function(t){
+      var li=document.createElement('li');li.textContent=t;ol.appendChild(li);});
+    card.appendChild(ol);
+    var copy=document.createElement('button');copy.className='big-btn ghost';copy.textContent='📋 Copy size / color / qty';
+    copy.addEventListener('click',function(){
+      var txt=i.name+' — '+specsOf(i);
+      function ok(){copy.textContent='✅ Copied!';}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){window.prompt('Copy this:',txt);});
+      else window.prompt('Copy this:',txt);});
+    card.appendChild(copy);
+    var next=document.createElement('button');next.className='big-btn';
+    var isLast=idx>=cart.length-1;
+    next.textContent=isLast?'✅ Added it — back to counter to finish':'✅ Added it — open Item '+(idx+2)+' of '+cart.length;
+    next.addEventListener('click',function(){ov.hidden=true;coMarkDone(idx);});
+    card.appendChild(next);
+    var later=document.createElement('button');later.className='big-btn ghost';later.textContent='Not yet — keep checklist';
+    later.addEventListener('click',function(){ov.hidden=true;renderCounter();});
+    card.appendChild(later);
+    ov.appendChild(card);ov.hidden=false;
+  }
+  function coOpen(idx){
+    var i=cart[idx];if(!i)return;
+    coState.opened=idx;coSave();
+    window.open(i.url,'_blank','noopener');
+    coOverlay(idx);renderCounter();
+  }
+  function coMarkDone(idx){
+    coState.done[idx]=true;coSave();
+    var nxt=-1;for(var k=0;k<cart.length;k++)if(!coState.done[k]){nxt=k;break;}
+    if(nxt>=0){coOpen(nxt);}
+    else{renderCounter();toast('🎉 All '+cart.length+' item(s) added — tap the cart icon on Printify and pay there!');}
+  }
+  function renderCheckout(links){
+    coSync();
+    var doneCount=coState.done.filter(Boolean).length;
+    var cur=-1;for(var k=0;k<cart.length;k++)if(!coState.done[k]){cur=k;break;}
+    var prog=document.createElement('p');prog.className='co-progress';
+    prog.textContent=cart.length?(doneCount>=cart.length?'✅ All '+cart.length+' item(s) added to Printify — pay in their cart!':
+      '🧾 Checkout: Item '+(cur+1)+' of '+cart.length+'  ('+doneCount+' done)'):'';links.appendChild(prog);
+    var bar=document.createElement('div');bar.className='co-bar';
+    var fill=document.createElement('i');fill.style.width=(cart.length?Math.round(doneCount/cart.length*100):0)+'%';bar.appendChild(fill);links.appendChild(bar);
+    var list=document.createElement('div');list.className='co-list';
+    cart.forEach(function(i,idx){
+      var row=document.createElement('div');row.className='co-row'+(coState.done[idx]?' done':idx===cur?' current':'');
+      var chk=document.createElement('span');chk.className='co-check';chk.textContent=coState.done[idx]?'✅':(idx===cur?'👉':'⬜');row.appendChild(chk);
+      var info=document.createElement('div');info.className='co-info';
+      var b=document.createElement('b');b.textContent='Item '+(idx+1)+' of '+cart.length+': '+i.name;info.appendChild(b);
+      var sp=document.createElement('span');sp.className='co-specs';sp.textContent=specsOf(i)+'  ·  '+i.price;info.appendChild(sp);
+      row.appendChild(info);
+      var btn=document.createElement('button');btn.className='co-open';
+      btn.textContent=coState.done[idx]?'Reopen ↗':'Open ↗';
+      btn.addEventListener('click',function(){coOpen(idx);});
+      row.appendChild(btn);
+      if(!coState.done[idx]){
+        var done=document.createElement('button');done.className='co-open';done.textContent='Added ✓';
+        done.addEventListener('click',function(){coMarkDone(idx);});
+        row.appendChild(done);}
+      list.appendChild(row);});
+    links.appendChild(list);
+    if(cur>=0){
+      var rem=document.createElement('div');rem.className='co-reminder';
+      var rb=document.createElement('b');rb.textContent='👀 On Printify pick exactly:';rem.appendChild(rb);
+      var big=document.createElement('div');big.className='co-big';big.textContent=cart[cur].name+' — '+specsOf(cart[cur]);rem.appendChild(big);
+      var steps=document.createElement('div');
+      steps.textContent='Pick size/color/qty → ADD TO CART → come back here → tap “Added ✓” and the next item opens. Pay once at the end in Printify\'s cart.';
+      rem.appendChild(steps);links.appendChild(rem);
+      var main=document.createElement('button');main.className='big-btn cart-add-btn';
+      main.textContent=(doneCount===0&&coState.opened<0?'▶ Start checkout — open Item 1 of '+cart.length+' on Printify ↗':
+        '▶ Open Item '+(cur+1)+' of '+cart.length+' on Printify ↗');
+      main.addEventListener('click',function(){coOpen(cur);});
+      links.appendChild(main);
+      if(cart.length>1){
+        var all=document.createElement('button');all.className='big-btn ghost';
+        all.textContent='🗂️ Open all '+cart.length+' items in tabs at once';
+        all.addEventListener('click',function(){
+          var opened=0;cart.forEach(function(i){if(window.open(i.url,'_blank','noopener'))opened++;});
+          toast(opened>=cart.length?'🗂️ All '+cart.length+' tabs opened — add each with its size/color/qty from the checklist!':
+            '⚠️ Browser blocked some tabs ('+opened+'/'+cart.length+' opened) — use the Item 1 of '+cart.length+' sequence instead.');
+          if(cur>=0)coOverlay(cur);});
+        links.appendChild(all);}
+    }else if(cart.length){
+      var fin=document.createElement('a');fin.className='big-btn cart-add-btn';
+      fin.href=cfg.STORE_URL;fin.target='_blank';fin.rel='noopener';
+      fin.textContent='💳 Open Printify — tap their cart icon to pay ↗';links.appendChild(fin);
+      var reset=document.createElement('button');reset.className='big-btn ghost';reset.textContent='↺ Restart checklist';
+      reset.addEventListener('click',function(){coState={sig:cartSig(),done:cart.map(function(){return false;}),opened:-1};coSave();renderCounter();});
+      links.appendChild(reset);
+    }
+  }
+
   function renderCounter(){
     var box=document.getElementById('counterItems');box.innerHTML='';
     cart.forEach(function(i,idx){box.appendChild(cartLineHTML(i,idx,false));});
@@ -444,10 +562,7 @@
     document.getElementById('counterSubtotal').textContent=money(cartSubtotal());
     document.getElementById('counterTotal').textContent=money(cartSubtotal())+' + shipping/tax';
     var links=document.getElementById('counterBuyLinks');links.innerHTML='';
-    cart.forEach(function(i){
-      var a=document.createElement('a');a.className='big-btn cart-add-btn';a.href=i.url;a.target='_blank';a.rel='noopener';
-      a.textContent='💳 Finish & pay on Printify — '+i.name+' ('+i.size+', ×'+i.qty+') ↗';
-      links.appendChild(a);});
+    renderCheckout(links);
     var store=document.createElement('a');store.className='big-btn ghost';
     store.href=cfg.STORE_URL;store.target='_blank';store.rel='noopener';
     store.textContent='Open the full Untamed store ↗';links.appendChild(store);}
