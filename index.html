@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/store-scene.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=25">
+<link rel="stylesheet" href="app.css?v=28">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -81,7 +81,7 @@
 </main>
 
 
-<!-- v25 PHONE FLOW: grab -> POV -> phone OS -->
+<!-- v27 PHONE FLOW (v25 flow, Untamed-branded OS): grab -> POV -> phone OS -->
 <section id="phoneFlow" hidden aria-label="Worker phone">
   <img id="pfGrab" class="pf-frame" src="assets/phone-grab.jpg" alt="Worker grabbing his phone off the counter">
   <img id="pfPov" class="pf-frame" src="assets/phone-pov.jpg" alt="Over his shoulder holding the phone, gym and merch store behind">
@@ -92,14 +92,15 @@
       <button id="pfExpand" aria-label="Expand phone fullscreen">⛶</button>
       <button id="pfClose" aria-label="Put phone down">✕</button></div>
     <div id="pfHome" class="pf-screen">
-      <img class="pf-wall" src="assets/logo.png" alt="">
+      <img id="pfWall" class="pf-wall" src="assets/wallpaper-lion-green.jpg" alt="">
       <div class="pf-apps">
-        <button data-app="fit"><img src="assets/logo.png" alt=""><span>Untamed Fit</span></button>
-        <button data-app="music"><b>🎵</b><span>Music</span></button>
-        <button data-app="browser"><b>🌐</b><span>Browser</span></button>
-        <button data-app="merch"><b>🛍️</b><span>Merch</span></button>
-        <button data-app="photos"><b>📸</b><span>Photos</span></button>
-        <button data-app="settings"><b>⚙️</b><span>Settings</span></button>
+        <button data-app="fit"><img src="assets/icon-fit.png" alt=""><span>Untamed Fit</span></button>
+        <button data-app="center"><img src="assets/icon-center.png" alt=""><span>Untamed Fitness Center</span></button>
+        <button data-app="music"><img src="assets/icon-music.png" alt=""><span>Untamed Music</span></button>
+        <button data-app="merch"><img src="assets/icon-merch.png" alt=""><span>Untamed Merch</span></button>
+        <button data-app="browser"><img src="assets/icon-browser.png" alt=""><span>Browser</span></button>
+        <button data-app="photos"><img src="assets/icon-photos.png" alt=""><span>Photos</span></button>
+        <button data-app="settings"><img src="assets/icon-settings.png" alt=""><span>Settings</span></button>
       </div>
       <p class="pf-homehint">Tap an app • ⛶ fullscreen • ✕ put phone down</p>
     </div>
@@ -109,28 +110,60 @@
       <h3>UNTAMED FIT</h3><button id="pfTapStart">Tap to start</button>
       <button class="pf-back" data-home>← Home</button>
     </div>
+    <div id="pfCenter" class="pf-screen pf-apppage" hidden>
+      <button class="pf-back" data-home>← Home</button>
+      <div class="pf-brandhead"><img src="assets/icon-center.png" alt=""><h3>Untamed<br>Fitness Center</h3></div>
+      <div class="pf-membercard">
+        <img src="assets/lion-logo.png" alt="">
+        <div><small>UNTAMED MEMBER</small><b id="pfMemberName">Guest</b>
+        <span id="pfMemberSince">Sign up at the desk to get your card</span></div>
+      </div>
+      <div class="pf-info"><b>🕐 Hours</b><p>Mon–Sat 5 AM – 10 PM<br>Sunday 8 AM – 6 PM</p>
+      <small>Placeholder hours — KG sets the real ones.</small></div>
+      <div class="pf-info"><b>🏋️ Train with KG</b><p>Book a session, check the schedule and message your coach in the Untamed Fit app.</p></div>
+      <button id="pfBook" class="pf-bigbtn">Book training →</button>
+      <button id="pfCenterMerch" class="pf-bigbtn ghost">Shop Untamed Merch</button>
+    </div>
     <div id="pfMusic" class="pf-screen pf-apppage" hidden>
-      <button class="pf-back" data-home>← Home</button><h3>🎵 Music</h3>
+      <button class="pf-back" data-home>← Home</button>
+      <div class="pf-brandhead"><img src="assets/icon-music.png" alt=""><h3>Untamed<br>Music</h3></div>
       <p id="pfNow">Store playlist</p>
       <div class="pf-row"><button id="pfPrev">⏮</button><button id="pfPlay">▶️</button><button id="pfNext">⏭</button></div>
-      <input id="pfYtQ" placeholder="Search YouTube workout music">
-      <div class="pf-row"><button id="pfYtGo">▶ YouTube</button><a id="pfYtOpen" target="_blank" rel="noopener">Open ↗</a></div>
-      <iframe id="pfYt" title="YouTube player" allow="autoplay; encrypted-media" allowfullscreen hidden></iframe>
+      <input id="pfYtQ" placeholder="Search songs, artists, workout mixes">
+      <div class="pf-row"><button id="pfYtGo">▶ Play</button><a id="pfYtOpen" target="_blank" rel="noopener">Open ↗</a></div>
+      <iframe id="pfYt" title="Untamed Music player" allow="autoplay; encrypted-media" allowfullscreen hidden></iframe>
+      <p class="pf-note">Every song, one search — powered inside Untamed Music.</p>
     </div>
     <div id="pfBrowser" class="pf-screen pf-apppage" hidden>
-      <button class="pf-back" data-home>← Home</button><h3>🌐 Browser</h3>
+      <button class="pf-back" data-home>← Home</button>
+      <div class="pf-brandhead"><img src="assets/icon-browser.png" alt=""><h3>Browser</h3></div>
       <div class="pf-row"><input id="pfUrl" value="https://untamed-fitness-training.printify.me/"><button id="pfGo">Go</button></div>
       <a id="pfOpenFull" target="_blank" rel="noopener">Open full ↗</a>
       <iframe id="pfWeb" title="In-phone browser"></iframe>
       <p class="pf-note">Some sites block framing — use Open full.</p>
     </div>
     <div id="pfPhotos" class="pf-screen pf-apppage" hidden>
-      <button class="pf-back" data-home>← Home</button><h3>📸 Photos</h3>
+      <button class="pf-back" data-home>← Home</button>
+      <div class="pf-brandhead"><img src="assets/icon-photos.png" alt=""><h3>Photos</h3></div>
       <div class="pf-gallery">
         <img src="assets/logo.png" alt="Untamed logo"><img src="assets/lion-wall-badge.jpg" alt="Lion badge">
-        <img src="assets/untamed-wordmark.png" alt="Untamed wordmark"><img src="assets/store-scene.jpg" alt="Store">
+        <img src="assets/untamed-shield.png" alt="Untamed Fit shield"><img src="assets/untamed-drip-lion-bw.png" alt="Drip Untamed lion"><img src="assets/lion-white.png" alt="White lion"><img src="assets/lion-black.png" alt="Black lion"><img src="assets/untamed-wordmark.png" alt="Untamed wordmark"><img src="assets/store-scene.jpg" alt="Store">
         <img src="assets/fitness-center-entrance.jpg" alt="Fitness center"><img src="assets/membership-desk.jpg" alt="Membership desk">
+        <img src="assets/wallpaper-lion-green.jpg" alt="Green lion wallpaper"><img src="assets/wallpaper-flame-lion.jpg" alt="Flame lion wallpaper">
       </div>
+    </div>
+    <div id="pfSettings" class="pf-screen pf-apppage" hidden>
+      <button class="pf-back" data-home>← Home</button>
+      <div class="pf-brandhead"><img src="assets/icon-settings.png" alt=""><h3>Settings</h3></div>
+      <p class="pf-setlabel">🖼️ Phone wallpaper</p>
+      <div class="pf-walls" id="pfWalls">
+        <button data-wall="assets/wallpaper-lion-green.jpg"><img src="assets/wallpaper-lion-green.jpg" alt=""><span>Green Lion</span></button>
+        <button data-wall="assets/wallpaper-text-black.jpg"><img src="assets/wallpaper-text-black.jpg" alt=""><span>Black Text</span></button>
+        <button data-wall="assets/wallpaper-gym.jpg"><img src="assets/wallpaper-gym.jpg" alt=""><span>The Gym</span></button>
+        <button data-wall="assets/wallpaper-flame-lion.jpg"><img src="assets/wallpaper-flame-lion.jpg" alt=""><span>Flame Lion</span></button>
+      </div>
+      <p class="pf-note">Wallpaper saves on this device and stays next time you pick up the phone.</p>
+      <button id="pfOffice" class="pf-bigbtn ghost">🪑 Manager's office settings</button>
     </div>
   </div>
   <button id="pfSkip">Skip ›</button>
@@ -172,6 +205,10 @@
   <button class="shop-hot" data-section="Long Sleeve" style="left:54%;top:53.5%;width:12.5%;height:30%" aria-label="Long sleeve and jackets rack"><span>🧥 LONG SLEEVE</span></button>
   <button class="shop-hot" data-section="Home & Living" style="left:33.5%;top:44.5%;width:27%;height:9%" aria-label="Bags and home shelf under the sign"><span>🛋️ HOME — walk up</span></button>
   <button class="shop-hot" data-section="Kids" style="left:0.5%;top:60.5%;width:14.5%;height:32%" aria-label="Kids and pets corner"><span>🧒 KIDS & PETS</span></button>
+  <div class="iam-hoodie" aria-label="I AM WHAT I AM black hoodie on the rack"><div class="iam-hood"></div><div class="iam-design"><b><u>I</u> <u>A</u><u>M</u> <u>W</u><u>H</u><u>A</u><u>T</u> <u>I</u> <u>A</u><u>M</u></b><span>-DEDICATED 🤑🔑</span><span>- BEAST 🦍🐺</span><span>- COMPETITIVE 🏀🏈🥊</span><span>- WARRIOR 💪💪</span><span>- KING 👑👑</span><span>- CLUTCH ♟️♟️</span><span>- GREATNESS 🏆🏆</span></div></div>
+  <img class="logo-overlay shield-overlay" src="assets/untamed-shield.png" alt="" aria-hidden="true">
+  <img class="logo-overlay drip-overlay" src="assets/untamed-drip-text.png" alt="" aria-hidden="true">
+  <img class="logo-overlay keychain-overlay" src="assets/lion-white.png" alt="" aria-hidden="true">
   <img class="logo-overlay wordmark-overlay" src="assets/untamed-wordmark.png" alt="" aria-hidden="true">
   <img class="logo-overlay lion-overlay" src="assets/lion-wall-badge.jpg" alt="" aria-hidden="true">
   <div class="fitting-sign" style="left:88%;top:23%;width:24%;text-align:center" aria-hidden="true">Fitting Rooms</div>
@@ -207,7 +244,7 @@
  </div>
  <p class="shop-hint">🚶 Walk the store — tap a section to zoom in close 🎮</p>
  <div id="gtaMenu" hidden role="dialog" aria-label="Shop menu">
-   <div class="gta-head"><div class="gta-title"><b>UNTAMED</b><small id="gtaSection">TEES</small></div><button id="fontBtn" data-tip="Menu font — tap for next" aria-label="Change menu font">Aa</button><img class="gta-logo" src="assets/lion-logo.png" alt="Untamed lion logo"><button id="gtaClose" aria-label="Close menu">✕</button></div>
+   <div class="gta-head"><div class="gta-title"><span class="title-row"><b>UNTAMED</b><img class="title-logo" src="assets/lion-logo.png" alt="Untamed lion logo"></span><small id="gtaSection">TEES</small></div><span class="font-btns"><button id="fontBtnTitle" class="font-btn font-title-btn" data-tip="Title font — tap for next" aria-label="Change title font">Aa<sup>1</sup><small>Title</small></button><button id="fontBtnList" class="font-btn font-list-btn" data-tip="List font — tap for next" aria-label="Change list font">Aa<sup>2</sup><small>List</small></button></span><button id="gtaClose" aria-label="Close menu">✕</button></div>
    <div class="gta-body"><div id="gtaList" role="listbox" aria-label="Items"></div></div>
    <div id="gtaItemInfo" aria-live="polite"></div>
    <div class="gta-foot">↑↓ / scroll to browse · tap = details</div>
@@ -417,6 +454,6 @@
 <button id="soundBtn" aria-label="Toggle store music" data-tip="Store music on/off">🔊</button>
 
 <script src="catalog.js"></script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

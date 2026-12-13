@@ -812,3 +812,54 @@ body.door-open .fc-stage{transform:scale(2.2);transform-origin:88% 34%;transitio
 .pf-gallery img{width:100%;height:150px;object-fit:cover;border-radius:14px;border:1px solid var(--theme2)}
 .pf-note{font-size:12px;opacity:.85}
 .fc-phone .fc-chip.always{bottom:auto;top:-14px;z-index:7}
+
+/* ===== v26 Untamed-branded phone OS ===== */
+.pf-wall{opacity:1}
+#pfHome{background:#021207}
+.pf-apps button span{font-size:12.5px;line-height:1.15;text-shadow:0 1px 5px #000,0 0 8px rgba(0,0,0,.8);max-width:104px}
+.pf-brandhead{display:flex;align-items:center;gap:13px;margin:8px 0 14px}
+.pf-brandhead img{width:56px;height:56px;border-radius:15px;border:1px solid var(--theme2);box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.pf-brandhead h3{margin:0;font-size:27px;line-height:1.05;letter-spacing:.5px}
+.pf-membercard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#14532d,#052e16 60%,#000);border:1px solid var(--theme2);border-radius:18px;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.6),0 0 18px rgba(34,197,94,.35);margin:14px 0}
+.pf-membercard img{width:64px;height:90px;object-fit:contain}
+.pf-membercard small{letter-spacing:2px;opacity:.85}
+.pf-membercard b{display:block;font-size:22px;margin:3px 0}
+.pf-membercard span{font-size:13px;opacity:.9}
+.pf-info{background:rgba(255,255,255,.06);border:1px solid rgba(74,222,128,.4);border-radius:15px;padding:13px 15px;margin:11px 0}
+.pf-info p{margin:6px 0}
+.pf-bigbtn{display:block;width:100%;background:var(--theme2);color:#021207;border:none;border-radius:99px;padding:14px;font-size:17px;font-weight:900;cursor:pointer;margin:11px 0}
+.pf-bigbtn.ghost{background:rgba(0,0,0,.55);color:#fff;border:1px solid var(--theme2)}
+.pf-bigbtn:hover{transform:scale(1.03)}
+.pf-setlabel{font-weight:900;font-size:17px;margin:14px 0 9px}
+.pf-walls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-walls button{background:none;border:2px solid transparent;border-radius:17px;padding:4px;color:#fff;font-weight:800;cursor:pointer;transition:transform .18s}
+.pf-walls button:hover{transform:scale(1.05)}
+.pf-walls button.on{border-color:var(--theme2);box-shadow:0 0 16px rgba(34,197,94,.7)}
+.pf-walls img{width:100%;height:190px;object-fit:cover;border-radius:13px;display:block;margin-bottom:6px}
+.pf-wall{opacity:.62}
+#pfHome::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 35%,transparent 65%,rgba(0,0,0,.55));pointer-events:none}
+.pf-apps,.pf-homehint{z-index:1}
+.pf-apps img{width:68px;height:68px}
+
+/* ===== v27 logos, phone close to worker, I AM hoodie ===== */
+.fc-phone{left:5.5%;top:63%;width:19%;height:24%}
+.counter-phone{left:8%;bottom:8%;width:76%;height:42%}
+.shield-overlay{left:63.5%;top:46%;width:5.5%}
+.drip-overlay{left:20.5%;top:15%;width:9%;opacity:.92}
+.keychain-overlay{left:59%;top:47.5%;width:3.2%;filter:drop-shadow(0 0 6px var(--theme2))}
+.iam-hoodie{position:absolute;left:22.2%;top:54%;width:12.5%;aspect-ratio:.82;background:linear-gradient(160deg,#26262b,#050506 65%);clip-path:polygon(32% 4%,68% 4%,86% 14%,100% 42%,88% 48%,86% 100%,14% 100%,12% 48%,0 42%,14% 14%);pointer-events:none;z-index:3;filter:drop-shadow(0 10px 14px rgba(0,0,0,.8))}
+.iam-hood{position:absolute;left:31%;top:1%;width:38%;height:15%;border-radius:50% 50% 42% 42%;background:#111;border:2px solid #333}
+.iam-design{position:absolute;left:17%;right:13%;top:19%;color:#fff;font-family:Arial Black,Arial,sans-serif;line-height:1.55;text-shadow:0 1px 2px #000}
+.iam-design b{display:block;font-size:clamp(5px,.82vw,13px);letter-spacing:.02em;white-space:nowrap}
+.iam-design span{display:block;font-size:clamp(4px,.62vw,10px);white-space:nowrap}
+
+/* v28: logo beside title word + two independent font cyclers */
+#gtaMenu .title-row{display:flex;align-items:center;gap:8px;min-width:0}
+#gtaMenu .title-logo{position:static!important;width:34px;height:34px;object-fit:contain;flex:none;border-radius:8px}
+#gtaMenu .font-btns{display:flex;gap:5px;flex:none}
+#gtaMenu .font-btn{background:#000;color:#86efac;border:1px solid #22c55e;border-radius:8px;width:42px;height:38px;cursor:pointer;font-weight:900;flex:none;line-height:1;padding:2px 0}
+#gtaMenu .font-btn sup{font-size:9px;margin-left:1px}
+#gtaMenu .font-btn small{display:block;font-size:8px;letter-spacing:.5px;text-transform:uppercase;font-weight:800;margin-top:2px}
+#gtaMenu .font-list-btn{border-style:dashed;color:#fff}
+#gtaMenu .gta-item{font-family:var(--um-list-font,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif)}
+@media(max-width:640px){#gtaMenu .title-logo{width:28px;height:28px}#gtaMenu .font-btn{width:38px}}

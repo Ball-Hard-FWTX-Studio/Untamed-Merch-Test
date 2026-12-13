@@ -1,7 +1,21 @@
-# What's Changed — Untamed Merch v25.0.0
+# What's Changed — Untamed Merch v28.0.0
 
-- Phone on counter bigger with green glow pulse + label, easy to find.
-- Tap phone: worker grabs it (new scene), fade, over-shoulder POV holding phone with gym/merch behind, zoom to phone.
-- Phone OS home screen: Untamed Fit (splash in phone, Tap to start = fullscreen Fit), Music (store player + YouTube search), Browser (address bar, in-phone frame, open full), Merch, Photos (logo gallery), Settings (manager's office).
-- Expand ⛶ fullscreen phone, shrink back to POV; ✕ put phone down; Skip button.
-- Everything else from v24 kept: 61 items, login, music, office, themes, checkout.
+- Sidebar list header: small logo next to X/Aa removed; logo now sits right of UNTAMED in the title.
+- Two smaller font buttons side by side: **Aa¹ Title** changes the top title font, **Aa² List** changes only the item-list font. Independent, both remembered on the device. List starts on Default (unchanged look).
+- Everything else kept.
+
+# What's Changed — Untamed Merch v26.0.0
+
+Phone branding upgrade only — everything else from v25 kept (61 items, login, music, office, themes, checkout, grab → POV → phone OS flow).
+
+- Phone home screen is fully UNTAMED-branded: real lion logo icon for Untamed Fit, branded green/black icons for Untamed Fitness Center, Untamed Music, Untamed Merch, Browser, Photos, Settings.
+- 4 Untamed lion wallpapers made from the logo pack: Green Lion, Black Text, The Gym, Flame Lion. Green Lion is the default.
+- Settings app inside the phone: pick a wallpaper, it saves on the device and stays next time. Manager's office settings still one tap away inside it.
+- Music app renamed **Untamed Music** — its own branded page (lion icon header, store playlist controls, song search + play inside the page; no outside branding except the player itself).
+- New **Untamed Fitness Center** app: membership card (shows your name/member-since after desk signup, Guest before), hours, Book training button into the Untamed Fit splash, shop merch shortcut.
+- Brand is UNTAMED everywhere; "Untamed Fit" only on the Fit app itself.
+
+## v27.0.0
+- Phone sits close to the worker on the counter; worker in Untamed gear with UNTAMED FITNESS CENTER badge, shield chest/sleeve patches.
+- KG (bald, full beard, GTA style) seated in manager's office and training in store; big Untamed back logo.
+- I AM WHAT I AM hoodie back design front-visible on store rack; uploaded drip/shield/lion logos mixed into store + phone Photos; logo pack updated.

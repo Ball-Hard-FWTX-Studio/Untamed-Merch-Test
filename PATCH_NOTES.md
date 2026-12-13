@@ -1,3 +1,10 @@
+# Patch Notes v28.0.0 (2026-12-13)
+- PHONE BRANDING ONLY (v25 flow/features kept): branded icons assets/icon-{fit,center,music,merch,browser,photos,settings}.png (real lion logo for Fit; green/black Untamed style for the rest).
+- 4 WALLPAPERS from logo pack: assets/wallpaper-{lion-green,text-black,gym,flame-lion}.jpg; Settings app inside phone picks + persists (localStorage untamedPhoneWallpaper), manager's office still linked inside Settings.
+- UNTAMED MUSIC: renamed/rebranded music page, search+play wraps the video player inside (no outside branding except player itself).
+- UNTAMED FITNESS CENTER app: membership card (untamedMember name/since, Guest fallback), placeholder hours (KG sets real), Book training -> Fit splash, merch shortcut.
+- Brand = UNTAMED; "Untamed Fit" only for the Fit app. Cache-bust ?v=26. 61 items intact.
+
 # Patch Notes v25.0.0 (2026-12-13)
 - MEMBERSHIP DESK on first merch entry: new GTA scene assets/membership-desk.jpg, paper signup/login/guest, card+keychain handoff animation, localStorage member, header chip, logout in office. Never blocks shopping.
 - MUSIC framework: UNTAMED_PLAYLIST commented slots in app.js, assets/music/README-MUSIC.md, ad-1.mp3 every 3 songs silent-if-missing, 🔊 toggle, office on/off+volume(0.25)+prev/next, first-tap autoplay only, no tracks shipped.
