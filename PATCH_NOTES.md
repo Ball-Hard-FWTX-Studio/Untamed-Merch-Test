@@ -1,5 +1,23 @@
 # Patch Notes
 
+## v15.0.0 (2026-12-12)
+- LOGO CURTAINS (Derrick): Untamed roaring lion head printed centered
+  on each green fitting room curtain, branded-store style.
+  Everything else from v14 unchanged.
+
+## v14.0.0 (2026-12-12)
+- REAL FITTING ROOMS as an extra section (Derrick/Kevin): right wall
+  now has green neon UNTAMED FIT + Fitting Rooms signs directly over
+  real stalls with green curtains, mirror, bench and Untamed hoodies
+  on hooks — sign sits over the actual fitting room it labels.
+  Tap the fitting rooms = camera zooms to the stalls and the try-on
+  menu opens (🚪 FITTING ROOMS · TRY IT ON) — pick an item and it
+  lands on the character, like trying it on in the fitting room.
+- Weight platform + lifter in Untamed gear kept (v13). Note: the
+  scene edit replaced the small back-wall jewelry case visual with
+  the fitting stalls — Jewelry dept/menu/glass-case close-up still
+  work from the department rail. Includes v13 + v12 (Printify API).
+
 ## v13.0.0 (2026-12-12)
 - WEIGHT PLATFORM IN THE STORE (Kevin's call): the big jewelry glass
   case bottom-right is GONE from prime floor space. In its place: a

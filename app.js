@@ -334,7 +334,7 @@
       zoomOutBtn=document.getElementById('zoomOutBtn');
   var ZOOM={'Tees':[10,46,2.05],'Hoodies':[34,70,1.9],
     'Beanies & Hats':[66,45,2.2],'Long Sleeve':[60,68,1.9],
-    'Jewelry':[75,59,2.0],'Accessories':[75,59,2.0],
+    'Jewelry':[75,59,2.0],'__fitting':[86,42,1.8],'Accessories':[75,59,2.0],
     'Bags':[47,49,1.9],'Phone Cases':[47,49,1.9],
     'Drinkware':[47,49,1.9],'Home & Living':[47,49,1.9],
     'Kids':[7,77,1.9],'Pets':[7,77,1.9],'Bottoms':[10,62,1.9],'Shoes':[10,62,1.9],'Jackets & Activewear':[84,79,1.65],'Dresses & Swim':[10,46,1.9],'Socks':[66,45,1.9],'Keychains & Pins':[75,59,2.0],'Stationery':[47,49,1.9],'All Merch':[46,30,1.0]};
@@ -351,7 +351,11 @@
     h.addEventListener('click',function(){var sec=h.getAttribute('data-section');
       if(sec==='__counter'){document.getElementById('cartBtn').click();return;}
       h.classList.add('picked'); /* highlight the section first */
-      setTimeout(function(){h.classList.remove('picked');zoomTo(sec);openSection(sec);},240);});});
+      setTimeout(function(){h.classList.remove('picked');
+        if(sec==='__fitting'){ /* fitting rooms: zoom to the stalls, try-on menu opens */
+          zoomTo('__fitting');openSection('All Merch');
+          document.getElementById('gtaSection').textContent='🚪 FITTING ROOMS · TRY IT ON';}
+        else{zoomTo(sec);openSection(sec);}},240);});});
   document.getElementById('gtaClose').addEventListener('click',zoomOut);
   document.getElementById('detailClose').addEventListener('click',function(){detail.hidden=true;});
   document.getElementById('shopGridBtn').addEventListener('click',showGrid);
