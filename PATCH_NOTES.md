@@ -1,5 +1,31 @@
 # Patch Notes
 
+## v9.0.0 — 2026-12-12 (Bully B)
+- GTA SPLASH FIX (Derrick: splash looked polygon, not GTA style): new
+  gym-interior.jpg in GTA V PS5 animated-but-somewhat-realistic game
+  style matching the store scenes — same panoramic Fitness Center
+  walk-in layout (apparel racks left, dumbbells/treadmills/benches
+  center, people training/shopping right), blue polygon lion replaced
+  by a big glowing GREEN roaring lion head + UNTAMED FITNESS CENTER
+  sign, green/black/white theme, green neon. Splash ring/particles/
+  title/bar recolored blue -> green to match. Timings unchanged
+  (5.1s initial / 4.8s store entry / ~6.5s cap), splash still removed
+  from DOM, no service worker, no redirect.
+- REAL PRODUCT IMAGES ON ALL 42: every catalog.js image is now that
+  product's real Printify mockup from its product page og:image
+  (images-api.printify.com / Printify CDN) — grid, try-on, detail and
+  cart show the actual digitized product like Ball Hard, no more
+  lion logo on every item. All 42 image URLs verified loading
+  (one S3 mockup that 403s even on Printify's own page swapped to its
+  working CloudFront twin).
+- STRICT DEPARTMENTS: every product carries an explicit "dept"
+  matching its Printify type — Bottoms 18 (shorts/joggers/leggings/
+  sweatpants), Tees 9 (tee/tank/polo/crop/baby tee), Hoodies 5,
+  Long Sleeve 3, Beanies & Hats 2, Jackets & Activewear 2, Bags 1,
+  Phone Cases 1, Stationery 1. app.js catOf() uses dept when present
+  and auto-categorizes new products by strict type keywords
+  (25/25 rule tests pass). Dept label shows on grid cards + menu info.
+
 ## v8.0.0 — 2026-12-12 (Bully B)
 - PERFECT-STOREFRONT FIRST VIEW: whole-store scene regenerated from
   Derrick's Ball Hard perfect storefront screenshot — same eye-level

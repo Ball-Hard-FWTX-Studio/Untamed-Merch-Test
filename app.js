@@ -1,5 +1,6 @@
-// Untamed Merch v5.0.0 — GTA-style Untamed Pro Shop (ported from Ball Hard Merch v20),
-// green/black/white lion theme. Blue splash kept (+3s: 5.1s initial / 4.8s entry / ~6.5s cap).
+// Untamed Merch v9.0.0 — GTA-style Untamed Pro Shop (ported from Ball Hard Merch v20),
+// green/black/white lion theme. v9 GTA green-lion splash (+3s: 5.1s initial / 4.8s entry / ~6.5s cap),
+// real Printify mockup image + strict dept on all 42 products.
 // v4/v3 notes: — master workflow rules baked in:
 // HTML splash (no iOS startup images) • NO service worker • NO redirect
 // Store iframe loads immediately behind splash • splash REMOVED from DOM after fade
@@ -17,6 +18,7 @@
   var frameLoaded = true; /* v5: store is in-app; splash ends at its minimum display */
   var cfg = { STORE_URL: 'https://untamed-fitness-training.printify.me/' };
   var catalog = window.UNTAMED_CATALOG || {products:[]};
+  var DEPTS=['Tees','Hoodies','Long Sleeve','Bottoms','Shoes','Jackets & Activewear','Dresses & Swim','Socks','Beanies & Hats','Jewelry','Accessories','Keychains & Pins','Bags','Phone Cases','Drinkware','Home & Living','Stationery','Kids','Pets','All Merch'];
   var storeScene = document.getElementById('storeScene');
   var storeGrid = document.getElementById('storeGrid');
   var counterPage = document.getElementById('counterPage');
@@ -28,7 +30,7 @@
       var a=document.createElement('a');a.className='product-card';a.href=p.url;a.target='_blank';a.rel='noopener';
       var img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';
       var b=document.createElement('b');b.textContent=p.name;
-      var s=document.createElement('span');s.textContent=p.price+'  ·  Buy on Printify ↗';
+      var s=document.createElement('span');s.textContent=p.price+'  ·  '+catOf(p)+'  ·  Buy on Printify ↗';
       a.appendChild(img);a.appendChild(b);a.appendChild(s);g.appendChild(a);
     });
   })();
@@ -52,7 +54,7 @@
     if (!canvas || reducedMotion) return function () {};
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, raf = 0, stopped = false;
-    var colors = ['#64b5f6', '#1e88e5', '#a8d4ff', '#e3f2fd', '#ffffff'];
+    var colors = ['#4ade80', '#16a34a', '#bbf7d0', '#dcfce7', '#ffffff'];
     var motes = [];
     function resize() {
       var r = canvas.getBoundingClientRect();
@@ -90,7 +92,7 @@
         ctx.save();
         ctx.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(p.phase));
         ctx.fillStyle = p.color;
-        ctx.shadowColor = '#42a5f5';
+        ctx.shadowColor = '#4ade80';
         ctx.shadowBlur = 8;
         ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
@@ -182,26 +184,33 @@
   }
 
   /* ===== v5 GTA STORE (ported from Ball Hard v15-v20) ===== */
-  function catOf(p){var n=p.name.toLowerCase();
-    if(/\bkids?\b|youth|toddler|baby|infant|onesie/.test(n))return 'Kids';
-    if(/\bpet\b|dog|cat bandana|pet bowl|leash|collar/.test(n))return 'Pets';
-    if(/necklace|bracelet|earring|ring|pendant|chain|anklet|jewel/.test(n))return 'Jewelry';
-    if(/keychain|key ring|pin|patch|sticker pack/.test(n))return 'Keychains & Pins';
-    if(/watch|sunglasses|glasses|wallet|belt|scarf|tie|gloves/.test(n))return 'Accessories';
-    if(/phone case|iphone|samsung case|laptop sleeve|airpods|tech case/.test(n))return 'Phone Cases';
-    if(/tote|backpack|duffel|handbag|lunch bag|\bbag\b/.test(n))return 'Bags';
-    if(/mug|tumbler|bottle|glassware|wine glass|flask|koozie|coaster/.test(n))return 'Drinkware';
-    if(/notebook|journal|sticker|calendar|greeting card|planner/.test(n))return 'Stationery';
-    if(/pillow|blanket|bedding|poster|canvas|tapestry|curtain|rug|towel|clock|lamp|candle|ornament|frame|sign|mat|plate|bowl|apron|magnet|puzzle|flag|banner|decal|wall art/.test(n))return 'Home & Living';
-    if(/shoe|sneaker|boot|sandal|slide/.test(n))return 'Shoes';
-    if(/sock/.test(n))return 'Socks';
-    if(/shorts|jogger|legging|pants|trouser|skirt/.test(n))return 'Bottoms';
-    if(/dress|swim|bikini|one-piece/.test(n))return 'Dresses & Swim';
-    if(/jacket|coat|windbreaker|activewear|sports bra|tank|polo/.test(n))return 'Jackets & Activewear';
-    if(/beanie|hat|cap|headband/.test(n))return 'Beanies & Hats';
-    if(/hoodie|sweatshirt|crewneck|pullover|quarter-zip/.test(n))return 'Hoodies';
+  var DEPTS=['Tees','Hoodies','Long Sleeve','Bottoms','Shoes','Jackets & Activewear','Dresses & Swim','Socks','Beanies & Hats','Jewelry','Accessories','Keychains & Pins','Bags','Phone Cases','Drinkware','Home & Living','Stationery','Kids','Pets','All Merch'];
+  /* Strict department by Printify product type. An explicit "dept" field
+     in catalog.js always wins; new products without one are auto-filed
+     by type keywords in the name (order matters: bottoms and hoodies
+     before generic tops, long sleeve before tee, tank/polo = Tees). */
+  function catOf(p){
+    if(p.dept&&DEPTS.indexOf(p.dept)>-1)return p.dept;
+    var n=(' '+p.name.toLowerCase()+' ');
+    if(/\b(kids?|youth|toddler|infant|onesie|bodysuit)\b/.test(n))return 'Kids';
+    if(/\b(pet|dog bandana|cat bandana|pet bowl|leash)\b/.test(n))return 'Pets';
+    if(/\b(shorts|joggers?|leggings?|sweatpants|pants|trousers?|jeans|skirt|boxer briefs|boxers|briefs|underwear|swim trunks|trunks)\b/.test(n))return 'Bottoms';
+    if(/\b(hoodie|hooded sweatshirt|sweatshirt|crewneck|pullover|quarter[- ]zip)\b/.test(n))return 'Hoodies';
+    if(/\b(beanie|hat|cap|snapback|headband|visor)\b/.test(n))return 'Beanies & Hats';
+    if(/\b(phone case|phone cover|iphone|samsung case|laptop sleeve|airpods case)\b/.test(n))return 'Phone Cases';
+    if(/\b(backpack|tote|duffel|handbag|lunch bag|fanny pack|bag)\b/.test(n))return 'Bags';
+    if(/\b(necklace|bracelet|earrings?|pendant|anklet|jewelry|jewellery)\b/.test(n))return 'Jewelry';
+    if(/\b(keychain|key ring|enamel pin|patch)\b/.test(n))return 'Keychains & Pins';
+    if(/\b(mug|tumbler|water bottle|bottle|flask|koozie|coaster|wine glass)\b/.test(n))return 'Drinkware';
+    if(/\b(sticker|notebook|journal|calendar|greeting card|planner)\b/.test(n))return 'Stationery';
+    if(/\b(pillow|blanket|bedding|poster|canvas|tapestry|curtain|rug|towel|clock|lamp|candle|ornament|picture frame|floor mat|apron|magnet|puzzle|flag|banner|decal|wall art)\b/.test(n))return 'Home & Living';
+    if(/\b(shoes?|sneakers?|boots?|sandals?|slides?|slippers?)\b/.test(n))return 'Shoes';
+    if(/\bsocks?\b/.test(n))return 'Socks';
+    if(/\b(dress(?! shirt)|swim|bikini|swimsuit|one-piece)\b/.test(n))return 'Dresses & Swim';
+    if(/\b(jacket|coat|windbreaker|puffer|vest|sports bra|activewear)\b/.test(n))return 'Jackets & Activewear';
     if(/long sleeve/.test(n))return 'Long Sleeve';
-    return 'Tees';}
+    if(/\b(watch|sunglasses|wallet|belt|scarf|gloves)\b/.test(n))return 'Accessories';
+    return 'Tees'; /* tee / t-shirt / shirt / tank / polo / crop top / baby tee */}
   function descOf(p){return p.desc||('Official Untamed '+catOf(p).toLowerCase()+' — printed to order on Printify. Pick size/color on the product page. Train untamed. 🦁');}
   function wearOf(p){var c=catOf(p),n=p.name.toLowerCase();
     if(c==='Jewelry'||c==='Accessories'||c==='Keychains & Pins')return 'case';
@@ -259,7 +268,7 @@
     Array.prototype.forEach.call(gtaList.children,function(el,j){el.classList.toggle('sel',j===i);});
     document.getElementById('gtaPreviewName').textContent=p.name.trim();
     document.getElementById('gtaPreviewPrice').textContent=p.price;
-    document.getElementById('gtaItemInfo').innerHTML='<b>'+p.price+'</b> · 🚚 Shipping calculated at Printify checkout<br><small>'+descOf(p)+'</small>';
+    document.getElementById('gtaItemInfo').innerHTML='<b>'+p.price+'</b> · '+catOf(p)+' · 🚚 Shipping calculated at Printify checkout<br><small>'+descOf(p)+'</small>';
     var wear=wearOf(p);
     document.getElementById('tryOnNote').textContent=
       wear==='case'?'💎 On the glass counter… tap item for details':
