@@ -1,0 +1,415 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#04101f;color:#fff;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- ANIMATED FITNESS-CENTER SPLASH v3 (blue theme) ----------
+   First-person walk-in: panoramic gym/store interior pans slowly left-right
+   like scanning the room after walking through the door. Spinning ring
+   loader with the Untamed logo + rising energy particles on top. */
+.splash-screen{position:fixed;inset:0;z-index:100;overflow:hidden;background:#04101f;
+ transition:opacity .6s ease}
+.splash-screen.fade{opacity:0;pointer-events:none}
+.splash-pan{position:absolute;inset:0;overflow:hidden}
+.splash-bg{height:100%;width:auto;max-width:none;display:block;
+ will-change:transform;animation:gymPan 16s ease-in-out infinite alternate}
+@keyframes gymPan{from{transform:translateX(-24%) scale(1.04)}
+ to{transform:translateX(-60%) scale(1.04)}}
+.splash-shade{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,rgba(4,16,31,.34),transparent 30%,transparent 52%,rgba(4,16,31,.88) 88%),
+ radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(2,8,18,.55) 100%)}
+.splash-screen .particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.splash-ui{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;
+ align-items:center;gap:9px;text-align:center;
+ padding:0 20px calc(env(safe-area-inset-bottom) + 30px)}
+.ring-loader{position:relative;width:96px;height:96px;border-radius:50%;
+ background:radial-gradient(circle at 50% 42%,rgba(13,71,161,.92),rgba(4,16,31,.96) 72%);
+ box-shadow:0 0 0 2px rgba(100,181,246,.35),0 14px 38px rgba(0,0,0,.65),0 0 34px rgba(30,136,229,.45)}
+.ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:rgba(168,212,255,.22);stroke-width:5}
+.ring-arc{fill:none;stroke:url(#ringGrad);stroke-width:5;stroke-linecap:round;
+ stroke-dasharray:120 163;transform-origin:50% 50%;animation:ringSpin 1.15s linear infinite}
+.ring-arc2{fill:none;stroke:#e3f2fd;stroke-width:5;stroke-linecap:round;opacity:.85;
+ stroke-dasharray:34 249;transform-origin:50% 50%;animation:ringSpinRev 1.9s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringSpinRev{to{transform:rotate(-360deg)}}
+.ring-logo{position:absolute;inset:17px;width:62px;height:62px;border-radius:50%;
+ object-fit:cover;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.splash-title{font-size:clamp(24px,7vw,38px);font-weight:900;letter-spacing:2px;
+ text-shadow:0 3px 18px rgba(0,0,0,.8)}
+.splash-title span{color:#42a5f5}
+.splash-sub{color:#a8d4ff;letter-spacing:2px;text-transform:uppercase;font-size:12px;
+ text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.splash-bar{width:min(60vw,240px);height:5px;border-radius:99px;
+ background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.splash-bar span{display:block;height:100%;width:0;border-radius:99px;
+ background:linear-gradient(90deg,#1565c0,#42a5f5,#bbdefb);
+ animation:fill 3.2s linear forwards}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){
+ .splash-bg,.ring-arc,.ring-arc2,.ring-logo{animation:none}
+ .splash-bg{transform:translateX(-42%) scale(1.04)}
+}
+
+/* ---------- STORE IFRAME (loads immediately, behind entrance) ---------- */
+#storeFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;background:#fff;
+ padding-top:env(safe-area-inset-top)}
+body.shopping #center,body.shopping #fitPage{display:none}
+#storeBar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;
+ padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(4,16,31,.94);
+ border-bottom:2px solid #1e88e5;font-weight:800;letter-spacing:1px;font-size:13px}
+#storeBar span{flex:1;text-align:center}
+#storeBar a{color:#a8d4ff;text-decoration:none}
+body.shopping #storeFrame{padding-top:calc(env(safe-area-inset-top) + 48px)}
+
+/* ---------- FITNESS CENTER ENTRANCE ---------- */
+#center{position:fixed;inset:0;z-index:10;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 20px);
+ background:
+  linear-gradient(180deg,rgba(4,16,31,.25),#04101f 78%),
+  radial-gradient(110% 70% at 50% 0%,#0d47a1 0%,#062544 58%,#04101f 100%)}
+#center header{text-align:center}
+.head-logo{width:92px;max-height:110px;object-fit:contain}
+#center h1{margin:4px 0;font-size:clamp(34px,10vw,56px);line-height:1.02;font-weight:900;letter-spacing:2px}
+#center h1 span{color:#1e88e5}
+#center header p{color:#d6ebff;margin:6px 0 18px}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto}
+@media(max-width:520px){.scene{grid-template-columns:1fr}}
+.choice{position:relative;border:2px solid rgba(30,136,229,.55);border-radius:20px;min-height:300px;
+ background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.35));
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+ padding:18px 12px 16px;transition:transform .25s ease,border-color .25s}
+.choice:active{transform:scale(.98)}
+.choice-label{margin-top:16px;font-weight:800;font-size:17px;line-height:1.35}
+.choice-label small{color:#a8d4ff;font-weight:600}
+
+/* phone on bench */
+.bench{position:absolute;bottom:96px;width:72%;height:14px;border-radius:6px;
+ background:linear-gradient(180deg,#5a3a26,#33200f);box-shadow:0 34px 0 -6px #241505,0 40px 18px rgba(0,0,0,.6)}
+.phone{position:relative;width:104px;height:208px;border-radius:20px;background:#0a0a0c;
+ border:3px solid #444;padding:7px;transform:rotate(-4deg);margin-bottom:26px;
+ box-shadow:0 18px 34px rgba(0,0,0,.65);transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.phone-screen{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+ height:100%;border-radius:14px;text-align:center;
+ background:radial-gradient(120% 90% at 50% 25%,#0b3a6e,#04101f)}
+.phone-screen img{width:56px;max-height:74px;object-fit:contain}
+.phone-screen b{font-size:13px;letter-spacing:1px}
+.phone-screen small{color:#a8d4ff;font-size:10px}
+body.zoom-phone .phone{transform:scale(9) rotate(0);z-index:60}
+body.zoom-phone #center{transition:opacity .9s;opacity:0;pointer-events:none}
+
+/* merch door */
+.door-frame{position:relative;width:150px;height:236px;perspective:700px;margin-bottom:8px}
+.door-glow{position:absolute;inset:0;border-radius:8px 8px 0 0;
+ background:radial-gradient(90% 90% at 50% 40%,#ffe9b0,#1e88e5 75%)}
+.door{position:absolute;inset:0;z-index:2;border-radius:8px 8px 0 0;transform-origin:left center;
+ background:linear-gradient(160deg,#0a2c52,#04101f);border:3px solid #1e88e5;
+ display:flex;align-items:center;justify-content:flex-end;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.door-sign{font-weight:900;letter-spacing:2px;text-align:center;line-height:1.5;
+ color:#fff;text-shadow:0 0 14px #1e88e5}
+.knob{position:absolute;right:12px;top:52%;width:13px;height:13px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#ffe9b0,#b8860b)}
+body.door-open .door{transform:rotateY(-78deg)}
+body.door-open #center{transition:opacity 1s .35s;opacity:0;pointer-events:none}
+
+.promo{max-width:760px;margin:20px auto 0;border:2px dashed rgba(30,136,229,.6);
+ border-radius:18px;padding:16px;text-align:center;background:rgba(0,0,0,.3)}
+.promo h2{margin:0 0 6px;font-size:20px}
+.promo p{margin:0;color:#d6ebff}
+#center footer{text-align:center;color:#7fa8c9;margin-top:20px;font-size:13px}
+
+/* ---------- FIT APP PAGE ---------- */
+#fitPage,#storeGate{position:fixed;inset:0;z-index:20;overflow-y:auto;text-align:center;
+ padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 24px);
+ background:radial-gradient(110% 70% at 50% 0%,#0d47a1,#04101f 70%)}
+.fit-logo{width:150px;max-height:180px;object-fit:contain;margin-top:10px}
+#fitPage h2,#storeGate h2{font-size:clamp(32px,9vw,48px);margin:6px 0;letter-spacing:2px}
+.tag{color:#d6ebff;max-width:520px;margin:0 auto 20px;line-height:1.55}
+.big-btn{display:block;max-width:440px;margin:12px auto;padding:16px;border-radius:16px;
+ background:#1e88e5;color:#fff;font-weight:900;font-size:18px;text-decoration:none;
+ box-shadow:0 12px 28px rgba(30,136,229,.4)}
+.big-btn.ghost{background:transparent;border:2px solid #1e88e5;box-shadow:none}
+.soon{color:#a8d4ff}
+.fit-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:22px auto}
+.fit-cards div{background:rgba(255,255,255,.07);border:1px solid rgba(30,136,229,.4);
+ border-radius:16px;padding:14px 6px;display:flex;flex-direction:column;gap:4px;font-size:24px}
+.fit-cards b{font-size:14px}.fit-cards small{color:#a8d4ff;font-size:11px}
+.back{font-weight:800;color:#a8d4ff;padding:8px 4px}
+#fitPage .back,#storeGate .back{display:block}
+[hidden]{display:none!important}
+
+/* ===== v5 GTA-STYLE UNTAMED PRO SHOP (ported from Ball Hard, green/black/white) ===== */
+#storeGrid{position:fixed;inset:0;z-index:30;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px);background:radial-gradient(110% 70% at 50% 0%,#0b3d1e,#04140a 70%)}
+.storegrid-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.storegrid-top h2{flex:1;margin:0;font-size:clamp(22px,6vw,36px);letter-spacing:2px}
+.storegrid-top .big-btn{margin:0;padding:10px 14px;font-size:14px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1000px;margin:14px auto}
+.product-card{display:block;text-decoration:none;color:#fff;background:rgba(0,0,0,.5);border:2px solid rgba(67,160,71,.55);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.product-card:hover{transform:translateY(-3px) scale(1.02);border-color:#40e0ff;box-shadow:0 0 22px rgba(64,224,255,.45)}
+.product-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#fff}
+.product-card b{display:block;font-size:13px;line-height:1.35;padding:10px 12px 2px}
+.product-card span{display:block;color:#b9f6ca;font-weight:900;padding:2px 12px 12px}
+/* ===== GTA-STYLE PRO SHOP v15 ===== */
+#storeScene{position:fixed;inset:0;background:#04140a;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#storeScene[hidden]{display:none}
+.shop-stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;max-height:100vh}
+.shop-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shop-hot{position:absolute;background:transparent;border:3px solid transparent;border-radius:14px;cursor:pointer;z-index:2}
+.shop-hot span{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#a5d6a7;border:1px solid #43a047;padding:4px 10px;border-radius:999px;font-weight:800;font-size:clamp(10px,1.6vw,16px);white-space:nowrap;opacity:0;transition:.15s}
+.shop-hot:hover,.shop-hot:focus-visible{border-color:#4dd0e1;box-shadow:0 0 22px #4dd0e1,inset 0 0 34px rgba(77,208,225,.45);outline:none}
+.shop-hot:hover span,.shop-hot:focus-visible span{opacity:1}
+.shop-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;display:flex;gap:8px;align-items:center;z-index:5;flex-wrap:wrap}
+.shop-title{color:#fff;font-weight:900;letter-spacing:2px;text-shadow:0 2px 10px #000;margin-right:auto}
+.shop-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#c8e6c9;padding:6px 14px;border-radius:999px;z-index:5;white-space:nowrap;font-size:clamp(11px,2vw,15px)}
+#gtaMenu{position:absolute;left:3%;top:12%;width:min(620px,94vw);max-height:82vh;background:rgba(8,10,14,.94);border:2px solid #43a047;border-radius:10px;box-shadow:0 18px 60px #000;z-index:8;color:#fff;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+#gtaMenu[hidden],#itemDetail[hidden]{display:none}
+.gta-head{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#43a047,#14532d);padding:10px 14px}
+.gta-head img{width:38px;height:38px;object-fit:contain}
+.gta-head b{display:block;font-size:22px;letter-spacing:2px}.gta-head small{opacity:.9}
+#gtaClose,#detailClose{margin-left:auto;background:#000;color:#fff;border:1px solid #fff;border-radius:8px;width:36px;height:36px;cursor:pointer}
+.gta-body{display:flex;gap:0;max-height:62vh}
+#gtaList{flex:1.2;overflow-y:auto;padding:6px}
+.gta-item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;color:#eee;border:0;border-bottom:1px solid rgba(255,255,255,.14);padding:11px 10px;cursor:pointer;font-size:15px}
+.gta-item b{color:#b9f6ca;white-space:nowrap}
+.gta-item.sel{background:#43a047;color:#000;font-weight:700}.gta-item.sel b{color:#000}
+.gta-preview{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:rgba(255,255,255,.06);text-align:center}
+.gta-preview img{width:100%;max-height:34vh;object-fit:contain;background:#fff;border-radius:8px}
+.gta-preview span{color:#b9f6ca;font-weight:900;font-size:20px}
+.gta-foot{padding:8px 12px;background:#000;color:#a5d6a7;font-size:13px}
+#itemDetail{position:absolute;right:3%;top:8%;width:min(420px,94vw);max-height:88vh;overflow-y:auto;background:rgba(4,18,10,.97);border:2px solid #b9f6ca;border-radius:14px;z-index:9;color:#fff;padding:16px;text-align:center;box-shadow:0 18px 60px #000}
+.detail-logo{position:absolute;top:8px;left:8px;width:64px;height:64px;object-fit:contain}
+#detailClose{position:absolute;top:8px;right:8px}
+#detailImg{width:100%;max-height:38vh;object-fit:contain;background:#fff;border-radius:10px;margin-top:54px}
+.detail-price{color:#b9f6ca;font-size:26px;font-weight:900}
+.detail-thanks{color:#a5d6a7;font-weight:700}
+@media(max-width:640px){#gtaMenu{left:3%;top:9%}.gta-body{flex-direction:column-reverse}.gta-preview img{max-height:22vh}#gtaList{max-height:34vh}}
+
+/* Ponsonbys-style menu (Derrick ref) */
+#gtaMenu{left:2.5%;top:8%;width:min(360px,92vw);border:0;border-radius:2px;background:rgba(0,0,0,.55)}
+.gta-head{background:linear-gradient(180deg,#2e7d32,#14532d 60%,#0b3d1e);padding:14px 16px;position:relative}
+.gta-head img{position:absolute;right:52px;top:8px;width:30px;height:30px}
+.gta-head b{font-size:26px;letter-spacing:4px;font-weight:500}
+.gta-head small{font-size:13px;letter-spacing:2px;text-transform:uppercase}
+#gtaClose{background:transparent;border:0;font-size:18px}
+.gta-body{display:block;max-height:none}
+#gtaList{max-height:46vh;padding:0;background:rgba(0,0,0,.55)}
+.gta-item{padding:9px 12px;font-size:14px;border-bottom:0;color:#fff}
+.gta-item b{color:#fff;font-weight:500}
+.gta-item.sel{background:#f5f5f5;color:#111}
+.gta-item.sel b{color:#111}
+.gta-preview{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);width:min(330px,44vw);background:transparent;padding:0;z-index:7;pointer-events:none;filter:drop-shadow(0 16px 24px rgba(0,0,0,.8))}
+.gta-preview img{max-height:44vh;border-radius:12px;border:2px solid rgba(255,255,255,.85)}
+.gta-preview b,.gta-preview span,.gta-preview small{background:rgba(0,0,0,.72);padding:3px 10px;border-radius:6px}
+.gta-foot{background:rgba(0,0,0,.72)}
+@media(max-width:640px){.gta-preview{left:auto;right:2%;transform:none;width:42vw;bottom:12%}.gta-preview img{max-height:30vh}}
+.gta-preview img{height:36vh;min-height:180px;width:100%}
+
+/* ===== v16 TRY-ON UPGRADE: menu card RIGHT, character center ===== */
+/* Ponsonbys card moves to the right side; slides in from the right edge. */
+#gtaMenu{left:auto;right:2.5%;top:8%;animation:gtaMenuIn .32s cubic-bezier(.2,.9,.25,1)}
+@keyframes gtaMenuIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+/* Detail popup moves left so it never covers the right-side menu card. */
+#itemDetail{right:auto;left:2.5%}
+/* Try-on layer lives inside the 16:9 stage: % coords = scene coords.
+   Character stands center (x~44.6%), head ~53-61%, torso ~61-86%. */
+#tryOn{position:absolute;inset:0;z-index:6;pointer-events:none}
+#tryOn[hidden]{display:none}
+#gtaPreviewImg{position:absolute;left:44.6%;top:59.5%;width:17%;height:auto;max-height:34%;
+  object-fit:contain;transform:translateX(-50%);transform-origin:50% 18%;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+#tryOn.wear-head #gtaPreviewImg{top:52.6%;width:6.9%;max-height:11.5%}
+#tryOn.wear-big #gtaPreviewImg{left:29%;top:47%;width:31%;max-height:52%;transform:translate(-50%,-50%)}
+#tryOn.wear-big .tryon-glow{left:29%;top:47%;width:36%;padding-top:36%}
+.tryon-glow{position:absolute;left:44.6%;top:72%;width:23%;padding-top:23%;border-radius:50%;
+  transform:translate(-50%,-50%);opacity:0;
+  background:radial-gradient(circle,rgba(77,208,225,.34) 0%,rgba(67,160,71,.20) 46%,transparent 68%)}
+#tryOn.pop .tryon-glow{animation:tryGlow .65s ease-out}
+@keyframes tryGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+  35%{opacity:1}100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
+/* Item flies in from the menu (right), scales/fades onto the body, settles. */
+#tryOn.pop #gtaPreviewImg{animation:tryOnIn .52s cubic-bezier(.18,.89,.32,1.18)}
+#tryOn.wear-big.pop #gtaPreviewImg{animation-name:tryBigIn}
+@keyframes tryOnIn{0%{opacity:0;transform:translate(120%,-14%) scale(.38) rotate(5deg)}
+  55%{opacity:1;transform:translateX(-54%) scale(1.07) rotate(-1.5deg)}
+  78%{transform:translateX(-49%) scale(.985)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes tryBigIn{0%{opacity:0;transform:translate(46%,-58%) scale(.4) rotate(4deg)}
+  60%{opacity:1;transform:translate(-52%,-50%) scale(1.05)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+/* GTA scan sweep down the item as it lands ("digital form" scan). */
+.tryon-scan{position:absolute;left:44.6%;top:59.5%;width:18.5%;height:2px;opacity:0;
+  transform:translateX(-50%);background:linear-gradient(90deg,transparent,#4dd0e1,#fff,#4dd0e1,transparent);
+  box-shadow:0 0 14px #4dd0e1,0 0 34px rgba(77,208,225,.7)}
+#tryOn.wear-head .tryon-scan{top:51.5%;width:9.5%}
+#tryOn.wear-big .tryon-scan{left:29%;top:24%;width:33%}
+#tryOn.pop .tryon-scan{animation:tryScan .52s ease-out}
+#tryOn.wear-big.pop .tryon-scan{animation-name:tryScanBig}
+@keyframes tryScan{0%{opacity:0;margin-top:0}18%{opacity:1}100%{opacity:0;margin-top:24%}}
+@keyframes tryScanBig{0%{opacity:0;margin-top:0}18%{opacity:1}100%{opacity:0;margin-top:46%}}
+/* Fallback if background keying is unavailable: clean white product card. */
+#gtaPreviewImg.raw{background:#fff;border-radius:12px;border:2px solid rgba(255,255,255,.85);padding:4px}
+.tryon-caption{position:absolute;left:44.6%;bottom:1.6%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;max-width:62%;white-space:nowrap;
+  background:rgba(0,0,0,.74);border:1px solid rgba(67,160,71,.75);border-radius:8px;padding:5px 12px}
+.tryon-caption b{color:#fff;font-size:clamp(11px,1.5vw,16px);overflow:hidden;text-overflow:ellipsis}
+.tryon-caption span{color:#b9f6ca;font-weight:900;font-size:clamp(12px,1.7vw,19px)}
+.tryon-caption small{color:#c8e6c9;font-size:clamp(10px,1.2vw,13px)}
+@media(max-width:640px){
+  #gtaMenu{right:2%;top:7%;width:min(300px,57vw)}
+  .gta-item{font-size:12.5px;padding:8px 9px}
+  .gta-head b{font-size:19px;letter-spacing:2px}
+  #gtaList{max-height:52vh}
+  #itemDetail{left:2%;width:min(360px,72vw)}
+  .tryon-caption{max-width:56%;bottom:1%}
+  .tryon-caption small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #gtaMenu,#tryOn.pop #gtaPreviewImg,#tryOn.pop .tryon-glow,#tryOn.pop .tryon-scan{animation:none}
+  .tryon-glow{opacity:.5}
+}
+#storeScene:has(#tryOn:not([hidden])) .shop-hint{display:none}
+
+/* ===== v17 CART / COUNTER ===== */
+.cart-add-btn{background:linear-gradient(180deg,#43a047,#2e7d32)!important;color:#fff!important;border:2px solid #b9f6ca!important;font-weight:900;cursor:pointer;width:100%}
+#gtaAdd{border-radius:0;padding:13px;font-size:16px}
+#cartBtn{margin:0;padding:10px 16px;font-size:14px;width:auto}
+#cartToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;background:#1b5e20;color:#fff;border:2px solid #69f0ae;border-radius:999px;padding:12px 22px;font-weight:800;box-shadow:0 14px 40px #000;animation:gtaMenuIn .3s}
+#cartToast[hidden]{display:none}
+#cartForm,#cartDrawer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:14px}
+#cartForm[hidden],#cartDrawer[hidden]{display:none}
+.cart-card{width:min(460px,96vw);max-height:92vh;overflow-y:auto;background:rgba(4,18,10,.98);border:2px solid #43a047;border-radius:14px;color:#fff;box-shadow:0 22px 70px #000;animation:gtaMenuIn .3s}
+.cart-card .gta-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+.cart-form-body{padding:16px;display:flex;flex-direction:column;gap:11px}
+.cart-form-body label{display:flex;flex-direction:column;gap:5px;font-weight:700;color:#c8e6c9;font-size:14px}
+.cart-form-body select,.cart-form-body input{background:#0a1f12;color:#fff;border:1px solid #43a047;border-radius:9px;padding:11px;font-size:16px;width:100%;box-sizing:border-box}
+.cart-form-item{display:flex;gap:12px;align-items:center}
+.cart-form-item img{width:74px;height:74px;object-fit:contain;background:#fff;border-radius:10px}
+.cart-form-item b{display:block}.cart-form-item span{color:#b9f6ca;font-weight:900;font-size:19px}
+.cart-form-row{display:grid;grid-template-columns:1.4fr .7fr .9fr;gap:9px}
+.qty-row{display:flex;align-items:center;gap:14px}
+.qty-row button{width:40px;height:40px;border-radius:10px;background:#43a047;color:#000;border:0;font-size:21px;font-weight:900;cursor:pointer}
+.cart-note{color:#a5d6a7;font-size:13px;line-height:1.45;margin:4px 0}
+#cartItems,#counterItems{padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.cart-line{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(67,160,71,.5);border-radius:11px;padding:9px}
+.cart-line img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px}
+.cart-line div{flex:1;min-width:0}.cart-line b{display:block;font-size:14px}.cart-line small{color:#a5d6a7}
+.cart-line .line-price{color:#b9f6ca;font-weight:900;white-space:nowrap}
+.cart-line button{background:#000;color:#fff;border:1px solid #43a047;border-radius:8px;width:30px;height:30px;cursor:pointer}
+.cart-empty{text-align:center;color:#c8e6c9;padding:22px}
+.cart-totals{padding:6px 16px;border-top:1px solid rgba(67,160,71,.5)}
+.cart-totals p{display:flex;justify-content:space-between;margin:8px 0}
+.cart-grand{font-size:19px;color:#b9f6ca;font-weight:900}
+#cartDrawer .big-btn,#counterCard .big-btn{width:calc(100% - 28px);margin:8px 14px}
+#counterPage{position:fixed;inset:0;z-index:60;background:#04140a;display:flex;align-items:center;justify-content:center}
+#counterPage[hidden]{display:none}
+.counter-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.counter-bg{width:min(100vw,177.78vh);aspect-ratio:16/9;object-fit:contain}
+.counter-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;display:flex;gap:12px;align-items:center;z-index:3}
+.counter-top .back{background:rgba(0,0,0,.6);border:2px solid rgba(67,160,71,.7);border-radius:999px;padding:8px 14px;cursor:pointer}
+.counter-say{position:absolute;left:3%;bottom:5%;z-index:3;background:rgba(0,0,0,.78);color:#c8e6c9;border:1px solid #43a047;border-radius:14px;padding:12px 16px;font-weight:700;max-width:min(420px,60vw)}
+#counterCard{position:absolute;right:2.5%;top:9%;width:min(430px,94vw);max-height:86vh;overflow-y:auto;background:rgba(4,18,10,.96);border:2px solid #b9f6ca;border-radius:14px;color:#fff;z-index:4;box-shadow:0 22px 70px #000;animation:gtaMenuIn .35s}
+#counterCustomer{padding:0 16px}
+@media(max-width:700px){.counter-say{display:none}#counterCard{right:50%;transform:translateX(50%);top:auto;bottom:2%;max-height:62vh}}
+
+/* ===== v18 DEPARTMENTS + JEWELRY GLASS CASE ===== */
+#deptRail{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);z-index:5;display:flex;gap:6px;max-width:96vw;overflow-x:auto;padding:4px;scrollbar-width:none}
+#deptRail::-webkit-scrollbar{display:none}
+.dept-btn{flex:0 0 auto;background:rgba(0,0,0,.78);color:#c8e6c9;border:1px solid #43a047;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.dept-btn:hover,.dept-btn:focus-visible{border-color:#4dd0e1;box-shadow:0 0 16px #4dd0e1;color:#fff;outline:none}
+.gta-empty{padding:18px 14px;color:#c8e6c9;line-height:1.5;font-size:15px}
+#gtaAdd:disabled{opacity:.45;cursor:not-allowed}
+#jewelCase{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3}
+#tryOn.wear-case #gtaPreviewImg{left:38%;top:56%;width:26%;max-height:44%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 18px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(77,208,225,.45))}
+#tryOn.wear-case .tryon-glow{left:38%;top:60%;width:34%;padding-top:34%}
+#tryOn.wear-case .tryon-scan{left:38%;top:36%;width:28%}
+#tryOn.wear-case .tryon-caption{left:38%}
+#tryOn.wear-case.pop #gtaPreviewImg{animation-name:tryBigIn}
+#priceTag{position:absolute;left:52%;top:66%;transform:rotate(-7deg);background:linear-gradient(180deg,#fff8e1,#b9f6ca);color:#0b3d1e;font-weight:900;font-size:clamp(14px,2.2vw,26px);padding:8px 16px;border:2px dashed #14532d;border-radius:8px;box-shadow:0 12px 24px rgba(0,0,0,.6)}
+#priceTag[hidden]{display:none}
+@media(max-width:640px){#deptRail{bottom:40px}.dept-btn{font-size:11px;padding:6px 9px}}
+
+/* ===== v19 ENTRANCE-ANGLE STORE + SECTION ZOOM ===== */
+/* Character now back center-left (head x~26%, torso/backpack lower-left):
+   try-on tracks him; big/case previews move center-right clear of menu. */
+#gtaPreviewImg{left:26.5%;top:66%;width:19%;max-height:34%}
+#tryOn.wear-head #gtaPreviewImg{left:26.5%;top:49.5%;width:8.5%;max-height:13%}
+#tryOn .tryon-glow{left:26.5%;top:80%}
+.tryon-scan{left:26.5%;top:66%;width:20%}
+#tryOn.wear-head .tryon-scan{left:26.5%;top:48.5%;width:11%}
+.tryon-caption{left:26.5%}
+#tryOn.wear-big #gtaPreviewImg{left:42%;top:47%}
+#tryOn.wear-big .tryon-glow{left:42%}
+#tryOn.wear-big .tryon-scan{left:42%}
+#tryOn.wear-big .tryon-caption{left:42%}
+/* Zoomable world: bg + hotspots scale together; menu/try-on stay put. */
+.shop-stage{overflow:hidden;border-radius:6px}
+.shop-world{position:absolute;inset:0;transform-origin:50% 50%;
+  transition:transform .95s cubic-bezier(.25,.8,.25,1);will-change:transform}
+#storeScene.zoomed .shop-world .shop-hot{pointer-events:none}
+#storeScene.zoomed .shop-hint{display:none}
+#zoomOutBtn{position:absolute;left:12px;bottom:52px;z-index:7;width:auto;
+  padding:11px 18px;font-size:15px;box-shadow:0 12px 34px rgba(0,0,0,.75)}
+#zoomOutBtn[hidden]{display:none}
+/* Section close-up = room for way more items in the menu list. */
+#storeScene.zoomed #gtaMenu{width:min(420px,94vw)}
+#storeScene.zoomed #gtaList{max-height:60vh}
+@media(max-width:640px){#storeScene.zoomed #gtaMenu{width:min(320px,62vw)}
+  #zoomOutBtn{bottom:44px;padding:9px 13px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.shop-world{transition:none}}
+
+/* v19.1 fixes: dept rail fully on-screen at short desktop heights
+   (1920x855), clear of hint/caption/zoom-out button. */
+#deptRail{bottom:64px;z-index:8;padding:6px 4px}
+.shop-hint{bottom:14px;z-index:6}
+#zoomOutBtn{bottom:112px}
+#storeScene.zoomed .tryon-caption{bottom:112px}
+@media(max-height:700px){#deptRail{bottom:56px}.shop-hint{display:none}}
+
+/* ===== v20 SECTION PAGES: own close-up scene per department ===== */
+#sectionScene{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;opacity:0;transition:opacity .55s ease;pointer-events:none}
+#sectionScene.on{opacity:1}
+#sectionScene[hidden]{display:none}
+.shop-hot.picked,.dept-btn.picked{outline:3px solid #4dd0e1;outline-offset:-3px;box-shadow:0 0 34px rgba(77,208,225,.95),inset 0 0 34px rgba(77,208,225,.45)}
+#gtaItemInfo{padding:9px 14px;background:rgba(67,160,71,.14);border-top:1px solid rgba(105,240,174,.5);font-size:13px;line-height:1.45;color:#fff}
+#gtaItemInfo:empty{display:none}
+#gtaItemInfo b{color:#b9f6ca;font-size:16px}
+#gtaItemInfo small{color:#c8e6c9}
+@media(prefers-reduced-motion:reduce){#sectionScene{transition:none}}
+
+/* v5 Untamed shop overrides: big-btn sizing inside shop bars */
+.shop-top .big-btn,.storegrid-top .big-btn{margin:0;padding:10px 14px;font-size:14px;max-width:none}
+.shop-top .back{background:rgba(0,0,0,.6);border:2px solid rgba(67,160,71,.8);border-radius:999px;padding:8px 14px}
+#zoomOutBtn{max-width:none}
+
+/* v5.1: exact Ball Hard screenshot style — Black character center-left in
+   apparel section, try-on lands on his torso; green shop buttons */
+#gtaPreviewImg{left:31.5%;top:41%;width:15.5%;max-height:31%}
+#tryOn.wear-head #gtaPreviewImg{left:31.5%;top:26.5%;width:7.5%;max-height:12%}
+#tryOn .tryon-glow{left:31.5%;top:56%}
+.tryon-scan{left:31.5%;top:41%;width:17%}
+#tryOn.wear-head .tryon-scan{left:31.5%;top:26%;width:9%}
+.tryon-caption{left:31.5%}
+.shop-top .big-btn{background:#2e7d32;box-shadow:0 10px 24px rgba(46,125,50,.45)}
+.shop-top .big-btn.ghost{background:rgba(0,0,0,.6);border:2px solid #43a047}
+#zoomOutBtn{background:#2e7d32}
+.storegrid-top .big-btn.ghost{border-color:#43a047}
+#gridToShop{border-color:#43a047}
+
+/* ===== v8 WHOLE-STORE TRY-ON: All Merch has no section scene, so the
+   item lands on the center shopper in the new storefront (x~41%,
+   head y~52%, torso y~59-85%). Section scenes keep v5.1 coords. ===== */
+#storeScene.whole-tryon #gtaPreviewImg{left:41%;top:59.3%;width:16.5%;max-height:32%}
+#storeScene.whole-tryon #tryOn.wear-head #gtaPreviewImg{left:41%;top:52.2%;width:7.5%;max-height:12%}
+#storeScene.whole-tryon #tryOn .tryon-glow{left:41%;top:71.3%}
+#storeScene.whole-tryon .tryon-scan{left:41%;top:59.3%;width:18%}
+#storeScene.whole-tryon #tryOn.wear-head .tryon-scan{left:41%;top:51.3%;width:9.5%}
+#storeScene.whole-tryon .tryon-caption{left:41%}
+#storeScene.whole-tryon #tryOn.wear-big #gtaPreviewImg{left:41%;top:47%;width:31%}
+#storeScene.whole-tryon #tryOn.wear-big .tryon-glow{left:41%}
+#storeScene.whole-tryon #tryOn.wear-big .tryon-scan{left:41%}
+#storeScene.whole-tryon #tryOn.wear-big .tryon-caption{left:41%}
+/* Jewelry/accessories in All Merch still land on the glass-case scene. */
+#storeScene.whole-tryon #tryOn.wear-case #gtaPreviewImg{left:38%;top:56%;width:26%;max-height:44%}
+#storeScene.whole-tryon #tryOn.wear-case .tryon-glow{left:38%;top:60%}
+#storeScene.whole-tryon #tryOn.wear-case .tryon-scan{left:38%;top:36%;width:28%}
+#storeScene.whole-tryon #tryOn.wear-case .tryon-caption{left:38%}

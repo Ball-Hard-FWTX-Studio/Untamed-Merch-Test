@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untamed Merch — Untamed Fitness Center</title>
+<meta name="theme-color" content="#04101f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Untamed Merch">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/gym-interior.jpg">
+<link rel="preload" as="image" href="assets/store-scene.jpg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
+     screen). HTML splash only, NO service worker, NO redirect. Shown on initial
+     load AND when entering the store: first-person walk-in, slow left-right pan
+     scanning the gym/store interior, spinning ring loader with the Untamed logo,
+     rising energy particles. Fades on store iframe load, removed from DOM. -->
+<div id="splash" class="splash-screen" role="img"
+     aria-label="Untamed Fitness Center — loading the merch store">
+  <div class="splash-pan" aria-hidden="true">
+    <img class="splash-bg" src="assets/gym-interior.jpg" alt="">
+  </div>
+  <div class="splash-shade" aria-hidden="true"></div>
+  <canvas class="particles" aria-hidden="true"></canvas>
+  <div class="splash-ui">
+    <div class="ring-loader" aria-hidden="true">
+      <svg class="ring-svg" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#64b5f6"/>
+            <stop offset=".55" stop-color="#1e88e5"/>
+            <stop offset="1" stop-color="#e3f2fd"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="50" cy="50" r="45"/>
+        <circle class="ring-arc" cx="50" cy="50" r="45"/>
+        <circle class="ring-arc2" cx="50" cy="50" r="45"/>
+      </svg>
+      <img class="ring-logo" src="icon-512.png" alt="">
+    </div>
+    <div class="splash-title">UNTAMED <span>FITNESS CENTER</span></div>
+    <div class="splash-sub">Walking in… loading the merch store</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- v5: store is IN-APP (GTA-style Untamed Pro Shop below); no Printify iframe
+     (Printify blocks framing). Payment finishes on Printify from the counter. -->
+
+<!-- FITNESS CENTER ENTRANCE -->
+<main id="center" aria-label="Untamed Fitness Center entrance">
+  <header>
+    <img class="head-logo" src="assets/logo.png" alt="">
+    <h1>UNTAMED<br><span>FITNESS CENTER</span></h1>
+    <p>Welcome in. Pick where you're headed.</p>
+  </header>
+
+  <section class="scene">
+    <!-- Choice 1: phone on a bench -->
+    <button id="phoneChoice" class="choice" aria-label="Pick up the phone — Untamed Fit app">
+      <span class="bench"></span>
+      <span class="phone"><span class="phone-screen">
+        <img src="assets/logo.png" alt="">
+        <b>UNTAMED FIT</b><small>Train with KG</small>
+      </span></span>
+      <span class="choice-label">📱 Pick up the phone<br><small>Untamed Fit app</small></span>
+    </button>
+
+    <!-- Choice 2: merch door -->
+    <button id="doorChoice" class="choice" aria-label="Walk into the merch store">
+      <span class="door-frame"><span class="door">
+        <span class="door-sign">UNTAMED<br>MERCH</span><span class="knob"></span>
+      </span><span class="door-glow"></span></span>
+      <span class="choice-label">🚪 Walk in the merch door<br><small>Shop the store</small></span>
+    </button>
+  </section>
+
+  <!-- Promotion placeholder -->
+  <section class="promo">
+    <h2>🔥 Promotions</h2>
+    <p id="promoText">New drops, deals &amp; KG announcements land here.
+    <!-- PLACEHOLDER: Derrick/KG — edit this text in index.html, or wire a feed later. --></p>
+  </section>
+  <footer>Untamed Merch • Train Untamed. Dress Untamed.</footer>
+</main>
+
+<!-- FIT APP PAGE (phone zoom lands here) -->
+<section id="fitPage" hidden aria-label="Untamed Fit app">
+  <button class="back" data-back>← Back to the Fitness Center</button>
+  <img class="fit-logo" src="assets/logo.png" alt="Untamed logo">
+  <h2>UNTAMED FIT</h2>
+  <p class="tag">Book training with KG, get your workouts, track your progress,
+     message your coach — all in one app.</p>
+  <!-- ============================================================
+       PLACEHOLDER LINK — Derrick/KG: when the Untamed Fit app has a
+       public link (web app / store listing), replace the # below
+       with the real URL and remove the "coming soon" note.
+       ============================================================ -->
+  <a id="fitAppLink" class="big-btn" href="#" data-placeholder="true">Open the Untamed Fit App</a>
+  <p class="soon">🚧 App link coming soon — KG &amp; Derrick drop the real link here.</p>
+  <div class="fit-cards">
+    <div>🏋️<b>Book KG</b><small>Pick your day &amp; time</small></div>
+    <div>📈<b>Progress</b><small>XP, streaks &amp; challenges</small></div>
+    <div>👑<b>VIP</b><small>Premium workouts &amp; videos</small></div>
+  </div>
+  <button class="big-btn ghost" id="fitToStore">🛍️ Or shop the merch store →</button>
+</section>
+
+<!-- GTA-STYLE PRO SHOP v8: Ball Hard perfect-storefront layout, eye-level
+     whole store, shopper back center, tap a section = camera zooms in,
+     back out to whole store. Menu card RIGHT, real product try-on. -->
+<section id="storeScene" hidden aria-label="Untamed Pro Shop">
+ <div class="shop-stage" id="shopStage">
+  <div class="shop-world" id="shopWorld">
+  <img class="shop-bg" src="assets/store-scene.jpg" alt="Inside the Untamed Pro Shop from the entrance — whole store, racks, tables, jewelry case and counter">
+  <button class="shop-hot" data-section="Tees" style="left:0.5%;top:33%;width:19.5%;height:28%" aria-label="Tops and tees wall"><span>👕 TEES — walk up</span></button>
+  <button class="shop-hot" data-section="All Merch" style="left:35.5%;top:13.5%;width:23%;height:31%" aria-label="All merch, Untamed lion sign"><span>🦁 ALL MERCH</span></button>
+  <button class="shop-hot" data-section="Hoodies" style="left:23.5%;top:53.5%;width:21%;height:33%" aria-label="Hoodies racks"><span>🦁 HOODIES — walk up</span></button>
+  <button class="shop-hot" data-section="Beanies & Hats" style="left:60.5%;top:35%;width:11.5%;height:20%" aria-label="Beanies and hats shelves"><span>🧢 HATS — walk up</span></button>
+  <button class="shop-hot" data-section="Long Sleeve" style="left:74.5%;top:36.5%;width:13.5%;height:24%" aria-label="Long sleeve and jackets rack"><span>🧥 LONG SLEEVE</span></button>
+  <button class="shop-hot" data-section="Home & Living" style="left:33.5%;top:44.5%;width:27%;height:9%" aria-label="Bags and home shelf under the sign"><span>🛋️ HOME — walk up</span></button>
+  <button class="shop-hot" data-section="Kids" style="left:0.5%;top:60.5%;width:14.5%;height:32%" aria-label="Kids and pets corner"><span>🧒 KIDS & PETS</span></button>
+  <button class="shop-hot" data-section="__counter" style="left:82%;top:55%;width:18%;height:14%" aria-label="Checkout counter"><span>🧾 COUNTER — checkout</span></button>
+  <button class="shop-hot" data-section="Jewelry" style="left:71.5%;top:68.5%;width:28.5%;height:25%" aria-label="Jewelry glass case"><span>💎 JEWELRY — walk up</span></button>
+  </div>
+  <button id="zoomOutBtn" class="big-btn" hidden>← Whole store</button>
+  <!-- v16 TRY-ON: real product image (white bg keyed out in app.js) animates
+       from the right-side menu onto the center character: torso for tops,
+       head for beanies/hats, big floating preview for pillows/other items.
+       Inside .shop-stage so % coords track the scene at every viewport. -->
+  <img id="sectionScene" alt="" hidden>
+  <img id="jewelCase" src="assets/jewelry-case-scene.jpg" alt="" hidden>
+  <div id="tryOn" hidden aria-hidden="true">
+    <div class="tryon-glow"></div>
+    <img id="gtaPreviewImg" alt="">
+    <div class="tryon-scan"></div>
+    <div id="priceTag" hidden></div><div class="tryon-caption"><b id="gtaPreviewName"></b><span id="gtaPreviewPrice"></span><small id="tryOnNote">👤 Trying it on… tap item for details</small></div>
+  </div>
+ </div>
+ <div class="shop-top"><button class="back" data-back>← Fitness Center</button><span class="shop-title">UNTAMED PRO SHOP</span>
+ <button class="big-btn ghost" id="shopGridBtn">▦ Grid view</button>
+ <button class="big-btn" id="cartBtn">🛒 Cart (0)</button>
+ <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Full store ↗</a></div>
+ <nav id="deptRail" aria-label="Store departments"><button class="dept-btn" data-section="Tees">👕 Tees</button><button class="dept-btn" data-section="Hoodies">🦁 Hoodies</button><button class="dept-btn" data-section="Long Sleeve">👔 Long Sleeve</button><button class="dept-btn" data-section="Bottoms">🩳 Bottoms</button><button class="dept-btn" data-section="Shoes">👟 Shoes</button><button class="dept-btn" data-section="Jackets & Activewear">🧥 Jackets & Activewear</button><button class="dept-btn" data-section="Dresses & Swim">👗 Dresses & Swim</button><button class="dept-btn" data-section="Socks">🧦 Socks</button><button class="dept-btn" data-section="Beanies & Hats">🧢 Beanies & Hats</button><button class="dept-btn" data-section="Jewelry">💎 Jewelry</button><button class="dept-btn" data-section="Accessories">⌚ Accessories</button><button class="dept-btn" data-section="Keychains & Pins">🔑 Keychains & Pins</button><button class="dept-btn" data-section="Bags">🎒 Bags</button><button class="dept-btn" data-section="Phone Cases">📱 Phone Cases</button><button class="dept-btn" data-section="Drinkware">☕ Drinkware</button><button class="dept-btn" data-section="Home & Living">🛋️ Home & Living</button><button class="dept-btn" data-section="Stationery">📓 Stationery</button><button class="dept-btn" data-section="Kids">🧒 Kids</button><button class="dept-btn" data-section="Pets">🐾 Pets</button><button class="dept-btn" data-section="All Merch">🦁 All Merch</button></nav>
+ <p class="shop-hint">🚶 Walk the store — tap a section to zoom in close 🎮</p>
+ <div id="gtaMenu" hidden role="dialog" aria-label="Shop menu">
+   <div class="gta-head"><img src="assets/lion-logo.png" alt=""><div><b>UNTAMED</b><small id="gtaSection">TEES</small></div><button id="gtaClose" aria-label="Close menu">✕</button></div>
+   <div class="gta-body"><div id="gtaList" role="listbox" aria-label="Items"></div></div>
+   <div id="gtaItemInfo" aria-live="polite"></div>
+   <div class="gta-foot">↑↓ / scroll to browse · tap = details</div>
+   <button id="gtaAdd" class="cart-add-btn">🛒 Add selected to cart</button>
+ </div>
+ <div id="itemDetail" hidden role="dialog" aria-label="Item details">
+   <img class="detail-logo" src="assets/lion-logo.png" alt="Untamed Merch logo">
+   <button id="detailClose" aria-label="Close details">✕</button>
+   <img id="detailImg" alt=""><h3 id="detailName"></h3><p id="detailDesc"></p>
+   <p class="detail-price" id="detailPrice"></p>
+   <p class="detail-ship">🚚 Shipping: calculated at Printify checkout (by location/speed)</p>
+   <button id="detailAdd" class="big-btn cart-add-btn">🛒 Add to Cart</button>
+   <a id="detailBuy" class="big-btn ghost" href="#" target="_blank" rel="noopener">Buy now on Printify ↗</a>
+   <p class="detail-thanks">Thanks for the support! 🦁 Untamed or go home.</p>
+ </div>
+</section>
+
+<!-- v17 CART / COUNTER: in-app cart, details form, GTA checkout counter.
+     NO real purchase here — final payment completes on Printify. -->
+<div id="cartToast" hidden role="status"></div>
+<div id="cartForm" hidden role="dialog" aria-label="Add to cart details">
+  <div class="cart-card">
+    <div class="gta-head"><img src="assets/lion-logo.png" alt=""><div><b>ADD TO CART</b><small>Untamed Pro Shop</small></div><button id="cartFormClose" aria-label="Close">✕</button></div>
+    <div class="cart-form-body">
+      <div class="cart-form-item"><img id="cfImg" alt=""><div><b id="cfName"></b><span id="cfPrice"></span></div></div>
+      <label>Size <select id="cfSize"></select></label>
+      <label>Color <select id="cfColor"><option>As shown</option><option>Black</option><option>White</option><option>Green</option><option>Other (pick on Printify)</option></select></label>
+      <label>Quantity <span class="qty-row"><button type="button" id="cfMinus">−</button><b id="cfQty">1</b><button type="button" id="cfPlus">+</button></span></label>
+      <p class="cart-note">Your details (optional — saved only on this device, never sent anywhere; you'll confirm them on Printify):</p>
+      <label>Name <input id="cfCustName" type="text" placeholder="Your name" autocomplete="name"></label>
+      <label>Email <input id="cfEmail" type="email" placeholder="you@email.com" autocomplete="email"></label>
+      <label>Address <input id="cfAddress" type="text" placeholder="Street address" autocomplete="street-address"></label>
+      <div class="cart-form-row">
+        <label>City <input id="cfCity" type="text" placeholder="City" autocomplete="address-level2"></label>
+        <label>State <input id="cfState" type="text" placeholder="TX" autocomplete="address-level1"></label>
+        <label>ZIP <input id="cfZip" type="text" placeholder="ZIP" autocomplete="postal-code"></label>
+      </div>
+      <button id="cfConfirm" class="big-btn cart-add-btn">🛒 Put it in my cart</button>
+      <p class="cart-note">Size/color confirmed on the Printify product page at checkout.</p>
+    </div>
+  </div>
+</div>
+<div id="cartDrawer" hidden role="dialog" aria-label="Your cart">
+  <div class="cart-card">
+    <div class="gta-head"><img src="assets/lion-logo.png" alt=""><div><b>YOUR CART</b><small>Untamed Pro Shop</small></div><button id="cartClose" aria-label="Close cart">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-totals">
+      <p><span>Subtotal</span><b id="cartSubtotal">$0.00</b></p>
+      <p><span>Shipping</span><b>Calculated on Printify</b></p>
+      <p class="cart-grand"><span>Estimated total</span><b id="cartTotal">$0.00</b></p>
+    </div>
+    <button id="goCounter" class="big-btn cart-add-btn">🧾 Go to the counter →</button>
+    <button id="keepShopping" class="big-btn ghost">Keep shopping</button>
+    <p class="cart-note">No charge here — payment finishes securely on Printify.</p>
+  </div>
+</div>
+<section id="counterPage" hidden aria-label="Checkout counter">
+  <div class="counter-stage"><img class="counter-bg" src="assets/counter-scene.jpg" alt="Untamed checkout counter with cashier"></div>
+  <div class="counter-top"><button class="back" id="counterBack">← Back to shop</button><span class="shop-title">🧾 CHECKOUT COUNTER</span></div>
+  <p class="counter-say">“Got you! Review your order, then finish up on Printify.” 🔥</p>
+  <div id="counterCard">
+    <div class="gta-head"><img src="assets/lion-logo.png" alt=""><div><b>ORDER SUMMARY</b><small>Untamed Pro Shop</small></div></div>
+    <div id="counterItems"></div>
+    <div id="counterCustomer" class="cart-note"></div>
+    <div class="cart-totals">
+      <p><span>Subtotal</span><b id="counterSubtotal">$0.00</b></p>
+      <p><span>Shipping + tax</span><b>Calculated on Printify</b></p>
+      <p class="cart-grand"><span>Estimated total</span><b id="counterTotal">$0.00</b></p>
+    </div>
+    <div id="counterBuyLinks"></div>
+    <p class="cart-note">Tap an item to open it on Printify — pick the same size/color, add to their cart, and pay there. <b>Payment completes on Printify; nothing is charged in this app.</b> Thanks for the support! 🦁</p>
+  </div>
+</section>
+<section id="storeGrid" hidden aria-label="Untamed merch storefront">
+ <div class="storegrid-top"><button class="back" data-back>← Fitness Center</button><h2>🛍️ UNTAMED MERCH</h2>
+ <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Open full store ↗</a></div>
+ <button class="big-btn ghost" id="gridToShop">🎮 Back to Pro Shop</button><p class="tag">Tap a product to buy it on Printify — thanks for the support! 🦁</p>
+ <div id="productGrid" class="product-grid"></div>
+</section>
+
+<!-- STORE GATE: fallback link page to the real Printify store. -->
+<section id="storeGate" hidden aria-label="Merch store entrance">
+  <button class="back" data-back>← Back to the Fitness Center</button>
+  <img class="fit-logo" src="assets/logo.png" alt="Untamed Merch logo">
+  <h2>UNTAMED MERCH</h2>
+  <p class="tag">Tap below to open the full Printify store directly.</p>
+  <a class="big-btn" href="https://untamed-fitness-training.printify.me/">🛍️ Enter the Store</a>
+  <p class="soon">Checkout is handled securely by Printify.</p>
+</section>
+
+<!-- STORE TOP BAR (only while shopping, so users can get back) -->
+<div id="storeBar" hidden>
+  <button class="back" data-back>← Fitness Center</button>
+  <span>UNTAMED MERCH STORE</span>
+  <a href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Open ↗</a>
+</div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

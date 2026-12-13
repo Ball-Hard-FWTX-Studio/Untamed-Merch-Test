@@ -1,0 +1,453 @@
+// Untamed Merch v5.0.0 — GTA-style Untamed Pro Shop (ported from Ball Hard Merch v20),
+// green/black/white lion theme. Blue splash kept (+3s: 5.1s initial / 4.8s entry / ~6.5s cap).
+// v4/v3 notes: — master workflow rules baked in:
+// HTML splash (no iOS startup images) • NO service worker • NO redirect
+// Store iframe loads immediately behind splash • splash REMOVED from DOM after fade
+// v3: Animated fitness-center splash (first-person slow pan scanning the
+//     gym/store interior, spinning ring loader with Untamed logo, rising
+//     energy particles) on initial load AND when entering the store.
+//     Fades when the store iframe loads (min display so the animation reads)
+//     or after ~6.5s max, then removed from DOM.
+(function () {
+  var splash = document.getElementById('splash');
+  var center = document.getElementById('center');
+  var fitPage = document.getElementById('fitPage');
+  var storeBar = document.getElementById('storeBar');
+  var storeGate = document.getElementById('storeGate');
+  var frameLoaded = true; /* v5: store is in-app; splash ends at its minimum display */
+  var cfg = { STORE_URL: 'https://untamed-fitness-training.printify.me/' };
+  var catalog = window.UNTAMED_CATALOG || {products:[]};
+  var storeScene = document.getElementById('storeScene');
+  var storeGrid = document.getElementById('storeGrid');
+  var counterPage = document.getElementById('counterPage');
+
+
+  (function renderProducts(){
+    var g=document.getElementById('productGrid');
+    catalog.products.forEach(function(p){
+      var a=document.createElement('a');a.className='product-card';a.href=p.url;a.target='_blank';a.rel='noopener';
+      var img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';
+      var b=document.createElement('b');b.textContent=p.name;
+      var s=document.createElement('span');s.textContent=p.price+'  ·  Buy on Printify ↗';
+      a.appendChild(img);a.appendChild(b);a.appendChild(s);g.appendChild(a);
+    });
+  })();
+  function showGrid(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeScene.hidden=true;counterPage.hidden=true;storeGrid.hidden=false;}
+  function showShop(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeGrid.hidden=true;counterPage.hidden=true;storeScene.hidden=false;}
+
+  /* ================= ANIMATED FITNESS-CENTER SPLASH =================
+     One reusable overlay: the node in index.html paints instantly on load;
+     a clean clone of it is re-inserted every time the store is entered.
+     Dismissal: after a minimum display (so the pan/ring read), fade as
+     soon as the store iframe has loaded — or at ~6.5s, whichever first.
+     Always removed from DOM after the fade; particle rAF is cancelled. */
+  var splashClone = splash.cloneNode(true);
+  splashClone.removeAttribute('id');
+  var splashActive = false;
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function startParticles(node) {
+    var canvas = node.querySelector('.particles');
+    if (!canvas || reducedMotion) return function () {};
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, raf = 0, stopped = false;
+    var colors = ['#64b5f6', '#1e88e5', '#a8d4ff', '#e3f2fd', '#ffffff'];
+    var motes = [];
+    function resize() {
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn(anywhere) {
+      return {
+        x: Math.random() * W,
+        y: anywhere ? Math.random() * H : H + 10 + Math.random() * H * 0.2,
+        r: 1 + Math.random() * 2.6,
+        vy: 26 + Math.random() * 62,           /* px/sec rise */
+        sway: 8 + Math.random() * 22,
+        phase: Math.random() * Math.PI * 2,
+        tw: 1.4 + Math.random() * 2.6,         /* twinkle speed */
+        color: colors[(Math.random() * colors.length) | 0]
+      };
+    }
+    resize();
+    var count = Math.round(Math.min(90, Math.max(45, W / 6)));
+    for (var i = 0; i < count; i++) motes.push(spawn(true));
+    var last = performance.now();
+    function tick(now) {
+      if (stopped) return;
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      ctx.clearRect(0, 0, W, H);
+      for (var j = 0; j < motes.length; j++) {
+        var p = motes[j];
+        p.y -= p.vy * dt;
+        p.phase += dt * p.tw;
+        if (p.y < -12) motes[j] = p = spawn(false);
+        var x = p.x + Math.sin(p.phase) * p.sway * 0.35;
+        ctx.save();
+        ctx.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(p.phase));
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = '#42a5f5';
+        ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+    return function stop() {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      ctx.clearRect(0, 0, W, H);
+    };
+  }
+
+  /* Show the splash; minMs = shortest time it stays up. Calls onDone after
+     it has faded AND been removed from the DOM. */
+  function runSplash(node, minMs, onDone) {
+    splashActive = true;
+    node.classList.remove('fade');
+    var stopParticles = startParticles(node);
+    var started = Date.now();
+    var poll = setInterval(function () {
+      var elapsed = Date.now() - started;
+      if ((elapsed >= minMs && frameLoaded) || elapsed >= 6500) {
+        clearInterval(poll);
+        node.classList.add('fade');
+        setTimeout(function () {
+          stopParticles();
+          if (node.parentNode) node.parentNode.removeChild(node);
+          splashActive = false;
+          if (onDone) onDone();
+        }, 650);
+      }
+    }, 100);
+  }
+
+  /* Initial load: splash is already in the DOM painting. */
+  runSplash(splash, 5100);
+
+  /* Store entry: fresh clone over everything while the store shows behind. */
+  function enterStoreWithSplash() {
+    if (splashActive) return;
+    var node = splashClone.cloneNode(true);
+    document.body.appendChild(node);
+    showStore();
+    runSplash(node, 4800);
+  }
+
+  function showCenter() {
+    document.body.classList.remove('shopping', 'zoom-phone', 'door-open');
+    fitPage.hidden = true;
+    storeBar.hidden = true;
+    storeGate.hidden = true;
+    storeScene.hidden = true; storeGrid.hidden = true; counterPage.hidden = true;
+    center.style.display = '';
+  }
+  function showStore() { showShop(); } /* v5: merch door -> GTA Untamed Pro Shop */
+
+  // Phone on the bench → zoom into the phone → Fit app page
+  document.getElementById('phoneChoice').addEventListener('click', function () {
+    document.body.classList.add('zoom-phone');
+    setTimeout(function () {
+      fitPage.hidden = false;
+      center.style.display = 'none';
+      document.body.classList.remove('zoom-phone');
+    }, 920);
+  });
+
+  // Merch door → door swings open → animated fitness-center splash covers
+  // the store load → store (already loaded behind) fullscreen
+  document.getElementById('doorChoice').addEventListener('click', function () {
+    if (splashActive) return;
+    document.body.classList.add('door-open');
+    setTimeout(enterStoreWithSplash, 950);
+  });
+
+  document.getElementById('fitToStore').addEventListener('click', enterStoreWithSplash);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) {
+    b.addEventListener('click', showCenter);
+  });
+
+  // Placeholder Fit-app link: gentle message until real link is dropped in.
+  var fitLink = document.getElementById('fitAppLink');
+  if (fitLink && fitLink.dataset.placeholder === 'true') {
+    fitLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      alert('Untamed Fit app link coming soon — KG & Derrick will drop the real link here.');
+    });
+  }
+
+  /* ===== v5 GTA STORE (ported from Ball Hard v15-v20) ===== */
+  function catOf(p){var n=p.name.toLowerCase();
+    if(/\bkids?\b|youth|toddler|baby|infant|onesie/.test(n))return 'Kids';
+    if(/\bpet\b|dog|cat bandana|pet bowl|leash|collar/.test(n))return 'Pets';
+    if(/necklace|bracelet|earring|ring|pendant|chain|anklet|jewel/.test(n))return 'Jewelry';
+    if(/keychain|key ring|pin|patch|sticker pack/.test(n))return 'Keychains & Pins';
+    if(/watch|sunglasses|glasses|wallet|belt|scarf|tie|gloves/.test(n))return 'Accessories';
+    if(/phone case|iphone|samsung case|laptop sleeve|airpods|tech case/.test(n))return 'Phone Cases';
+    if(/tote|backpack|duffel|handbag|lunch bag|\bbag\b/.test(n))return 'Bags';
+    if(/mug|tumbler|bottle|glassware|wine glass|flask|koozie|coaster/.test(n))return 'Drinkware';
+    if(/notebook|journal|sticker|calendar|greeting card|planner/.test(n))return 'Stationery';
+    if(/pillow|blanket|bedding|poster|canvas|tapestry|curtain|rug|towel|clock|lamp|candle|ornament|frame|sign|mat|plate|bowl|apron|magnet|puzzle|flag|banner|decal|wall art/.test(n))return 'Home & Living';
+    if(/shoe|sneaker|boot|sandal|slide/.test(n))return 'Shoes';
+    if(/sock/.test(n))return 'Socks';
+    if(/shorts|jogger|legging|pants|trouser|skirt/.test(n))return 'Bottoms';
+    if(/dress|swim|bikini|one-piece/.test(n))return 'Dresses & Swim';
+    if(/jacket|coat|windbreaker|activewear|sports bra|tank|polo/.test(n))return 'Jackets & Activewear';
+    if(/beanie|hat|cap|headband/.test(n))return 'Beanies & Hats';
+    if(/hoodie|sweatshirt|crewneck|pullover|quarter-zip/.test(n))return 'Hoodies';
+    if(/long sleeve/.test(n))return 'Long Sleeve';
+    return 'Tees';}
+  function descOf(p){return p.desc||('Official Untamed '+catOf(p).toLowerCase()+' — printed to order on Printify. Pick size/color on the product page. Train untamed. 🦁');}
+  function wearOf(p){var c=catOf(p),n=p.name.toLowerCase();
+    if(c==='Jewelry'||c==='Accessories'||c==='Keychains & Pins')return 'case';
+    if(/beanie|hat|cap|headband/.test(n))return 'head';
+    if(['Tees','Hoodies','Long Sleeve','Kids','Jackets & Activewear','Dresses & Swim'].indexOf(c)>-1)return 'torso';
+    return 'big';}
+  var gtaMenu=document.getElementById('gtaMenu'),gtaList=document.getElementById('gtaList');
+  var detail=document.getElementById('itemDetail'),curItems=[],curIdx=0;
+  var tryOn=document.getElementById('tryOn'),tryImg=document.getElementById('gtaPreviewImg');
+  var keyCache={},previewToken=0;
+  function keyOut(url){ /* -> Promise<dataURL|null> transparent, trimmed */
+    if(keyCache[url])return keyCache[url];
+    keyCache[url]=new Promise(function(resolve){
+      var img=new Image();img.crossOrigin='anonymous';
+      img.onload=function(){try{
+        var S=512,sc=Math.min(1,S/Math.max(img.width,img.height));
+        var w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        var cx=cv.getContext('2d');cx.drawImage(img,0,0,w,h);
+        var d=cx.getImageData(0,0,w,h),px=d.data;
+        var isBg=function(o){return px[o]>236&&px[o+1]>236&&px[o+2]>236;};
+        /* flood-fill the connected near-white background from the edges */
+        var seen=new Uint8Array(w*h),stack=[];
+        function seed(x,y){var i=y*w+x;if(!seen[i]&&isBg(i*4)){seen[i]=1;stack.push(i);}}
+        for(var x=0;x<w;x++){seed(x,0);seed(x,h-1);}
+        for(var y=0;y<h;y++){seed(0,y);seed(w-1,y);}
+        while(stack.length){var i=stack.pop(),ix=i%w,iy=(i/w)|0;
+          if(ix>0)seed(ix-1,iy);if(ix<w-1)seed(ix+1,iy);
+          if(iy>0)seed(ix,iy-1);if(iy<h-1)seed(ix,iy+1);}
+        var minX=w,minY=h,maxX=-1,maxY=-1;
+        for(var j=0;j<w*h;j++){var o=j*4;
+          if(seen[j]){px[o+3]=0;continue;}
+          /* erode the light fringe where garment meets keyed background */
+          var m=Math.min(px[o],px[o+1],px[o+2]),jx0=j%w,jy0=(j/w)|0;
+          var edge=(jx0>0&&seen[j-1])||(jx0<w-1&&seen[j+1])||(jy0>0&&seen[j-w])||(jy0<h-1&&seen[j+w]);
+          if(edge&&m>185)px[o+3]=Math.round(px[o+3]*Math.max(0,(248-m))/63);
+          else if(m>236)px[o+3]=Math.round(255*(255-m)/19*0.35);
+          if(px[o+3]>12){var jx=j%w,jy=(j/w)|0;
+            if(jx<minX)minX=jx;if(jx>maxX)maxX=jx;if(jy<minY)minY=jy;if(jy>maxY)maxY=jy;}}
+        if(maxX<0){resolve(null);return;}
+        cx.putImageData(d,0,0);
+        var pad=4;minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);
+        maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+        var out=document.createElement('canvas');
+        out.width=maxX-minX+1;out.height=maxY-minY+1;
+        out.getContext('2d').drawImage(cv,minX,minY,out.width,out.height,0,0,out.width,out.height);
+        resolve(out.toDataURL('image/png'));
+      }catch(e){resolve(null);}};
+      img.onerror=function(){resolve(null);};
+      img.src=url;
+    });
+    return keyCache[url];
+  }
+  function preview(i){curIdx=i;var p=curItems[i];if(!p)return;
+    Array.prototype.forEach.call(gtaList.children,function(el,j){el.classList.toggle('sel',j===i);});
+    document.getElementById('gtaPreviewName').textContent=p.name.trim();
+    document.getElementById('gtaPreviewPrice').textContent=p.price;
+    document.getElementById('gtaItemInfo').innerHTML='<b>'+p.price+'</b> · 🚚 Shipping calculated at Printify checkout<br><small>'+descOf(p)+'</small>';
+    var wear=wearOf(p);
+    document.getElementById('tryOnNote').textContent=
+      wear==='case'?'💎 On the glass counter… tap item for details':
+      wear==='head'?'🧢 On your head… tap item for details':
+      wear==='big'?'✨ Big preview… tap item for details':
+      '👤 Trying it on… tap item for details';
+    document.getElementById('jewelCase').hidden=wear!=='case';
+    var tag=document.getElementById('priceTag');tag.hidden=wear!=='case';tag.textContent='🏷️ '+p.price;
+    tryOn.className='wear-'+wear;tryOn.hidden=false;
+    var token=++previewToken;
+    /* local fallback art is already transparent — use as-is (file:// canvas keying is blocked) */
+    (p.image.indexOf('assets/')===0?Promise.resolve(p.image):keyOut(p.image)).then(function(src){
+      if(token!==previewToken)return; /* user already switched items */
+      tryImg.classList.toggle('raw',!src);
+      tryImg.src=src||p.image;
+      tryOn.classList.remove('pop');void tryOn.offsetWidth; /* restart anim */
+      tryOn.classList.add('pop');
+    });}
+  function hideTryOn(){previewToken++;tryOn.hidden=true;tryOn.classList.remove('pop');document.getElementById('jewelCase').hidden=true;document.getElementById('priceTag').hidden=true;}
+  function openDetail(p){detail.hidden=false;
+    document.getElementById('detailImg').src=p.image;
+    document.getElementById('detailName').textContent=p.name.trim();
+    document.getElementById('detailDesc').textContent=descOf(p);
+    document.getElementById('detailPrice').textContent=p.price;
+    document.getElementById('detailBuy').href=p.url;}
+  var SECTION_SCENES={'Tees':'apparel','Hoodies':'apparel','Long Sleeve':'apparel','Bottoms':'apparel','Shoes':'apparel','Jackets & Activewear':'apparel','Dresses & Swim':'apparel','Socks':'apparel','Beanies & Hats':'accessories','Jewelry':'accessories','Accessories':'accessories','Keychains & Pins':'accessories','Bags':'home','Phone Cases':'home','Drinkware':'home','Home & Living':'home','Stationery':'home','Kids':'kids-pets','Pets':'kids-pets'};
+  function showSectionScene(sec){var img=document.getElementById('sectionScene'),g=SECTION_SCENES[sec];
+    if(!g){img.hidden=true;img.removeAttribute('src');return;}
+    img.src='assets/section-'+g+'-scene.jpg';img.alt=sec+' department close-up';
+    img.hidden=false;img.classList.remove('on');void img.offsetWidth;img.classList.add('on');}
+  function openSection(sec){document.getElementById('storeScene').classList.toggle('whole-tryon',sec==='All Merch');showSectionScene(sec);curItems=catalog.products.filter(function(p){return sec==='All Merch'||catOf(p)===sec;});
+    document.getElementById('gtaSection').textContent=sec.toUpperCase()+(curItems.length?' · '+curItems.length+' items':'');
+    gtaList.innerHTML='';detail.hidden=true;gtaMenu.hidden=false;
+    curItems.forEach(function(p,i){var b=document.createElement('button');b.className='gta-item';b.setAttribute('role','option');
+      var sp=document.createElement('span');sp.textContent='★ '+p.name.trim();
+      var pr=document.createElement('b');pr.textContent=p.price;
+      b.appendChild(sp);b.appendChild(pr);
+      b.addEventListener('mouseenter',function(){preview(i);});
+      b.addEventListener('focus',function(){preview(i);});
+      b.addEventListener('click',function(){preview(i);openDetail(p);});
+      gtaList.appendChild(b);});
+    document.getElementById('gtaAdd').disabled=!curItems.length;
+    if(curItems.length)preview(0);
+    else{hideTryOn();
+      /* Jewelry/Accessories: switch to the glass-case scene even while
+         the department is still Coming Soon, so the click visibly
+         takes you to the case. */
+      if(sec==='Jewelry'||sec==='Accessories'||sec==='Keychains & Pins')
+        document.getElementById('jewelCase').hidden=false;
+      var e=document.createElement('div');e.className='gta-empty';
+      e.innerHTML='🚧 <b>Coming soon</b><br>No Untamed '+sec+' in the store yet — check back, new drops land here first! 🦁';
+      gtaList.appendChild(e);}
+    /* pre-key the rest of the section so switching feels instant */
+    curItems.forEach(function(p){keyOut(p.image);});}
+  /* v19 SECTION ZOOM: tap a section (or dept rail) and the camera pushes
+     into that part of the store — close-up view, bigger menu, room for way
+     more items. Back out to the whole store, then pick another section. */
+  var shopWorld=document.getElementById('shopWorld'),
+      storeSceneEl=document.getElementById('storeScene'),
+      zoomOutBtn=document.getElementById('zoomOutBtn');
+  var ZOOM={'Tees':[10,46,2.05],'Hoodies':[34,70,1.9],
+    'Beanies & Hats':[66,45,2.2],'Long Sleeve':[81,48,2.05],
+    'Jewelry':[86,81,1.85],'Accessories':[86,81,1.85],
+    'Bags':[47,49,1.9],'Phone Cases':[86,62,1.9],
+    'Drinkware':[47,49,1.9],'Home & Living':[47,49,1.9],
+    'Kids':[7,77,1.9],'Pets':[7,77,1.9],'Bottoms':[10,62,1.9],'Shoes':[10,62,1.9],'Jackets & Activewear':[81,48,1.9],'Dresses & Swim':[10,46,1.9],'Socks':[66,45,1.9],'Keychains & Pins':[86,81,1.85],'Stationery':[47,49,1.9],'All Merch':[46,30,1.0]};
+  function zoomTo(sec){var z=ZOOM[sec]||[50,50,1.8];
+    shopWorld.style.transformOrigin=z[0]+'% '+z[1]+'%';
+    shopWorld.style.transform='scale('+z[2]+')';
+    storeSceneEl.classList.add('zoomed');zoomOutBtn.hidden=false;}
+  function zoomOut(){var ss=document.getElementById('sectionScene');ss.hidden=true;ss.classList.remove('on');
+    shopWorld.style.transform='scale(1)';
+    storeSceneEl.classList.remove('zoomed','whole-tryon');zoomOutBtn.hidden=true;
+    gtaMenu.hidden=true;detail.hidden=true;hideTryOn();}
+  zoomOutBtn.addEventListener('click',zoomOut);
+  Array.prototype.forEach.call(document.querySelectorAll('.shop-hot,.dept-btn'),function(h){
+    h.addEventListener('click',function(){var sec=h.getAttribute('data-section');
+      if(sec==='__counter'){document.getElementById('cartBtn').click();return;}
+      h.classList.add('picked'); /* highlight the section first */
+      setTimeout(function(){h.classList.remove('picked');zoomTo(sec);openSection(sec);},240);});});
+  document.getElementById('gtaClose').addEventListener('click',zoomOut);
+  document.getElementById('detailClose').addEventListener('click',function(){detail.hidden=true;});
+  document.getElementById('shopGridBtn').addEventListener('click',showGrid);
+  var g2s=document.getElementById('gridToShop');if(g2s)g2s.addEventListener('click',showShop);
+  gtaList.addEventListener('scroll',function(){ /* scrolling menu changes preview to top visible item */
+    var kids=gtaList.children;for(var i=0;i<kids.length;i++){if(kids[i].offsetTop+kids[i].offsetHeight>gtaList.scrollTop+8){if(i!==curIdx)preview(i);break;}}});
+  document.addEventListener('keydown',function(e){if(gtaMenu.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();preview(Math.min(curItems.length-1,curIdx+1));gtaList.children[curIdx].scrollIntoView({block:'nearest'});}
+    if(e.key==='ArrowUp'){e.preventDefault();preview(Math.max(0,curIdx-1));gtaList.children[curIdx].scrollIntoView({block:'nearest'});}
+    if(e.key==='Enter'&&curItems[curIdx])openDetail(curItems[curIdx]);
+    if(e.key==='Escape'){zoomOut();}});
+
+
+  /* ===== v17 CART / COUNTER (no real purchase; pay on Printify) ===== */
+  var cart=[];try{cart=JSON.parse(localStorage.getItem('untamedCart')||'[]');}catch(e){cart=[];}
+  var customer={};try{customer=JSON.parse(localStorage.getItem('untamedCustomer')||'{}');}catch(e){}
+  var pendingProduct=null,pendingQty=1,detailProduct=null;
+  function money(n){return '$'+n.toFixed(2);}
+  function priceNum(p){return parseFloat(String(p.price).replace(/[^0-9.]/g,''))||0;}
+  function cartCount(){return cart.reduce(function(a,i){return a+i.qty;},0);}
+  function cartSubtotal(){return cart.reduce(function(a,i){return a+priceNum(i)*i.qty;},0);}
+  function saveCart(){try{localStorage.setItem('untamedCart',JSON.stringify(cart));}catch(e){}
+    document.getElementById('cartBtn').textContent='🛒 Cart ('+cartCount()+')'+(cart.length?' · '+money(cartSubtotal()):'');}
+  function toast(msg){var t=document.getElementById('cartToast');t.textContent=msg;t.hidden=false;
+    clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true;},2600);}
+  function openCartForm(prod){if(!prod)return;pendingProduct=prod;pendingQty=1;
+    document.getElementById('cfImg').src=prod.image;
+    document.getElementById('cfName').textContent=prod.name.trim();
+    document.getElementById('cfPrice').textContent=prod.price;
+    document.getElementById('cfQty').textContent='1';
+    var wear=wearOf(prod),sizes=(wear==='torso'||['Bottoms','Shoes','Socks'].indexOf(catOf(prod))>-1)?['S','M','L','XL','2XL','3XL']:['One size'];
+    var sel=document.getElementById('cfSize');sel.innerHTML='';
+    sizes.forEach(function(z){var o=document.createElement('option');o.textContent=z;if(z==='L')o.selected=true;sel.appendChild(o);});
+    ['CustName','Email','Address','City','State','Zip'].forEach(function(k){
+      var el=document.getElementById('cf'+k);if(el&&customer[k])el.value=customer[k];});
+    document.getElementById('cartForm').hidden=false;}
+  document.getElementById('cfMinus').addEventListener('click',function(){pendingQty=Math.max(1,pendingQty-1);document.getElementById('cfQty').textContent=pendingQty;});
+  document.getElementById('cfPlus').addEventListener('click',function(){pendingQty=Math.min(99,pendingQty+1);document.getElementById('cfQty').textContent=pendingQty;});
+  document.getElementById('cartFormClose').addEventListener('click',function(){document.getElementById('cartForm').hidden=true;});
+  document.getElementById('cfConfirm').addEventListener('click',function(){
+    if(!pendingProduct)return;
+    var size=document.getElementById('cfSize').value,color=document.getElementById('cfColor').value;
+    ['CustName','Email','Address','City','State','Zip'].forEach(function(k){customer[k]=document.getElementById('cf'+k).value.trim();});
+    try{localStorage.setItem('untamedCustomer',JSON.stringify(customer));}catch(e){}
+    var found=null;cart.forEach(function(i){if(i.url===pendingProduct.url&&i.size===size&&i.color===color)found=i;});
+    if(found)found.qty+=pendingQty;
+    else cart.push({name:pendingProduct.name.trim(),price:pendingProduct.price,url:pendingProduct.url,image:pendingProduct.image,size:size,color:color,qty:pendingQty});
+    saveCart();document.getElementById('cartForm').hidden=true;detail.hidden=true;
+    toast('🛒 Added to cart — '+pendingProduct.name.trim()+' ('+size+') × '+pendingQty);});
+  function cartLineHTML(i,idx,editable){
+    var d=document.createElement('div');d.className='cart-line';
+    var img=document.createElement('img');img.src=i.image;img.alt='';
+    var mid=document.createElement('div');
+    var b=document.createElement('b');b.textContent=i.name;
+    var sm=document.createElement('small');sm.textContent='Size '+i.size+' · '+i.color+' · Qty '+i.qty;
+    mid.appendChild(b);mid.appendChild(sm);
+    var pr=document.createElement('span');pr.className='line-price';pr.textContent=money(priceNum(i)*i.qty);
+    d.appendChild(img);d.appendChild(mid);d.appendChild(pr);
+    if(editable){
+      var minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','One less');
+      minus.addEventListener('click',function(){i.qty--;if(i.qty<1)cart.splice(idx,1);saveCart();renderCart();});
+      var plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','One more');
+      plus.addEventListener('click',function(){i.qty=Math.min(99,i.qty+1);saveCart();renderCart();});
+      var del=document.createElement('button');del.textContent='✕';del.setAttribute('aria-label','Remove item');
+      del.addEventListener('click',function(){cart.splice(idx,1);saveCart();renderCart();});
+      d.appendChild(minus);d.appendChild(plus);d.appendChild(del);}
+    return d;}
+  function renderCart(){
+    var box=document.getElementById('cartItems');box.innerHTML='';
+    if(!cart.length){var e=document.createElement('p');e.className='cart-empty';
+      e.textContent='Your cart is empty — go grab some Untamed gear! 🔥';box.appendChild(e);}
+    cart.forEach(function(i,idx){box.appendChild(cartLineHTML(i,idx,true));});
+    document.getElementById('cartSubtotal').textContent=money(cartSubtotal());
+    document.getElementById('cartTotal').textContent=money(cartSubtotal())+' + shipping';
+    document.getElementById('goCounter').disabled=!cart.length;}
+  function openCart(){renderCart();document.getElementById('cartDrawer').hidden=false;}
+  document.getElementById('cartBtn').addEventListener('click',openCart);
+  document.getElementById('cartClose').addEventListener('click',function(){document.getElementById('cartDrawer').hidden=true;});
+  document.getElementById('keepShopping').addEventListener('click',function(){document.getElementById('cartDrawer').hidden=true;});
+  document.getElementById('gtaAdd').addEventListener('click',function(){openCartForm(curItems[curIdx]);});
+  document.getElementById('detailAdd').addEventListener('click',function(){openCartForm(detailProduct||curItems[curIdx]);});
+  /* remember which product the detail popup is showing */
+  var _openDetail=openDetail;openDetail=function(p){detailProduct=p;_openDetail(p);};
+  function renderCounter(){
+    var box=document.getElementById('counterItems');box.innerHTML='';
+    cart.forEach(function(i,idx){box.appendChild(cartLineHTML(i,idx,false));});
+    var cust=[];
+    if(customer.CustName)cust.push('👤 '+customer.CustName);
+    var addr=[customer.Address,customer.City,customer.State,customer.Zip].filter(Boolean).join(', ');
+    if(addr)cust.push('📦 Ship to: '+addr);
+    if(customer.Email)cust.push('✉️ '+customer.Email);
+    document.getElementById('counterCustomer').textContent=cust.length?cust.join('  ·  '):'';
+    document.getElementById('counterSubtotal').textContent=money(cartSubtotal());
+    document.getElementById('counterTotal').textContent=money(cartSubtotal())+' + shipping/tax';
+    var links=document.getElementById('counterBuyLinks');links.innerHTML='';
+    cart.forEach(function(i){
+      var a=document.createElement('a');a.className='big-btn cart-add-btn';a.href=i.url;a.target='_blank';a.rel='noopener';
+      a.textContent='💳 Finish & pay on Printify — '+i.name+' ('+i.size+', ×'+i.qty+') ↗';
+      links.appendChild(a);});
+    var store=document.createElement('a');store.className='big-btn ghost';
+    store.href=cfg.STORE_URL;store.target='_blank';store.rel='noopener';
+    store.textContent='Open the full Untamed store ↗';links.appendChild(store);}
+  document.getElementById('goCounter').addEventListener('click',function(){
+    if(!cart.length)return;
+    document.getElementById('cartDrawer').hidden=true;
+    renderCounter();document.getElementById('counterPage').hidden=false;});
+  document.getElementById('counterBack').addEventListener('click',function(){
+    document.getElementById('counterPage').hidden=true;showShop();});
+  saveCart();
+
+})();

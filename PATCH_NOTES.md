@@ -1,0 +1,133 @@
+# Patch Notes
+
+## v8.0.0 — 2026-12-12 (Bully B)
+- PERFECT-STOREFRONT FIRST VIEW: whole-store scene regenerated from
+  Derrick's Ball Hard perfect storefront screenshot — same eye-level
+  room, dark paneled walls, ceiling spotlights, patterned carpet,
+  left tees wall, right folded-hoodie shelves, caps/bags shelf and
+  center racks, shopper from behind center-foreground — replicated
+  BIGGER with more stuff (kids & pets plush corner lower-left, hats
+  wall + Fitting Rooms neon upper-right, checkout counter + cashier
+  far right, glass jewelry case bottom-right), fully re-themed
+  Untamed green/black/white with a big glowing lion head + UNTAMED
+  wall logo dead-center where the torch logo sat. GTA V PS5
+  animated-realistic game-art style, not photoreal. No screenshot UI,
+  no orange/fire/Ball Hard marks. store-scene.jpg 2048x1152.
+- Hotspots + section zoom origins remapped to the new room zones
+  (tees wall, lion sign = All Merch, hoodie racks, hats shelves,
+  long-sleeve rack, bags/home shelf, kids corner, counter, jewelry
+  case). All Merch try-on now lands on the center shopper (torso/head
+  coords added; All Merch zoom holds at 1.0 so try-on stays aligned);
+  jewelry/accessories still land on the glass-case scene.
+- KEPT ALL FEATURES: transitions/zooms, 20-department categories list,
+  try-on previews, grid view, jewelry case, cart + counter checkout.
+  Section/counter/gym scenes verified consistent green/black (blue
+  splash final) GTA-style and left as-is so try-on positions hold.
+  Catalog (42 products) untouched. NOT published live yet — awaiting
+  Derrick/KG approval.
+
+## v7.0.0 — 2026-12-12 (Bully B)
+- GTA V GAME-ART SCENES (Derrick's call: scenes had gone photorealistic):
+  all store scenes restyled to stylized 3D video-game render art like a
+  GTA V clothing-store interior — animated-but-realistic game people,
+  not real-photo. Whole-store scene rebuilt from Derrick's Ball Hard
+  screenshot store: same dark paneled walls, spotlights, glowing logo
+  center back wall, racks/shelves both sides, patterned carpet and NPC
+  shoppers, replicated BIGGER for Untamed in green/black/white lion
+  theme with more stuff (tees wall, hoodies under the sign, hats,
+  Fitting Rooms, center racks/tables, jewelry case, counter, kids
+  corner) in the same department zones, so hotspots/try-on line up
+  exactly as before. Section/counter scenes keep their layouts,
+  camera angles, character positions and signage. Files: store-scene, section-apparel-scene,
+  section-accessories-scene, section-home-scene (apparel scene, as
+  before), section-kids-pets-scene + jewelry-case-scene (accessories
+  scene, as before), counter-scene — all 2048x1152 (16:9).
+- Gym/splash interior (gym-interior.jpg) restyled to the same game-art
+  look, blue splash artwork/colors and panoramic pan layout kept as-is
+  (KG's blue is final; splash timings untouched).
+- Catalog (42 products, v6) included as-is. NOT published live yet —
+  awaiting Derrick/KG approval.
+
+## v6.0.0 — 2026-12-12 (Bully B)
+- Catalog expanded to 42 products (catalog.js) from
+  untamed-fitness-training.printify.me pages 1-2: added backpack, women's
+  leggings/shorts/hoodie/tanks/tee/crop/sports bra/luxe leggings, phone
+  case, two caps, lemon biker shorts (x2 listings), QR sticker sheet and
+  Keep it P cropped hoodie, with real names/prices/product URLs verified
+  live. Mockup image URLs are mostly not exposed to text fetch, so items
+  show the lion logo fallback (one real mockup captured: Luxe Leggings)
+  until a live-browser refresh fills images-api.printify.com mockups.
+- Everything else unchanged from v5.0.0. NOT published live yet.
+
+## v5.0.0 — 2026-12-12 (Bully B)
+- GTA-STYLE UNTAMED PRO SHOP: Ball Hard Merch v20 store system ported over,
+  Untamed themed green/black/white with the lion logo. Merch door now opens
+  the in-app shop (no Printify iframe — Printify blocks framing; payment
+  still finishes on Printify from the counter, nothing charged in-app).
+- Whole-store entrance scene (generated from Ball Hard scene + Untamed Fit
+  lion logo): character entering, tops wall, UNTAMED sign, hoodies, neon
+  Fitting Rooms, hats, jewelry glass case, counter. Tap a section =
+  highlight glow, camera zooms in, department close-up page + GTA menu
+  (right-side card, lion logo in corner); ← Whole store zooms back out.
+- 20 departments (all Printify kinds): Tees, Hoodies, Long Sleeve, Bottoms,
+  Shoes, Jackets & Activewear, Dresses & Swim, Socks, Beanies & Hats,
+  Jewelry, Accessories, Keychains & Pins, Bags, Phone Cases, Drinkware,
+  Home & Living, Stationery, Kids, Pets, All Merch. Empty = Coming Soon.
+- Catalog snapshot (catalog.js): ALL 24 products live on
+  untamed-fitness-training.printify.me with real names/prices/product URLs/
+  descriptions (verified 2026-12-12). Product mockup image URLs were not
+  exposed to the text fetch, so items show the lion logo until a live-browser
+  refresh fills in images-api.printify.com mockups (noted in catalog.js).
+- Try-on: switching menu items animates the item onto the character
+  (torso/head), jewelry/accessories onto the glass counter with price tag,
+  bottoms/home/other as big preview. Item info shows price + shipping
+  (calculated at Printify) + description; detail popup + Buy on Printify.
+- Cart + counter: Add to Cart (size/color/qty + optional details saved
+  on-device only), cart drawer with totals, GTA checkout counter scene with
+  order summary and per-item Finish & pay on Printify links. Grid view kept
+  as fallback. Section scenes: apparel + accessories generated Untamed;
+  jewelry-case = accessories scene, home/kids-pets reuse section scenes
+  until dedicated art is made.
+- KEPT: blue splash final (KG) with +3s timings (5.1s initial / 4.8s store
+  entry / ~6.5s cap), Fitness Center entrance (phone + merch door + promo),
+  Fit app page placeholder, no service worker, no redirect, safe-area,
+  manifest standalone. NOT published live yet — awaiting Derrick/KG approval.
+
+## v4.0.0 (2026-12-12)
+- Splash minimum display +3 seconds (initial 5.1s, store entry 4.8s, hard cap ~6.5s) so the animation reads longer, per Derrick.
+
+## v3.0.0 — 2026-12-12 (Bully B)
+- Animated fitness-center loading splash (Derrick's walk-in vision, step 1 of
+  the in-game store idea — see hustle-brain/in-game-store-vision.md).
+- New panoramic blue gym/store interior art (`assets/gym-interior.jpg`): lion
+  sign, apparel racks/shelves, dumbbells, treadmills, people working out and
+  shopping. Slow first-person left-right pan, like scanning the room after
+  walking through the door.
+- Spinning ring loader with Untamed logo + rising blue energy particles.
+- Splash shows on initial load AND every store entry (merch door + Fit page
+  store button; door swings first, then splash covers the store load).
+- Fades when the store iframe loads (min ~1.8–2.1s so the animation reads,
+  hard cap ~3.5s), always removed from DOM. No service worker, no redirect.
+- Respects prefers-reduced-motion. Everything else unchanged.
+
+## v2.0.0 — 2026-12-12 (Bully B)
+- BLUE splash/logo is final (KG's choice); red mockup not used.
+- Splash shows immediately (~3s, blue logo) — fixes black-screen wait.
+- Store loads in iframe behind splash; merch door goes straight to store view.
+- Fallback 'Enter the Store' gate only if iframe hasn't loaded in ~6s.
+- Blue theme accents throughout Fitness Center.
+
+
+## v1.0.0 — 2026-12-12 (Bully B)
+First rebuild of Untamed Merch as a web app / PWA from Derrick's master workflow
++ original icons/logo assets.
+- Splash screen with logo shows immediately (~2.6s, fade, removed from DOM) —
+  black-screen fix; HTML splash only, no iOS startup images, no service worker.
+- Untamed Fitness Center entrance (dark crimson merch theme): phone-on-bench
+  zoom → Untamed Fit app page (placeholder link); merch door animation →
+  Printify store fullscreen iframe (loads immediately behind splash, no redirect).
+- Promotion section placeholder; safe-area padding; manifest standalone/portrait;
+  icons 192/512 + apple-touch 180 + favicon; HOW-TO-RUN guide included.
+- Verified locally (screenshots: splash, entrance, both paths).
+- Found root cause of blank store: Printify `frame-ancestors 'self'` blocks
+  iframing. Merch door → store gate → Enter the Store (real store URL).

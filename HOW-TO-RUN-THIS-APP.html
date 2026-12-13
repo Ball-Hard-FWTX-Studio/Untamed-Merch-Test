@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Run — Untamed Merch App</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 18px;line-height:1.6;background:#04140a;color:#fff}
+h1{color:#69f0ae}h2{margin-top:32px}code{background:#0a1f12;padding:2px 7px;border-radius:6px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(67,160,71,.45);border-radius:14px;padding:14px 18px;margin:12px 0}
+.warn{border-color:#a5d6a7}</style></head><body>
+<h1>🛍️ Untamed Merch App — How to Run It</h1>
+<p>Good news: this app needs <b>no installing, no terminal, no npm</b>. It's plain
+web files. Pick your way below.</p>
+
+<h2>▶️ Fastest: just look at it on your computer</h2>
+<div class="step">1. Unzip <code>untamed-merch-app-v8.0.0.zip</code>.<br>
+2. Open the folder and <b>double-click <code>index.html</code></b>.<br>
+3. Blue splash (~5 sec) → Fitness Center → tap the phone (Untamed Fit app) or the merch door.<br>
+4. Merch door → GTA-style <b>Untamed Pro Shop</b>: tap a section (Tops, Hoodies, Jewelry…) to zoom in, scroll the menu to try items on, <b>Add to cart</b>, then <b>Go to the counter</b> to finish &amp; pay on Printify. Done.</div>
+<p><i>Note: the store inside needs internet. Everything else works offline-ish.</i></p>
+
+<h2>📱 Put it on a phone like a real app (the whole point)</h2>
+<p>The app must live at a web address first (next section), then:</p>
+<div class="step"><b>iPhone:</b> open the address in <b>Safari</b> → tap <b>Share</b> →
+<b>Add to Home Screen</b> → Add. It gets the Untamed icon + splash screen, opens fullscreen.</div>
+<div class="step"><b>Android:</b> open the address in <b>Chrome</b> → tap <b>⋮ menu</b> →
+<b>Add to Home screen / Install app</b>.</div>
+
+<h2>🌐 Publish it free (GitHub Pages)</h2>
+<div class="step">1. Go to github.com, sign in, make a <b>new repository</b>
+(e.g. <code>Untamed-Merch-App-Clone</code>).<br>
+2. Upload <b>all the files in this folder</b> (drag &amp; drop works — include
+<code>.nojekyll</code> if your computer shows it).<br>
+3. Repo → <b>Settings → Pages</b> → Source: <b>Deploy from a branch</b>,
+Branch: <b>main</b>, Folder: <b>/ (root)</b> → Save.<br>
+4. Wait ~1 minute. Your app address appears at the top of that Pages screen —
+that's the link you share / Add to Home Screen.</div>
+<div class="step warn">⚠️ <b>Master workflow rules — never break these</b> (they caused the
+old black screen): no service worker, no redirect to the store, don't hide the
+store frame at startup, splash must be removed after fading, don't rely on iOS
+startup images. The code already follows all of them — just don't undo it.</div>
+
+<h2>✏️ Two placeholders to fill in later</h2>
+<div class="step">1. <b>Untamed Fit app link:</b> open <code>index.html</code> in any text
+editor, search <code>PLACEHOLDER</code>, replace the <code>#</code> with the real
+Fit app link.<br>
+2. <b>Promotions text:</b> same file, search <code>Promotions</code>, edit the words.</div>
+
+<h2>🔁 Updating to a new version</h2>
+<div class="step">Replace the files in the GitHub repo with the new version's files
+(upload → commit). Phones pick it up next time the app opens. If a phone shows an
+old copy, remove it from the home screen and Add to Home Screen again.</div>
+
+<h2>🛠️ Quick fixes</h2>
+<div class="step"><b>Black screen?</b> You're probably opening an old cached copy —
+re-add to home screen from the fresh address.<br>
+<b>Store blank?</b> Check internet; in the shop tap <b>Full store ↗</b> top-right to open Printify directly.<br>
+<b>Buttons not tapping?</b> Close and reopen the app once (splash must finish).</div>
+
+<h2>🚀 Future: computer app + app stores</h2>
+<p>This same folder can later be wrapped for Windows/Mac (Electron) and the phone
+app stores. For now the home-screen install IS the app — same icon, splash, fullscreen.</p>
+</body></html>
