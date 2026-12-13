@@ -1,3 +1,9 @@
+# What's Changed — Untamed Merch v30.0.0
+
+- Entrance phone redone: ONE small regular cell phone, solid and complete with clear edges and green lion screen, lying flat flush on the counter directly in front of the worker's chest. No more oversized, faded, blended/burned-in, split, or floating phone; the second stray phone is gone too.
+- Tap hotspot moved onto the small phone; Pick up the phone label stays above it.
+- Everything else kept (61 items, KG owner office, phone OS, login, music, themes, checkout).
+
 # What's Changed — Untamed Merch v29.0.0
 
 - Floating fake phone removed. Real phone lies flat flush on the counter in front of the worker in the entrance scene (glowing green lion screen); tap it / Pick up the phone label opens the phone flow.

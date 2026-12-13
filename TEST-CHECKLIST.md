@@ -1,3 +1,10 @@
+# Test Checklist — Untamed Merch v30.0.0
+
+- [ ] Entrance: one small regular phone flat on counter in front of worker's chest, whole phone solid/clear, not faded or blended
+- [ ] No second phone, no floating phone, no oversized tablet phone
+- [ ] Tap the small phone / Pick up label: grab → POV → phone OS still works
+- [ ] KG owner office, store 61 items, themes/music/checkout still work
+
 # Test Checklist — Untamed Merch v29.0.0
 
 - [ ] Entrance: no floating phone; flat phone on counter in front of worker, full phone visible

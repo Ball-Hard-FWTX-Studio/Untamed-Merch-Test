@@ -882,3 +882,9 @@ body.door-open .fc-stage{transform:scale(2.2);transform-origin:88% 34%;transitio
 .office-cut-door{position:absolute;left:6%;top:34%;font-size:clamp(54px,9vw,120px);filter:drop-shadow(0 10px 24px #000);animation:doorSwing 3.4s ease both;transform-origin:left center}
 @keyframes doorSwing{0%,25%{transform:perspective(500px) rotateY(0)}55%,100%{transform:perspective(500px) rotateY(-72deg);opacity:.25}}
 #officeCutSay{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.85);color:#f6d365;border:1.5px solid #d4af37;border-radius:999px;padding:12px 22px;font-weight:900;box-shadow:0 0 22px rgba(212,175,55,.45)}
+
+/* ===== v30 small solid phone in front of worker chest ===== */
+.fc-phone{left:9%;top:64%;width:11%;height:10%}
+.fc-phone .fc-chip.always{top:0}
+body.zoom-phone .fc-stage{transform-origin:15% 68%}
+@media(max-width:640px){.fc-phone{left:5%;top:62%;width:20%;height:12%}}

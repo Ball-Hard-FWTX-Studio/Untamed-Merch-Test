@@ -1,3 +1,6 @@
+# Patch Notes v30.0.0 (2026-12-13)
+- Entrance scene regenerated: single small solid smartphone flat on counter in front of worker chest, crisp edges/green lion screen; oversized faded v29 phone + stray center phone removed. Hotspot .fc-phone left:9% top:64% width:11% height:10%; zoom origin 15% 68%. Cache-bust ?v=30. 61 items intact.
+
 # Patch Notes v29.0.0 (2026-12-13)
 - PHONE BRANDING ONLY (v25 flow/features kept): branded icons assets/icon-{fit,center,music,merch,browser,photos,settings}.png (real lion logo for Fit; green/black Untamed style for the rest).
 - 4 WALLPAPERS from logo pack: assets/wallpaper-{lion-green,text-black,gym,flame-lion}.jpg; Settings app inside phone picks + persists (localStorage untamedPhoneWallpaper), manager's office still linked inside Settings.
