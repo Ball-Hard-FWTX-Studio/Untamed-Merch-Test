@@ -783,7 +783,7 @@
 
 /* ===== v24 MEMBERSHIP DESK + MUSIC + MANAGER'S OFFICE =====
    MUSIC PLAYLIST — KG/Derrick: drop MP3 files into assets/music/ and
-   uncomment / add one line per song below. No tracks ship by default,
+   uncomment / add one line per song below. Strait Up track 1 + Swagged Up track 2 + 4eva Doin' This track 3 (v33),
    and missing files are silent (no errors, shopping never breaks).
    Example:
      { title: 'KG Beat 1', src: 'assets/music/kg-beat-1.mp3' },
@@ -791,7 +791,12 @@
    Ad interlude: drop assets/music/ad-1.mp3 in and it plays after
    every 3 songs. No ad file = silently skipped. See README-MUSIC.md. */
 var UNTAMED_PLAYLIST = [
-  // { title: 'Track 1', src: 'assets/music/track-1.mp3' },
+  /* v31: Derrick's Strait Up, balanced -14 LUFS (orig -7.41/+4.63 hot) */
+  { title: 'Strait Up (Prod. by Rambo)', src: 'assets/music/strait-up.mp3' },
+  /* v32: Swagged Up, balanced -14 LUFS (orig -18.32/-3.68 LOW) */
+  { title: 'Swagged Up (Prod. by Rambo)', src: 'assets/music/swagged-up.mp3' },
+  /* v33: 4eva Doin' This, balanced -14 LUFS (orig -9.98/+2.07 hot) */
+  { title: "4eva Doin' This (Prod. by Rambo)", src: 'assets/music/4eva-doin-this.mp3' },
   // { title: 'Track 2', src: 'assets/music/track-2.mp3' },
   // { title: 'Track 3', src: 'assets/music/track-3.mp3' },
 ];
