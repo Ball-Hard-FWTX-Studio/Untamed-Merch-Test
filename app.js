@@ -24,7 +24,7 @@
   var counterPage = document.getElementById('counterPage');
 
 
-  function renderProducts(){var g0=document.getElementById('productGrid');if(g0)g0.innerHTML='';
+  function renderProducts(){var pc=document.getElementById('productCount');if(pc)pc.textContent='· '+catalog.products.length+' products';var g0=document.getElementById('productGrid');if(g0)g0.innerHTML='';
     var g=document.getElementById('productGrid');
     catalog.products.forEach(function(p){
       var a=document.createElement('a');a.className='product-card';a.href=p.url;a.target='_blank';a.rel='noopener';

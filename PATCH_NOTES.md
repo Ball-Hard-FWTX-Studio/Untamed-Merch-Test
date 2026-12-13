@@ -1,5 +1,18 @@
 # Patch Notes
 
+## v18.0.0 (2026-12-13)
+- PRODUCT COUNT AT TOP: grid header shows total products
+  (e.g. "· 62 products"); department menus already show their
+  item count. Count updates live when API catalog loads.
+
+## v17.0.0 (2026-12-13)
+- KEVIN'S ITEMS BACK: 19 products not on the website yet restored
+  (women's Lion leggings/shorts/hoodie/tanks/crop tops/sports bra,
+  Started From the Bottom backpack, phone case, 2 caps, QR sticker
+  sheet, Lemon shorts, Keep it P cropped hoodie) on top of the
+  current website 42 = 61 total. Their Printify links open once
+  Kevin publishes them on the store.
+
 ## v16.0.0 (2026-12-13)
 - WEIGHT BENCH (Kevin): proper weight bench with loaded barbell
   racked beside the weight platform, lil weight-room corner.
