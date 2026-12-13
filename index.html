@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/store-scene.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=24">
+<link rel="stylesheet" href="app.css?v=25">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -63,7 +63,7 @@
     <div class="fc-title">UNTAMED <span>FITNESS CENTER</span></div>
     <button id="phoneChoice" class="fc-hot fc-phone" aria-label="Pick up the phone on the counter — Untamed Fit app">
       <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="6,38 58,8 96,30 72,92 22,96 3,66"/></svg>
-      <span class="fc-chip">📱 Pick up the phone</span>
+      <span class="counter-phone" aria-hidden="true"><i></i></span><span class="fc-chip always">📱 Pick up the phone</span>
     </button>
     <button id="doorChoice" class="fc-hot fc-merch" aria-label="Walk into the Untamed Merch store">
       <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="10,4 92,2 99,40 96,96 30,99 4,70 3,26"/></svg>
@@ -79,6 +79,62 @@
     <footer class="fc-foot">Untamed Merch • Train Untamed. Dress Untamed.</footer>
   </div>
 </main>
+
+
+<!-- v25 PHONE FLOW: grab -> POV -> phone OS -->
+<section id="phoneFlow" hidden aria-label="Worker phone">
+  <img id="pfGrab" class="pf-frame" src="assets/phone-grab.jpg" alt="Worker grabbing his phone off the counter">
+  <img id="pfPov" class="pf-frame" src="assets/phone-pov.jpg" alt="Over his shoulder holding the phone, gym and merch store behind">
+  <div class="pf-fade" aria-hidden="true"></div>
+  <div id="pfDevice" hidden>
+    <div class="pf-notch"></div>
+    <div class="pf-status"><span id="pfClock">9:41</span><span>📶 🔋</span>
+      <button id="pfExpand" aria-label="Expand phone fullscreen">⛶</button>
+      <button id="pfClose" aria-label="Put phone down">✕</button></div>
+    <div id="pfHome" class="pf-screen">
+      <img class="pf-wall" src="assets/logo.png" alt="">
+      <div class="pf-apps">
+        <button data-app="fit"><img src="assets/logo.png" alt=""><span>Untamed Fit</span></button>
+        <button data-app="music"><b>🎵</b><span>Music</span></button>
+        <button data-app="browser"><b>🌐</b><span>Browser</span></button>
+        <button data-app="merch"><b>🛍️</b><span>Merch</span></button>
+        <button data-app="photos"><b>📸</b><span>Photos</span></button>
+        <button data-app="settings"><b>⚙️</b><span>Settings</span></button>
+      </div>
+      <p class="pf-homehint">Tap an app • ⛶ fullscreen • ✕ put phone down</p>
+    </div>
+    <div id="pfFitSplash" class="pf-screen" hidden>
+      <img src="assets/gym-interior.jpg" class="pf-fitbg" alt="">
+      <img src="assets/logo.png" class="pf-fitlogo" alt="Untamed Fit">
+      <h3>UNTAMED FIT</h3><button id="pfTapStart">Tap to start</button>
+      <button class="pf-back" data-home>← Home</button>
+    </div>
+    <div id="pfMusic" class="pf-screen pf-apppage" hidden>
+      <button class="pf-back" data-home>← Home</button><h3>🎵 Music</h3>
+      <p id="pfNow">Store playlist</p>
+      <div class="pf-row"><button id="pfPrev">⏮</button><button id="pfPlay">▶️</button><button id="pfNext">⏭</button></div>
+      <input id="pfYtQ" placeholder="Search YouTube workout music">
+      <div class="pf-row"><button id="pfYtGo">▶ YouTube</button><a id="pfYtOpen" target="_blank" rel="noopener">Open ↗</a></div>
+      <iframe id="pfYt" title="YouTube player" allow="autoplay; encrypted-media" allowfullscreen hidden></iframe>
+    </div>
+    <div id="pfBrowser" class="pf-screen pf-apppage" hidden>
+      <button class="pf-back" data-home>← Home</button><h3>🌐 Browser</h3>
+      <div class="pf-row"><input id="pfUrl" value="https://untamed-fitness-training.printify.me/"><button id="pfGo">Go</button></div>
+      <a id="pfOpenFull" target="_blank" rel="noopener">Open full ↗</a>
+      <iframe id="pfWeb" title="In-phone browser"></iframe>
+      <p class="pf-note">Some sites block framing — use Open full.</p>
+    </div>
+    <div id="pfPhotos" class="pf-screen pf-apppage" hidden>
+      <button class="pf-back" data-home>← Home</button><h3>📸 Photos</h3>
+      <div class="pf-gallery">
+        <img src="assets/logo.png" alt="Untamed logo"><img src="assets/lion-wall-badge.jpg" alt="Lion badge">
+        <img src="assets/untamed-wordmark.png" alt="Untamed wordmark"><img src="assets/store-scene.jpg" alt="Store">
+        <img src="assets/fitness-center-entrance.jpg" alt="Fitness center"><img src="assets/membership-desk.jpg" alt="Membership desk">
+      </div>
+    </div>
+  </div>
+  <button id="pfSkip">Skip ›</button>
+</section>
 
 <!-- FIT APP PAGE (phone zoom lands here) -->
 <section id="fitPage" hidden aria-label="Untamed Fit app">
@@ -361,6 +417,6 @@
 <button id="soundBtn" aria-label="Toggle store music" data-tip="Store music on/off">🔊</button>
 
 <script src="catalog.js"></script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>

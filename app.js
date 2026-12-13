@@ -156,12 +156,7 @@
 
   // Phone on the bench → zoom into the phone → Fit app page
   document.getElementById('phoneChoice').addEventListener('click', function () {
-    document.body.classList.add('zoom-phone');
-    setTimeout(function () {
-      fitPage.hidden = false;
-      center.style.display = 'none';
-      document.body.classList.remove('zoom-phone');
-    }, 920);
+    if (window.__pfStart) window.__pfStart();
   });
 
   // Merch door → door swings open → animated fitness-center splash covers
@@ -1071,6 +1066,55 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
   $('office').addEventListener('click',function(e){if(e.target===$('office'))$('office').hidden=true;});
 
   chip();syncMusicUI();renderAccount();syncThemeUI();
-  window.__untamedV24={showDesk:showDesk,enterStore:enterStoreDirect,playlist:UNTAMED_PLAYLIST,
+  window.__untamedV25={showDesk:showDesk,enterStore:enterStoreDirect,playlist:UNTAMED_PLAYLIST,
     getMember:function(){return session?member:null;}};
+})();
+
+/* ===== v25 phone flow ===== */
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var flow=$('phoneFlow'),grab=$('pfGrab'),pov=$('pfPov'),dev=$('pfDevice'),timers=[];
+ function later(fn,ms){timers.push(setTimeout(fn,ms))}
+ function clearT(){timers.forEach(clearTimeout);timers=[]}
+ function showScreen(id){['pfHome','pfFitSplash','pfMusic','pfBrowser','pfPhotos'].forEach(function(x){$(x).hidden=x!==id})}
+ function toOS(){clearT();grab.classList.remove('on');pov.classList.add('on','zoom');
+   later(function(){dev.hidden=false;showScreen('pfHome');$('pfSkip').hidden=true},650)}
+ window.__pfStart=function(){flow.hidden=false;dev.hidden=true;dev.classList.remove('full');
+   $('pfSkip').hidden=false;pov.classList.remove('on','zoom');grab.classList.add('on');
+   var f=flow.querySelector('.pf-fade');
+   later(function(){f.classList.add('on')},1400);
+   later(function(){grab.classList.remove('on');pov.classList.add('on');f.classList.remove('on')},1850);
+   later(toOS,3300)};
+ $('pfSkip').addEventListener('click',toOS);
+ $('pfClose').addEventListener('click',function(){clearT();flow.hidden=true;
+   document.getElementById('center').style.display=''});
+ $('pfExpand').addEventListener('click',function(){dev.classList.toggle('full');
+   this.textContent=dev.classList.contains('full')?'🗗':'⛶'});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-home]'),function(b){
+   b.addEventListener('click',function(){showScreen('pfHome')})});
+ Array.prototype.forEach.call(document.querySelectorAll('.pf-apps button'),function(b){
+   b.addEventListener('click',function(){var a=b.dataset.app;
+     if(a==='fit')showScreen('pfFitSplash');
+     else if(a==='music')showScreen('pfMusic');
+     else if(a==='browser'){showScreen('pfBrowser');if(!$('pfWeb').src)$('pfWeb').src=$('pfUrl').value}
+     else if(a==='photos')showScreen('pfPhotos');
+     else if(a==='merch'){flow.hidden=true;document.getElementById('doorChoice').click()}
+     else if(a==='settings'){flow.hidden=true;var g=$('gearBtn');if(g)g.click()}
+   })});
+ $('pfTapStart').addEventListener('click',function(){flow.hidden=true;
+   document.getElementById('center').style.display='none';$('fitPage').hidden=false});
+ /* music app mirrors store player buttons */
+ $('pfPlay').addEventListener('click',function(){$('musicPlay').click()});
+ $('pfNext').addEventListener('click',function(){$('musicNext').click()});
+ $('pfPrev').addEventListener('click',function(){$('musicPrev').click()});
+ $('pfYtGo').addEventListener('click',function(){var q=encodeURIComponent($('pfYtQ').value||'workout music');
+   var f=$('pfYt');f.hidden=false;
+   f.src='https://www.youtube.com/embed?listType=search&list='+q;
+   $('pfYtOpen').href='https://www.youtube.com/results?search_query='+q});
+ $('pfGo').addEventListener('click',function(){var u=$('pfUrl').value.trim();
+   if(!/^https?:\/\//i.test(u))u='https://'+u;$('pfUrl').value=u;
+   $('pfWeb').src=u;$('pfOpenFull').href=u});
+ setInterval(function(){var d=new Date();$('pfClock').textContent=
+   ((d.getHours()+11)%12+1)+':'+String(d.getMinutes()).padStart(2,'0')},1000);
+ window.__pf={start:window.__pfStart,toOS:toOS,showScreen:showScreen};
 })();

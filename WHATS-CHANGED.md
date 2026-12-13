@@ -1,8 +1,7 @@
-# What's Changed — Untamed Merch v24.0.0 (2026-12-13)
+# What's Changed — Untamed Merch v25.0.0
 
-- 🦁 MEMBERSHIP DESK: first time into the merch store you stop at the gym front desk (new GTA-style scene: worker, membership papers + pen, glowing lion wall). Sign the paper (name/email/password + confirm password, 👁️ show/hide on every password field), Log in tab (email+password, Forgot password link, 👁️), or Continue as Guest — shopping is NEVER locked.
-- 🪪 CARD HANDOFF: signing animates your membership card (lion logo + your name) with a rip-out keychain card, then you enter the store. Returning login hands your card back, then cuts to a slow walking-in zoom/pan across the whole fitness center/store before shopping. Log out keeps the device account so returning login works; forgot-password explains email reset is not wired yet (re-sign-up sets a new password). Saved on the device, name shows in the store header, log out in settings. Honest flag: device-only account, no server login yet.
-- 🎵 MUSIC FRAMEWORK READY (KG optional): small 🔊 toggle, settings on/off + volume (starts 0.25), ⏮ ▶️ ⏭, playlist slots commented in app.js, drop MP3s in assets/music/ (README-MUSIC.md inside). Optional ad-1.mp3 plays after every 3 songs. No tracks ship; missing files are silent, zero errors. Starts only after first tap.
-- 🪑 MANAGER'S OFFICE = SETTINGS: gear button (hover spins/pops) opens the new GTA office scene (desk, chair, green lamp, lion wall) with theme switcher + scene tint, music controls, account, and the Aa font cycler. Old 🎨 floating button retired into the office.
-- 🎨 LOGO PACK: lion heads cropped from store/curtains/desk/office + full logos + transparent UNTAMED wordmarks (green/white/black, MERCH + FIT) in untamed-logo-pack.zip; small wordmark + lion badge mixed into the store scene (tap-through, never blocks sections).
-- 61 products, entrance scene, fitting rooms, cart/checkout all stay. Cache-bust ?v=24.
+- Phone on counter bigger with green glow pulse + label, easy to find.
+- Tap phone: worker grabs it (new scene), fade, over-shoulder POV holding phone with gym/merch behind, zoom to phone.
+- Phone OS home screen: Untamed Fit (splash in phone, Tap to start = fullscreen Fit), Music (store player + YouTube search), Browser (address bar, in-phone frame, open full), Merch, Photos (logo gallery), Settings (manager's office).
+- Expand ⛶ fullscreen phone, shrink back to POV; ✕ put phone down; Skip button.
+- Everything else from v24 kept: 61 items, login, music, office, themes, checkout.
