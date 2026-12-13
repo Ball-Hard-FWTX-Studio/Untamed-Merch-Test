@@ -783,7 +783,7 @@
 
 /* ===== v24 MEMBERSHIP DESK + MUSIC + MANAGER'S OFFICE =====
    MUSIC PLAYLIST — KG/Derrick: drop MP3 files into assets/music/ and
-   uncomment / add one line per song below. Strait Up track 1 + Swagged Up track 2 + 4eva Doin' This track 3 (v33),
+   uncomment / add one line per song below. Strait Up track 1 + Swagged Up track 2 + 4eva Doin' This track 3 + Ain't Done Yet track 4 (v34),
    and missing files are silent (no errors, shopping never breaks).
    Example:
      { title: 'KG Beat 1', src: 'assets/music/kg-beat-1.mp3' },
@@ -797,6 +797,8 @@ var UNTAMED_PLAYLIST = [
   { title: 'Swagged Up (Prod. by Rambo)', src: 'assets/music/swagged-up.mp3' },
   /* v33: 4eva Doin' This, balanced -14 LUFS (orig -9.98/+2.07 hot) */
   { title: "4eva Doin' This (Prod. by Rambo)", src: 'assets/music/4eva-doin-this.mp3' },
+  /* v34: Ain't Done Yet, balanced -14 LUFS (orig -10.89/+2.33 hot) */
+  { title: "Ain't Done Yet (Prod. by Rambo)", src: 'assets/music/aint-done-yet.mp3' },
   // { title: 'Track 2', src: 'assets/music/track-2.mp3' },
   // { title: 'Track 3', src: 'assets/music/track-3.mp3' },
 ];
