@@ -1121,7 +1121,7 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
  var flow=$('phoneFlow'),grab=$('pfGrab'),pov=$('pfPov'),dev=$('pfDevice'),timers=[];
  function later(fn,ms){timers.push(setTimeout(fn,ms))}
  function clearT(){timers.forEach(clearTimeout);timers=[]}
- function showScreen(id){['pfHome','pfFitSplash','pfCenter','pfMusic','pfBrowser','pfPhotos','pfSettings'].forEach(function(x){$(x).hidden=x!==id})}
+ function showScreen(id){if(id!=='pfFitApp')dev.classList.remove('landscape');['pfHome','pfFitSplash','pfFitApp','pfCenter','pfMusic','pfBrowser','pfPhotos','pfSettings'].forEach(function(x){$(x).hidden=x!==id})}
  function toOS(){clearT();grab.classList.remove('on');pov.classList.add('on','zoom');
    later(function(){dev.hidden=false;showScreen('pfHome');$('pfSkip').hidden=true},650)}
  window.__pfStart=function(){flow.hidden=false;dev.hidden=true;dev.classList.remove('full');
@@ -1162,8 +1162,31 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
  $('pfBook').addEventListener('click',function(){showScreen('pfFitSplash')});
  $('pfCenterMerch').addEventListener('click',function(){flow.hidden=true;document.getElementById('doorChoice').click()});
  $('pfOffice').addEventListener('click',function(){flow.hidden=true;var g=$('gearBtn');if(g)g.click()});
- $('pfTapStart').addEventListener('click',function(){flow.hidden=true;
-   document.getElementById('center').style.display='none';$('fitPage').hidden=false});
+ /* v38: Tap to start -> he turns phone sideways, Fit opens INSIDE phone.
+    Real Untamed Fit code = its own React+Express server (port 9688); embedded
+    here by iframe so it stays in the room. Override: ?fit=https://... or
+    localStorage untamedFitUrl. Default localhost:9688 on this computer. */
+ function fitUrl(){try{var q=new URLSearchParams(location.search).get('fit');
+   if(q)return q;var saved=localStorage.getItem('untamedFitUrl');if(saved)return saved;}catch(e){}
+   return 'http://localhost:9688/';}
+ var fitLoaded=false;
+ function openFit(){showScreen('pfFitApp');dev.classList.remove('turning');void dev.offsetWidth;
+   dev.classList.add('turning','landscape');
+   var url=fitUrl();$('pfFitUrl').textContent=url;
+   $('pfFitStatus').textContent='Connecting to Untamed Fit…';
+   $('pfFitFallback').hidden=true;$('pfFitFrame').hidden=false;
+   var frame=$('pfFitFrame');
+   /* probe first: only load iframe when Fit server answers (no broken page) */
+   var ctrl=('AbortController' in window)?new AbortController():null;
+   var to=setTimeout(function(){if(ctrl)ctrl.abort();showFitFallback();},3500);
+   fetch(url,{mode:'no-cors',signal:ctrl?ctrl.signal:undefined}).then(function(){
+     clearTimeout(to);fitLoaded=true;frame.src=url;
+     $('pfFitStatus').textContent='Live • Untamed Fit';}).catch(function(){clearTimeout(to);showFitFallback();});
+ }
+ function showFitFallback(){$('pfFitFrame').hidden=true;$('pfFitFallback').hidden=false;
+   $('pfFitStatus').textContent='Fit server not running yet';}
+ $('pfFitRetry').addEventListener('click',openFit);
+ $('pfTapStart').addEventListener('click',openFit);
  /* music app mirrors store player buttons */
  $('pfPlay').addEventListener('click',function(){$('musicPlay').click()});
  $('pfNext').addEventListener('click',function(){$('musicNext').click()});
@@ -1172,10 +1195,12 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
    var f=$('pfYt');f.hidden=false;
    f.src='https://www.youtube.com/embed?listType=search&list='+q;
    $('pfYtOpen').href='https://www.youtube.com/results?search_query='+q});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-pfurl]'),function(b){
+   b.addEventListener('click',function(){$('pfUrl').value=b.dataset.pfurl;$('pfGo').click()})});
  $('pfGo').addEventListener('click',function(){var u=$('pfUrl').value.trim();
    if(!/^https?:\/\//i.test(u))u='https://'+u;$('pfUrl').value=u;
    $('pfWeb').src=u;$('pfOpenFull').href=u});
  setInterval(function(){var d=new Date();$('pfClock').textContent=
    ((d.getHours()+11)%12+1)+':'+String(d.getMinutes()).padStart(2,'0')},1000);
- window.__pf={start:window.__pfStart,toOS:toOS,showScreen:showScreen,setWall:setWall,fillMemberCard:fillMemberCard};
+ window.__pf={start:window.__pfStart,toOS:toOS,showScreen:showScreen,openFit:openFit,fitUrl:fitUrl,setWall:setWall,fillMemberCard:fillMemberCard};
 })();

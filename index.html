@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/store-scene.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=36">
+<link rel="stylesheet" href="app.css?v=39">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -84,7 +84,7 @@
 <!-- v27 PHONE FLOW (v25 flow, Untamed-branded OS): grab -> POV -> phone OS -->
 <section id="phoneFlow" hidden aria-label="Worker phone">
   <img id="pfGrab" class="pf-frame" src="assets/phone-grab.jpg" alt="Worker grabbing his phone off the counter">
-  <img id="pfPov" class="pf-frame" src="assets/phone-pov.jpg" alt="Over his shoulder holding the phone, gym and merch store behind">
+  <img id="pfPov" class="pf-frame" src="assets/phone-pov-beanie.jpg" alt="Same beanie guy holding his phone at the counter, green gym and merch store behind">
   <div class="pf-fade" aria-hidden="true"></div>
   <div id="pfDevice" hidden>
     <div class="pf-notch"></div>
@@ -109,6 +109,18 @@
       <img src="assets/logo.png" class="pf-fitlogo" alt="Untamed Fit">
       <h3>UNTAMED FIT</h3><button id="pfTapStart">Tap to start</button>
       <button class="pf-back" data-home>← Home</button>
+    </div>
+    <div id="pfFitApp" class="pf-screen pf-fitapp" hidden>
+      <div class="pf-fitbar"><button class="pf-back" data-home>← Home</button>
+        <b>🦁 UNTAMED FIT</b><span id="pfFitStatus">Connecting…</span>
+        <button id="pfFitRetry" class="pf-back">↻ Retry</button></div>
+      <iframe id="pfFitFrame" title="Untamed Fit app (real app, inside the phone)" allow="autoplay; clipboard-write"></iframe>
+      <div id="pfFitFallback" hidden>
+        <img src="assets/logo.png" alt=""><h3>Untamed Fit</h3>
+        <p>The real Fit app runs on its own server (port 9688). Start Untamed Fit on this computer, then tap Retry — it opens right here inside the phone, sideways, without leaving the room.</p>
+        <p class="pf-note">Fit address: <span id="pfFitUrl"></span></p>
+        <div class="pf-fitcards"><span>🏋️ Book with KG</span><span>📅 Schedule</span><span>💪 Workouts</span><span>💬 Messages</span></div>
+      </div>
     </div>
     <div id="pfCenter" class="pf-screen pf-apppage" hidden>
       <button class="pf-back" data-home>← Home</button>
@@ -137,6 +149,11 @@
     <div id="pfBrowser" class="pf-screen pf-apppage" hidden>
       <button class="pf-back" data-home>← Home</button>
       <div class="pf-brandhead"><img src="assets/icon-browser.png" alt=""><h3>Browser</h3></div>
+      <p class="pf-note">Opens the <b>Untamed Fit store</b> on the web 🦁</p>
+      <div class="pf-chips">
+        <button data-pfurl="https://untamed-fitness-training.printify.me/">🦁 Untamed Fit Store</button>
+        <button data-pfurl="https://ball-hard-fwtx-studio.github.io/Untamed-Merch-Test/">🛍️ Untamed Merch App</button>
+      </div>
       <div class="pf-row"><input id="pfUrl" value="https://untamed-fitness-training.printify.me/"><button id="pfGo">Go</button></div>
       <a id="pfOpenFull" target="_blank" rel="noopener">Open full ↗</a>
       <iframe id="pfWeb" title="In-phone browser"></iframe>
@@ -472,6 +489,6 @@
 <button id="soundBtn" aria-label="Toggle store music" data-tip="Store music on/off">🔊</button>
 
 <script src="catalog.js"></script>
-<script src="app.js?v=36"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>

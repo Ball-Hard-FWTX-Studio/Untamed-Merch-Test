@@ -888,3 +888,28 @@ body.door-open .fc-stage{transform:scale(2.2);transform-origin:88% 34%;transitio
 .fc-phone .fc-chip.always{top:0}
 body.zoom-phone .fc-stage{transform-origin:15% 68%}
 @media(max-width:640px){.fc-phone{left:5%;top:62%;width:20%;height:12%}}
+
+/* ===== v38 beanie guy + Fit app in-phone landscape ===== */
+#phoneFlow{background:#021207}
+#pfPov{object-position:center}
+#pfPov.zoom{transform:scale(1.04);transform-origin:50% 50%}
+#pfDevice{width:min(340px,80vw);height:min(680px,86dvh);transition:width .85s cubic-bezier(.6,.05,.2,1),height .85s cubic-bezier(.6,.05,.2,1),transform .85s cubic-bezier(.6,.05,.2,1),border-radius .45s}
+#pfDevice.turning{animation:pfTurn .85s cubic-bezier(.6,.05,.2,1)}
+@keyframes pfTurn{0%{transform:translate(-50%,-50%) rotate(0)}45%{transform:translate(-50%,-50%) rotate(-7deg) scale(.94)}100%{transform:translate(-50%,-50%) rotate(0)}}
+#pfDevice.landscape{width:min(92vw,1060px);height:min(80dvh,640px);border-radius:34px}
+#pfDevice.landscape .pf-notch{top:50%;left:8px;transform:translateY(-50%);width:24px;height:110px}
+.pf-fitapp{padding:46px 0 0;background:#020604;display:flex;flex-direction:column;overflow:hidden}
+.pf-fitapp[hidden]{display:none}
+.pf-fitbar{display:flex;gap:10px;align-items:center;padding:0 14px 8px;color:#fff}
+.pf-fitbar b{letter-spacing:1px}.pf-fitbar span{margin-left:auto;font-size:12px;color:#86efac}
+#pfFitFrame{flex:1;width:100%;border:0;background:#0a0f0a}
+#pfFitFallback{flex:1;text-align:center;padding:18px 26px;color:#eafff0;overflow-y:auto}
+#pfFitFallback img{width:110px}#pfFitFallback h3{font-size:30px;margin:8px}
+.pf-fitcards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.pf-fitcards span{border:1px solid var(--theme2);border-radius:99px;padding:10px 16px;font-weight:800;background:rgba(20,83,45,.5)}
+@media(max-width:640px){#pfDevice{width:min(300px,78vw);height:min(600px,82dvh)}#pfDevice.landscape{width:96vw;height:74dvh}}
+
+/* v39 browser quick links -> Untamed Fit store */
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pf-chips button{background:#1b5e20;color:#fff;border:1px solid #43a047;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}
+.pf-chips button:hover{box-shadow:0 0 14px rgba(67,160,71,.8)}
