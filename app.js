@@ -204,7 +204,7 @@
     if(/\b(backpack|tote|duffel|handbag|lunch bag|fanny pack|bag)\b/.test(n))return 'Bags';
     if(/\b(necklace|bracelet|earrings?|pendant|anklet|jewelry|jewellery)\b/.test(n))return 'Jewelry';
     if(/\b(keychain|key ring|enamel pin|patch)\b/.test(n))return 'Keychains & Pins';
-    if(/\b(mug|tumbler|water bottle|bottle|flask|koozie|coaster|wine glass)\b/.test(n))return 'Drinkware';
+    if(/\b(mug|coffee|tumbler|water bottle|bottle|flask|koozie|coaster|wine glass)\b/.test(n))return 'Drinkware';
     if(/\b(sticker|notebook|journal|calendar|greeting card|planner)\b/.test(n))return 'Stationery';
     if(/\b(pillow|blanket|bedding|poster|canvas|tapestry|curtain|rug|towel|clock|lamp|candle|ornament|picture frame|floor mat|apron|magnet|puzzle|flag|banner|decal|wall art)\b/.test(n))return 'Home & Living';
     if(/\b(shoes?|sneakers?|boots?|sandals?|slides?|slippers?)\b/.test(n))return 'Shoes';

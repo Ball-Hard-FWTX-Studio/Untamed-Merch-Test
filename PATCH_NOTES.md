@@ -1,5 +1,16 @@
 # Patch Notes
 
+## v16.0.0 (2026-12-13)
+- WEIGHT BENCH (Kevin): proper weight bench with loaded barbell
+  racked beside the weight platform, lil weight-room corner.
+- COUNTER SIGN: neon now reads Untamed Fit (no fitting-room sign
+  without a real fitting room in view); counter people/items kept.
+- CATALOG = CURRENT WEBSITE: all 42 products from
+  untamed-fitness-training.printify.me (2 pages) with real
+  names/prices/images/links — new Lion thermal/joggers/polo/
+  windbreaker line in, stale items out. Departments strict.
+- Shop-picker prefers Pop-Up store over Etsy; /api/shops check page.
+
 ## v15.0.0 (2026-12-12)
 - LOGO CURTAINS (Derrick): Untamed roaring lion head printed centered
   on each green fitting room curtain, branded-store style.
