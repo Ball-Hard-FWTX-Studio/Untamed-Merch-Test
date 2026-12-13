@@ -1,5 +1,44 @@
 # Patch Notes
 
+## v11.0.0 (2026-12-12)
+- BLACK MAIN CHARACTER (Derrick: white GTA-looking man in first store
+  view — "we can't use him"): store-scene main shopper replaced with a
+  Black man, dark brown skin, short black hair, green/black color-block
+  Untamed top + black pants, EXACT same center position/pose/scale,
+  back to camera so try-on overlays still land. Far-right cashier now
+  a Black woman in black/green hoodie. Counter scene: Black man cashier
+  + Black woman customer, same positions. Section scenes already had
+  Black main character (green/black) — verified, unchanged.
+- Same room/layout/logos/products, GTA V PS5 animated-but-somewhat-
+  realistic style, not photoreal. Scenes 2048x1152.
+- All features kept: splash, transitions/zooms, 20 departments,
+  strict categorization, 42 real product images, try-on, grid,
+  jewelry case, cart + sequential Printify checkout.
+
+
+## v10.0.0 (2026-12-12)
+- SEQUENTIAL PRINTIFY CHECKOUT (Derrick: multi-item cart only pulled up
+  one item, Printify cart was empty): counter now walks the buyer
+  Item 1 of N with a checklist + progress bar. "Start checkout" opens
+  item 1's Printify page in a new tab and shows a big reminder overlay
+  in-app (exact size/color/qty, step-by-step, copy-to-clipboard button);
+  tapping "Added ✓" checks it off and automatically opens the next
+  item's tab, until all N are in Printify's cart, then one final
+  "tap their cart icon to pay" step. Per-item Open/Added buttons,
+  optional "open all tabs at once" (with popup-blocker warning), and
+  checklist progress saved on-device (resets when the cart changes).
+- RESEARCH NOTE: Printify Pop-Up stores expose no public cart /
+  add-to-cart URL parameters and no customer cart API, and Printify
+  pages cannot be framed or overlaid cross-origin — so the app cannot
+  pre-fill Printify's cart or draw on their page. This sequence is the
+  closest seamless flow; payment still completes once on Printify,
+  nothing is charged in the app.
+- Verified headless 1920x855 with a 3-item cart (both apps): Item 1 of
+  3 checklist + reminder, Start opens item 1 tab + overlay with specs,
+  Added x3 opens items 2 and 3 in sequence, all-done state + pay step,
+  zero page errors.
+
+
 ## v9.0.0 — 2026-12-12 (Bully B)
 - GTA SPLASH FIX (Derrick: splash looked polygon, not GTA style): new
   gym-interior.jpg in GTA V PS5 animated-but-somewhat-realistic game
