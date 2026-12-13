@@ -205,7 +205,7 @@
     </div>
     <button id="goCounter" class="big-btn cart-add-btn">🧾 Go to the counter →</button>
     <button id="keepShopping" class="big-btn ghost">Keep shopping</button>
-    <p class="cart-note">No charge here — payment finishes securely on Printify.</p>
+    <p class="cart-note">No charge here — pay in app by card, or finish on Printify.</p>
   </div>
 </div>
 <section id="counterPage" hidden aria-label="Checkout counter">
@@ -221,6 +221,25 @@
       <p><span>Shipping + tax</span><b>Calculated on Printify</b></p>
       <p class="cart-grand"><span>Estimated total</span><b id="counterTotal">$0.00</b></p>
     </div>
+    <div id="inAppCheckout">
+      <h3>💳 Pay in app — fast way</h3>
+      <p class="cart-note">Pay right here by card. We print &amp; ship it for you — no Printify tabs.</p>
+      <div class="co-grid">
+        <input id="coFirst" placeholder="First name *" autocomplete="given-name">
+        <input id="coLast" placeholder="Last name *" autocomplete="family-name">
+        <input id="coEmail" type="email" placeholder="Email *" autocomplete="email">
+        <input id="coPhone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
+        <input id="coAddr" placeholder="Street address *" autocomplete="street-address">
+        <input id="coAddr2" placeholder="Apt / suite (optional)">
+        <input id="coCity" placeholder="City *" autocomplete="address-level2">
+        <input id="coRegion" placeholder="State *" autocomplete="address-level1">
+        <input id="coZip" placeholder="ZIP *" autocomplete="postal-code">
+        <input id="coCountry" placeholder="Country" value="US" autocomplete="country">
+      </div>
+      <button id="payInApp" class="big-btn cart-add-btn">💳 Pay in app</button>
+      <p id="payInAppMsg" class="cart-note" role="status"></p>
+    </div>
+    <h3 class="co-backup-head">🧾 Backup way — Printify checklist</h3>
     <div id="counterBuyLinks"></div>
     <p class="cart-note">Checkout walks you <b>Item 1 of N</b>: each item opens on Printify in its own tab with its size/color/qty reminder — add it to their cart, come back, tap “Added ✓”, next item opens. <b>Payment completes once in Printify’s cart; nothing is charged in this app.</b></p>
   </div>

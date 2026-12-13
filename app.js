@@ -581,4 +581,44 @@
     document.getElementById('counterPage').hidden=true;showShop();});
   saveCart();
 
+
+  /* Seamless in-app checkout (Stripe) — checklist below stays backup. */
+  var payBtn=document.getElementById('payInApp');
+  if(payBtn)payBtn.addEventListener('click',function(){
+    var msg=document.getElementById('payInAppMsg');
+    var val=function(id){return document.getElementById(id).value.trim();};
+    if(!cart.length){msg.textContent='Your cart is empty.';return;}
+    var customer={firstName:val('coFirst'),lastName:val('coLast'),email:val('coEmail'),
+      phone:val('coPhone'),address1:val('coAddr'),address2:val('coAddr2'),city:val('coCity'),
+      region:val('coRegion'),zip:val('coZip'),country:val('coCountry')||'US'};
+    for(var k in customer){if(k!=='phone'&&k!=='address2'&&!customer[k]){
+      msg.textContent='Please fill in every field with a * first.';return;}}
+    payBtn.disabled=true;msg.textContent='Setting up secure payment…';
+    fetch('api/checkout/create',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:cart.map(function(i){return{name:i.name,size:i.size,color:i.color,qty:i.qty,price:i.price};}),customer:customer})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+    .then(function(x){payBtn.disabled=false;
+      if(x.ok&&x.j.url){location.href=x.j.url;return;}
+      if(x.j.error==='stripe_not_configured'||x.j.error==='printify_not_configured')
+        msg.textContent="In-app payment isn't switched on yet — use the Printify checklist below. 👇";
+      else if(x.j.error==='unresolved_items')
+        msg.textContent='These items are not live on Printify yet: '+(x.j.unresolved||[]).join(', ')+'. Remove them or use the checklist below.';
+      else msg.textContent=x.j.message||'Payment setup hit a snag — use the Printify checklist below.';})
+    .catch(function(){payBtn.disabled=false;
+      msg.textContent="In-app payment isn't available on this link — use the Printify checklist below. 👇";});
+  });
+  (function(){var q=new URLSearchParams(location.search);var st=q.get('checkout');
+    if(!st)return;
+    var banner=document.createElement('div');banner.id='checkoutBanner';document.body.appendChild(banner);
+    if(st==='cancel'){banner.textContent='Payment cancelled — your cart is still saved. 🛒';return;}
+    if(st==='success'){banner.textContent='Confirming your payment…';
+      fetch('api/checkout/verify?session_id='+encodeURIComponent(q.get('session_id')||''))
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j.status==='order_placed'){banner.textContent='🎉 Paid! Your order is placed and being made. Confirmation: '+j.order_ref;cart=[];saveCart();}
+        else if(j.status==='paid_test_hold'){banner.textContent='✅ Paid (test mode). Order held for review — ref '+j.order_ref;cart=[];saveCart();}
+        else banner.textContent='Payment status: '+(j.status||'unknown')+' — if you were charged, keep this page and contact us.';})
+      .catch(function(){banner.textContent='Payment done, but confirmation could not load — keep your Stripe receipt email.';});}
+  })();
+
 })();

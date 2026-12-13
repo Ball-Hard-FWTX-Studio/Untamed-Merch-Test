@@ -1,5 +1,21 @@
 # Patch Notes
 
+## v19.0.0 (2026-12-13)
+- SEAMLESS IN-APP CHECKOUT (Derrick approved ASAP): buyers pay by
+  card inside the app (Stripe Checkout), server resolves each item
+  to its exact Printify product/variant, calculates real shipping,
+  and after payment places the Printify order + sends to production
+  in the background. Buyer never leaves the app / never sees
+  Printify. Address form at the counter, confirmation banner on
+  return, cart clears only when paid.
+- SAFETY GATE: ENABLE_LIVE_ORDERS=false by default and Stripe test
+  keys always hold — paid orders recorded as paid_test_hold, NOT
+  sent to Printify. Live orders need ENABLE_LIVE_ORDERS=true AND a
+  sk_live_ key. Idempotent verify/webhook: never double-orders.
+- Unpublished items (not live on Printify) return a plain 422 list
+  instead of guessing. Sequential Printify checklist kept as
+  backup. No keys in frontend/GitHub; .orders.json gitignored.
+
 ## v18.0.0 (2026-12-13)
 - PRODUCT COUNT AT TOP: grid header shows total products
   (e.g. "· 62 products"); department menus already show their
