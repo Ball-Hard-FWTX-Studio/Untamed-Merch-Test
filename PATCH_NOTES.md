@@ -1,5 +1,11 @@
 # Patch Notes
 
+## v21.0.0 (2026-12-13)
+- KEYS PASTE-ONCE FOREVER: Setup page now saves keys OUTSIDE the
+  app folder (~/.untamed-merch/.env), so unzipping a new version never
+  wipes them. Server loads that file first, app-folder .env as
+  fallback. Paste once, present forever; values never shown.
+
 ## v20.0.0 (2026-12-13)
 - SETUP PAGE, NO FILE EDITING: app creates .env itself with all
   lines ready; open /setup on localhost, paste Printify token +
