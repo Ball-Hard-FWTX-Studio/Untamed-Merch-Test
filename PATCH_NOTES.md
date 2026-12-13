@@ -1,3 +1,10 @@
+# Patch Notes v24.0.0 (2026-12-13)
+- MEMBERSHIP DESK on first merch entry: new GTA scene assets/membership-desk.jpg, paper signup/login/guest, card+keychain handoff animation, localStorage member, header chip, logout in office. Never blocks shopping.
+- MUSIC framework: UNTAMED_PLAYLIST commented slots in app.js, assets/music/README-MUSIC.md, ad-1.mp3 every 3 songs silent-if-missing, 🔊 toggle, office on/off+volume(0.25)+prev/next, first-tap autoplay only, no tracks shipped.
+- MANAGER'S OFFICE settings: assets/managers-office.jpg, gear button hover spin/pop, theme+tint/music/account/font inside; floating 🎨 retired.
+- LOGO PACK: crops + transparent wordmarks in ../logo-pack + ../untamed-logo-pack.zip; wordmark/lion overlays in store (pointer-events none).
+- 61 items intact. Cache-bust ?v=24.
+
 # Patch Notes v23.0.0 (2026-12-13)
 - BLUE ENTRANCE CARD PAGE DELETED. New GTA fitness-center scene: curved front counter, workers/computers, phone on counter (tap = pick up phone -> Fit app, zoom), gym behind, UNTAMED MERCH store back-right (tap = zoom in). Promotions = themed button/panel bottom-left.
 - Fitting Rooms neon cursive ON back wall, black oval plaque DELETED.

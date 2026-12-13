@@ -1,7 +1,11 @@
 {
   "name": "untamed-merch",
   "private": true,
-  "version": "23.0.0",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "version": "24.0.0",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

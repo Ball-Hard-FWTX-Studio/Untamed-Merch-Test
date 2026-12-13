@@ -780,3 +780,297 @@
 (function(){var b=document.getElementById('promoBtn'),p=document.getElementById('promoPanel');
  if(!b||!p)return;b.addEventListener('click',function(){p.hidden=!p.hidden});
  document.getElementById('promoClose').addEventListener('click',function(){p.hidden=true});})();
+
+/* ===== v24 MEMBERSHIP DESK + MUSIC + MANAGER'S OFFICE =====
+   MUSIC PLAYLIST — KG/Derrick: drop MP3 files into assets/music/ and
+   uncomment / add one line per song below. No tracks ship by default,
+   and missing files are silent (no errors, shopping never breaks).
+   Example:
+     { title: 'KG Beat 1', src: 'assets/music/kg-beat-1.mp3' },
+     { title: 'Untamed Anthem', src: 'assets/music/untamed-anthem.mp3' },
+   Ad interlude: drop assets/music/ad-1.mp3 in and it plays after
+   every 3 songs. No ad file = silently skipped. See README-MUSIC.md. */
+var UNTAMED_PLAYLIST = [
+  // { title: 'Track 1', src: 'assets/music/track-1.mp3' },
+  // { title: 'Track 2', src: 'assets/music/track-2.mp3' },
+  // { title: 'Track 3', src: 'assets/music/track-3.mp3' },
+];
+var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 };
+(function(){
+  function $(id){return document.getElementById(id);}
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+  /* ---------- membership ---------- */
+  var member=lsGet('untamedMember',null); /* account saved on this device */
+  var session=lsGet('untamedSession',!!member); /* logged in right now */
+  var guestSeen=lsGet('untamedGuestSeen',false);
+  var returnFlow=false,walkTimers=[];
+  var mode='signup';
+  function hashPw(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36);}
+  function chip(){
+    var c=$('memberChip');if(!c)return;
+    var on=session&&member;
+    c.textContent=on?('🦁 '+member.name):'👋 Guest';
+    c.title=on?('Member: '+member.name+' ('+member.email+')'):'Shopping as guest';
+  }
+  function enterStoreDirect(){
+    $('memberDesk').hidden=true;$('office').hidden=true;
+    document.body.classList.remove('door-open','zoom-phone');
+    var center=$('center');if(center)center.style.display='none';
+    ['fitPage','storeGrid','counterPage','storeGate'].forEach(function(id){var el=$(id);if(el)el.hidden=true;});
+    var ss=$('storeScene');if(ss)ss.hidden=false;
+    chip();
+  }
+  function showDesk(m){
+    if(m)setMode(m);
+    $('cardHandoff').hidden=true;$('walkIn').hidden=true;$('memberPaper').hidden=false;
+    $('memberError').hidden=true;
+    if(member){$('memberName').value=member.name||'';$('memberEmail').value=member.email||'';}
+    $('memberDesk').hidden=false;
+    setTimeout(function(){var f=mode==='signup'?$('memberName'):$('memberEmail');if(f)f.focus();},350);
+  }
+  function setMode(m){
+    mode=m;
+    $('tabSignup').classList.toggle('on',m==='signup');
+    $('tabLogin').classList.toggle('on',m==='login');
+    $('tabSignup').setAttribute('aria-selected',m==='signup');
+    $('tabLogin').setAttribute('aria-selected',m==='login');
+    $('nameRow').style.display=m==='signup'?'':'none';
+    $('confirmRow').hidden=m!=='signup';
+    $('forgotBtn').hidden=m!=='login';
+    $('memberSubmit').textContent=m==='signup'?'✍️ Sign & get my card':'🔑 Log in & get my card';
+    $('memberPass').setAttribute('autocomplete',m==='signup'?'new-password':'current-password');
+    $('memberError').hidden=true;
+  }
+  function err(msg){var e=$('memberError');e.textContent=msg;e.hidden=false;}
+  function handCard(name,opts){
+    opts=opts||{};returnFlow=!!opts.returning;
+    walkTimers.forEach(clearTimeout);walkTimers=[];
+    $('memberPaper').hidden=true;$('walkIn').hidden=true;
+    var h=$('cardHandoff');h.hidden=false;
+    /* restart flip/rip animations */
+    var wrap=h.querySelector('.card-wrap');var clone=wrap.cloneNode(true);
+    wrap.parentNode.replaceChild(clone,wrap);
+    $('cardName').textContent=name;$('keyName').textContent=(name||'UNTAMED').toUpperCase();
+    var card=h.querySelector('.member-card'),key=h.querySelector('.keychain');
+    if(key)key.classList.toggle('off',returnFlow);
+    if(card)card.classList.toggle('hand-back',returnFlow);
+    h.querySelector('.handoff-say').textContent=returnFlow
+      ?'“Welcome back, '+name+'! Here\'s your membership card.” 🦁'
+      :'“You\'re in! Here\'s your membership card — rip the keychain off the bottom.” 🦁';
+    $('cardEnter').textContent=returnFlow?'🚶 Walk in →':'🛍️ Enter the store →';
+    setTimeout(function(){$('cardEnter').focus();},850);
+    if(returnFlow)walkTimers.push(setTimeout(startWalkIn,2600)); /* card hand-back, then cut to walk-in */
+  }
+  function startWalkIn(){
+    walkTimers.forEach(clearTimeout);walkTimers=[];
+    $('cardHandoff').hidden=true;
+    var w=$('walkIn');w.hidden=false;
+    var bg=w.querySelector('.walkin-bg');var clone=bg.cloneNode(true);
+    bg.parentNode.replaceChild(clone,bg); /* restart slow zoom/pan */
+    walkTimers.push(setTimeout(function(){returnFlow=false;enterStoreDirect();},3800));
+  }
+  $('tabSignup').addEventListener('click',function(){setMode('signup');});
+  $('tabLogin').addEventListener('click',function(){setMode('login');});
+  $('memberPaper').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('memberName').value.trim();
+    var email=$('memberEmail').value.trim().toLowerCase();
+    var pass=$('memberPass').value;
+    if(mode==='signup'&&!name)return err('Write your name on the paper first ✍️');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err('That email looks off — check it and try again.');
+    if(pass.length<4)return err('Password needs at least 4 characters.');
+    if(mode==='signup'&&pass!==$('memberPass2').value)return err('Passwords don\'t match — type the same one twice.');
+    if(mode==='login'){
+      if(!member||member.email!==email)return err('No account with that email on this device yet — sign up, or continue as guest.');
+      if(member.pwHash&&member.pwHash!==hashPw(pass))return err('Wrong password for this device account — try again, or continue as guest.');
+      session=true;lsSet('untamedSession',true);
+      lsSet('untamedGuestSeen',false);guestSeen=false;chip();renderAccount();
+      return handCard(member.name,{returning:true});
+    }
+    member={name:name,email:email,pwHash:hashPw(pass),since:new Date().toISOString().slice(0,10)};
+    session=true;lsSet('untamedMember',member);lsSet('untamedSession',true);
+    lsSet('untamedGuestSeen',false);guestSeen=false;
+    chip();renderAccount();handCard(name);
+  });
+  $('guestBtn').addEventListener('click',function(){
+    guestSeen=true;session=false;lsSet('untamedGuestSeen',true);lsSet('untamedSession',false);
+    chip();renderAccount();enterStoreDirect();
+  });
+  $('cardEnter').addEventListener('click',function(){
+    if(returnFlow)startWalkIn();else enterStoreDirect();
+  });
+  $('walkIn').addEventListener('click',function(){
+    walkTimers.forEach(clearTimeout);walkTimers=[];returnFlow=false;enterStoreDirect();
+  });
+  /* eye show/hide on every password field */
+  document.querySelectorAll('.pw-eye').forEach(function(b){
+    b.addEventListener('click',function(){
+      var inp=$(b.getAttribute('data-eye'));if(!inp)return;
+      var show=inp.type==='password';
+      inp.type=show?'text':'password';
+      b.textContent=show?'🙈':'👁️';
+      b.setAttribute('aria-label',(show?'Hide ':'Show ')+(inp.id==='memberPass2'?'confirm password':'password'));
+      inp.focus();
+    });
+  });
+  $('forgotBtn').addEventListener('click',function(){
+    var email=$('memberEmail').value.trim().toLowerCase();
+    if(member&&email&&member.email===email)
+      err('Account found on this device. Email reset isn\'t wired yet — sign up again with the same email to set a new password, or continue as guest.');
+    else
+      err('Email reset isn\'t wired yet. Type your account email, sign up again to set a new password, or continue as guest — shopping is never locked.');
+  });
+  /* First merch entry (no member, no guest-yet) stops at the desk.
+     Capture phase runs before the entrance handlers; afterwards the
+     normal splash entry works untouched. Shopping is never locked:
+     guest button / Esc always gets in. */
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('#doorChoice,#fitToStore');
+    if(!t)return;
+    if((session&&member)||guestSeen)return;
+    e.preventDefault();e.stopPropagation();
+    document.body.classList.remove('door-open');
+    showDesk();
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(!$('office').hidden)$('office').hidden=true;
+    else if(!$('memberDesk').hidden&&$('cardHandoff').hidden)$('memberDesk').hidden=true;
+  });
+
+  /* ---------- music framework (no tracks shipped) ---------- */
+  var music=lsGet('untamedMusic',{on:true,vol:0.25,idx:0});
+  if(typeof music.vol!=='number')music.vol=0.25;
+  var audio=new Audio();audio.preload='none';audio.volume=music.vol;
+  var playing=false,isAd=false,songsSinceAd=0,bad={},started=false;
+  function saveMusic(){lsSet('untamedMusic',music);}
+  function nowLabel(){
+    var el=$('musicNow');if(!el)return;
+    if(!UNTAMED_PLAYLIST.length){el.textContent='No tracks yet — drop MP3s in assets/music/';return;}
+    var t=UNTAMED_PLAYLIST[music.idx%UNTAMED_PLAYLIST.length];
+    el.textContent=(isAd?'📣 Ad interlude':(playing?'🎵 Now playing: ':'⏸ ')+ (t?t.title:''));
+  }
+  function syncMusicUI(){
+    $('soundBtn').textContent=music.on?'🔊':'🔇';
+    $('soundBtn').classList.toggle('off',!music.on);
+    $('soundBtn').setAttribute('data-tip',UNTAMED_PLAYLIST.length?'Store music on/off':'Store music — no tracks yet (assets/music/)');
+    $('musicOn').checked=!!music.on;
+    $('musicVol').value=music.vol;
+    $('musicPlay').textContent=playing?'⏸':'▶️';
+    nowLabel();
+  }
+  function playCurrent(){
+    if(!music.on||!UNTAMED_PLAYLIST.length){syncMusicUI();return;}
+    var t=UNTAMED_PLAYLIST[music.idx%UNTAMED_PLAYLIST.length];
+    if(!t||bad[t.src]){return advance(1,true);}
+    isAd=false;started=true;audio.src=t.src;audio.volume=music.vol;
+    var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){playing=false;syncMusicUI();});
+  }
+  function playAd(){
+    isAd=true;audio.src=UNTAMED_AD.src;audio.volume=music.vol;nowLabel();
+    var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){isAd=false;advance(1);});
+  }
+  function advance(step,skipBad){
+    if(!UNTAMED_PLAYLIST.length){syncMusicUI();return;}
+    var n=UNTAMED_PLAYLIST.length,tries=0;
+    do{music.idx=((music.idx+step)%n+n)%n;tries++;}
+    while(skipBad&&bad[UNTAMED_PLAYLIST[music.idx].src]&&tries<n);
+    saveMusic();
+    if(music.on&&(playing||started))playCurrent();else syncMusicUI();
+  }
+  audio.addEventListener('playing',function(){playing=true;started=true;syncMusicUI();});
+  audio.addEventListener('pause',function(){playing=false;syncMusicUI();});
+  audio.addEventListener('ended',function(){
+    playing=false;
+    if(isAd){isAd=false;songsSinceAd=0;advance(1);return;}
+    songsSinceAd++;
+    if(UNTAMED_AD.src&&UNTAMED_AD.every&&songsSinceAd>=UNTAMED_AD.every&&UNTAMED_PLAYLIST.length)playAd();
+    else advance(1);
+  });
+  audio.addEventListener('error',function(){
+    /* missing file = silent skip, never an error for the shopper */
+    if(isAd){isAd=false;songsSinceAd=0;advance(1);return;}
+    var t=UNTAMED_PLAYLIST[music.idx%Math.max(1,UNTAMED_PLAYLIST.length)];
+    if(t)bad[t.src]=true;
+    if(Object.keys(bad).length>=UNTAMED_PLAYLIST.length){playing=false;syncMusicUI();return;}
+    advance(1,true);
+  },true);
+  /* autoplay only after the first tap anywhere */
+  document.addEventListener('pointerdown',function firstTap(){
+    document.removeEventListener('pointerdown',firstTap);
+    if(music.on&&UNTAMED_PLAYLIST.length&&!playing)playCurrent();
+  });
+  function setMusicOn(on){
+    music.on=!!on;saveMusic();
+    if(!music.on){audio.pause();}
+    else if(UNTAMED_PLAYLIST.length){started=true;if(!audio.src)playCurrent();else{var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}}
+    syncMusicUI();
+  }
+  $('soundBtn').addEventListener('click',function(){setMusicOn(!music.on);});
+  $('musicOn').addEventListener('change',function(){setMusicOn(this.checked);});
+  $('musicVol').addEventListener('input',function(){music.vol=parseFloat(this.value);audio.volume=music.vol;saveMusic();});
+  $('musicNext').addEventListener('click',function(){songsSinceAd=0;advance(1);});
+  $('musicPrev').addEventListener('click',function(){songsSinceAd=0;advance(-1);});
+  $('musicPlay').addEventListener('click',function(){
+    if(!UNTAMED_PLAYLIST.length){syncMusicUI();return;}
+    if(playing){audio.pause();}
+    else{setMusicOn(true);if(!audio.src)playCurrent();}
+  });
+
+  /* ---------- manager's office ---------- */
+  function syncThemeUI(){
+    var cur=document.documentElement.dataset.theme||'default';
+    document.querySelectorAll('#officeThemes button').forEach(function(b){
+      b.classList.toggle('on',b.dataset.theme===cur);});
+    var tint=document.getElementById('themeTint');
+    if(tint)$('officeTint').checked=tint.checked;
+  }
+  document.querySelectorAll('#officeThemes button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var real=document.querySelector('#themePanel button[data-theme="'+b.dataset.theme+'"]');
+      if(real)real.click();syncThemeUI();
+    });
+  });
+  $('officeTint').addEventListener('change',function(){
+    var tint=document.getElementById('themeTint');
+    if(tint&&tint.checked!==this.checked)tint.click();
+    syncThemeUI();
+  });
+  $('officeFont').addEventListener('click',function(){
+    var f=$('fontBtn');if(f)f.click();
+    this.textContent='Aa — '+(f?f.getAttribute('data-tip').replace('Menu font: ','').replace(' — tap for next',''):'menu font')+' (tap for next)';
+  });
+  function renderAccount(){
+    var box=$('officeAccount');if(!box)return;
+    if(session&&member){
+      box.innerHTML='<b>🦁 '+member.name+'</b><br>'+member.email+
+        (member.since?'<br><small>Member since '+member.since+' • saved on this device</small>':'')+
+        '<button id="acctCard" type="button">🪪 Show my membership card</button>'+
+        '<button id="acctLogout" type="button">Log out</button>';
+      $('acctCard').addEventListener('click',function(){$('office').hidden=true;$('memberDesk').hidden=false;handCard(member.name);});
+      $('acctLogout').addEventListener('click',function(){
+        /* log out keeps the device account so returning login works */
+        session=false;guestSeen=false;lsSet('untamedSession',false);lsSet('untamedGuestSeen',false);
+        chip();renderAccount();
+      });
+    }else{
+      box.innerHTML=(member?'<b>🦁 Account on this device: '+member.name+'</b>'
+        :(guestSeen?'<b>👋 Shopping as guest</b>':'<b>Not signed up yet</b>'))+
+        '<br><small>Sign up at the membership desk — or keep shopping as guest, always free.</small>'+
+        '<button id="acctSignup" type="button">✍️ Sign up / log in at the desk</button>';
+      $('acctSignup').addEventListener('click',function(){$('office').hidden=true;showDesk(member?'login':'signup');});
+    }
+  }
+  $('gearBtn').addEventListener('click',function(){
+    syncThemeUI();syncMusicUI();renderAccount();$('office').hidden=false;
+  });
+  $('officeClose').addEventListener('click',function(){$('office').hidden=true;});
+  $('office').addEventListener('click',function(e){if(e.target===$('office'))$('office').hidden=true;});
+
+  chip();syncMusicUI();renderAccount();syncThemeUI();
+  window.__untamedV24={showDesk:showDesk,enterStore:enterStoreDirect,playlist:UNTAMED_PLAYLIST,
+    getMember:function(){return session?member:null;}};
+})();

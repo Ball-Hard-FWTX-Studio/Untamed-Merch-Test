@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/store-scene.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=23">
+<link rel="stylesheet" href="app.css?v=24">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -116,6 +116,8 @@
   <button class="shop-hot" data-section="Long Sleeve" style="left:54%;top:53.5%;width:12.5%;height:30%" aria-label="Long sleeve and jackets rack"><span>🧥 LONG SLEEVE</span></button>
   <button class="shop-hot" data-section="Home & Living" style="left:33.5%;top:44.5%;width:27%;height:9%" aria-label="Bags and home shelf under the sign"><span>🛋️ HOME — walk up</span></button>
   <button class="shop-hot" data-section="Kids" style="left:0.5%;top:60.5%;width:14.5%;height:32%" aria-label="Kids and pets corner"><span>🧒 KIDS & PETS</span></button>
+  <img class="logo-overlay wordmark-overlay" src="assets/untamed-wordmark.png" alt="" aria-hidden="true">
+  <img class="logo-overlay lion-overlay" src="assets/lion-wall-badge.jpg" alt="" aria-hidden="true">
   <div class="fitting-sign" style="left:88%;top:23%;width:24%;text-align:center" aria-hidden="true">Fitting Rooms</div>
   <button class="shop-hot" data-section="__fitting" style="left:73%;top:18%;width:27%;height:50%" aria-label="Fitting rooms — try items on"><span>🚪 FITTING ROOMS — try it on</span></button>
   <button class="shop-hot" data-section="Jackets & Activewear" style="left:66.5%;top:68.5%;width:33.5%;height:25%" aria-label="Weight platform — train in Untamed activewear"><span>🏋️ TRAINING — walk up</span></button>
@@ -133,7 +135,7 @@
     <div id="priceTag" hidden></div><div class="tryon-caption"><b id="gtaPreviewName"></b><span id="gtaPreviewPrice"></span><small id="tryOnNote">👤 Trying it on… tap item for details</small></div>
   </div>
  </div>
- <div class="shop-top"><button class="back" data-back>← Fitness Center</button><span class="shop-title">UNTAMED PRO SHOP</span>
+ <div class="shop-top"><button class="back" data-back>← Fitness Center</button><span class="shop-title">UNTAMED PRO SHOP</span><span id="memberChip" class="member-chip" title="Your membership">👋 Guest</span>
  <button class="big-btn ghost" id="shopGridBtn">▦ Grid view</button>
  <button id="zoomOutBtn" class="big-btn ghost" hidden>← Whole store</button>
  <button class="big-btn" id="cartBtn">🛒 Cart (0)</button>
@@ -266,7 +268,99 @@
   <a href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Open ↗</a>
 </div>
 
+
+<!-- ===== v24 MEMBERSHIP DESK: first merch-store entry ===== -->
+<section id="memberDesk" hidden aria-label="Untamed membership desk">
+  <img class="desk-bg" src="assets/membership-desk.jpg" alt="Untamed fitness center front desk — worker behind the counter, membership papers and a pen on the desk, glowing lion logo on the wall">
+  <div class="desk-shade" aria-hidden="true"></div>
+  <div class="desk-say">🦁 “Welcome to Untamed! Sign the membership paper, or just walk in as a guest — shopping's never locked.”</div>
+  <form id="memberPaper" class="member-paper" autocomplete="on" novalidate>
+    <div class="paper-head"><img src="assets/lion-logo.png" alt=""><div><b>UNTAMED</b><small>MEMBERSHIP PAPER</small></div><span class="paper-pen" aria-hidden="true">🖊️</span></div>
+    <div class="paper-tabs" role="tablist">
+      <button type="button" id="tabSignup" class="paper-tab on" role="tab" aria-selected="true">Sign up</button>
+      <button type="button" id="tabLogin" class="paper-tab" role="tab" aria-selected="false">Log in</button>
+    </div>
+    <label id="nameRow">Your name
+      <input id="memberName" type="text" placeholder="e.g. Derrick" autocomplete="name">
+    </label>
+    <label>Email
+      <input id="memberEmail" type="email" placeholder="you@email.com" autocomplete="email">
+    </label>
+    <label>Password
+      <span class="pw-wrap"><input id="memberPass" type="password" placeholder="Pick a password" autocomplete="current-password"><button type="button" class="pw-eye" data-eye="memberPass" aria-label="Show password">👁️</button></span>
+    </label>
+    <label id="confirmRow">Confirm password
+      <span class="pw-wrap"><input id="memberPass2" type="password" placeholder="Type it again" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="memberPass2" aria-label="Show confirm password">👁️</button></span>
+    </label>
+    <button type="button" id="forgotBtn" class="forgot-link" hidden>Forgot password?</button>
+    <p id="memberError" class="member-error" role="alert" hidden></p>
+    <button type="submit" id="memberSubmit" class="paper-submit">✍️ Sign &amp; get my card</button>
+    <button type="button" id="guestBtn" class="guest-btn">Continue as Guest →</button>
+    <p class="paper-note">Saved on this device only — no account server yet. Guest shopping always works.</p>
+  </form>
+  <div id="cardHandoff" hidden aria-live="polite">
+    <p class="handoff-say">“You're in! Here's your membership card — rip the keychain off the bottom.” 🦁</p>
+    <div class="card-wrap">
+      <div class="member-card">
+        <img class="card-lion" src="assets/lion-logo.png" alt="Untamed lion logo">
+        <div class="card-text"><small>UNTAMED FITNESS</small><b id="cardName">Member</b><span>MEMBER • TRAIN UNTAMED</span></div>
+        <img class="card-wordmark" src="assets/untamed-wordmark.png" alt="">
+      </div>
+      <div class="keychain" aria-hidden="true">
+        <span class="key-ring"></span>
+        <div class="key-card"><img src="assets/lion-logo.png" alt=""><b id="keyName">UNTAMED</b><small>KEYCHAIN</small></div>
+      </div>
+    </div>
+    <button type="button" id="cardEnter" class="paper-submit card-enter">🛍️ Enter the store →</button>
+  </div>
+  <div id="walkIn" hidden aria-live="polite">
+    <img class="walkin-bg" src="assets/fitness-center-entrance.jpg" alt="Walking into the Untamed Fitness Center — whole gym and merch store in front of you">
+    <div class="walkin-caption">🚶 Welcome back — walking in… look around 🦁<small>tap to skip</small></div>
+  </div>
+</section>
+
+<!-- ===== v24 MANAGER'S OFFICE (settings) ===== -->
+<section id="office" hidden aria-label="Manager's office settings">
+  <img class="office-bg" src="assets/managers-office.jpg" alt="Manager's office — desk, chair, green lamp, glowing lion logo on the wall">
+  <div class="office-shade" aria-hidden="true"></div>
+  <div class="office-panel">
+    <div class="office-head"><span>🪑 MANAGER'S OFFICE</span><button id="officeClose" aria-label="Close settings">✕</button></div>
+    <p class="office-sub">Settings live in the boss's office. Everything saves on this device.</p>
+    <h3>🎨 Theme colors</h3>
+    <div class="office-themes" id="officeThemes">
+      <button data-theme="default">🦁 Untamed Green</button>
+      <button data-theme="blue">🔵 Blue</button>
+      <button data-theme="christmas">🎄 Christmas</button>
+      <button data-theme="halloween">🎃 Halloween</button>
+      <button data-theme="gold">👑 Gold</button>
+    </div>
+    <label class="office-check"><input type="checkbox" id="officeTint" checked> Tint the store scene too</label>
+    <h3>🎵 Store music <small>(KG's beats — optional)</small></h3>
+    <div class="office-music">
+      <label class="office-check"><input type="checkbox" id="musicOn" checked> Music on</label>
+      <label class="music-vol">Volume <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.25"></label>
+      <div class="music-row">
+        <button id="musicPrev" aria-label="Previous track">⏮</button>
+        <button id="musicPlay" aria-label="Play or pause music">▶️</button>
+        <button id="musicNext" aria-label="Next track">⏭</button>
+        <span id="musicNow">No tracks yet — drop MP3s in assets/music/</span>
+      </div>
+      <p class="office-note">No songs shipped. Add MP3s + list them in app.js (see assets/music/README-MUSIC.md). Missing files stay silent.</p>
+    </div>
+    <h3>🦁 Account</h3>
+    <div id="officeAccount" class="office-account"></div>
+    <h3>🔤 Menu font</h3>
+    <button id="officeFont" class="office-wide">Aa — tap for next menu font</button>
+  </div>
+</section>
+
+<!-- v24 floating controls: gear (office) + sound toggle -->
+<button id="gearBtn" aria-label="Open settings — manager's office" data-tip="Settings — manager's office">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l6 12 13-5 3 14 14 1-3 14 12 7-9 11 9 11-12 7 3 14-14 1-3 14-13-5-6 12-6-12-13 5-3-14-14-1 3-14-12-7 9-11-9-11 12-7-3-14 14-1 3-14 13 5z"/><circle cx="50" cy="50" r="16"/></svg>
+</button>
+<button id="soundBtn" aria-label="Toggle store music" data-tip="Store music on/off">🔊</button>
+
 <script src="catalog.js"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

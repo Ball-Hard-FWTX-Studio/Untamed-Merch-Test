@@ -1,9 +1,8 @@
-# What's Changed — Untamed Merch v23.0.0 (2026-12-13)
+# What's Changed — Untamed Merch v24.0.0 (2026-12-13)
 
-- The ugly blue entrance page is DELETED. You now walk into the fitness center: curved front counter with workers and computers, phone lying on the counter, whole gym behind, Untamed Merch store in the back right.
-- Tap the phone = pick it up, zoom into the Untamed Fit app. Tap the merch store = zoom in and shop. Promotions is a small themed button bottom-left.
-- Black oval plaque gone — "Fitting Rooms" neon cursive sits on the back wall.
-- Big square hover box gone — shaped green outlines trace each section, pop on hover, no blue.
-- NEW 🎨 theme button: Untamed Green, Blue, Christmas, Halloween, Gold — whole app, remembered, optional scene tint.
-- 61 products, checkout, autocomplete, sections picker all stay.
-- Honest flag: new entrance art generated GTA-style; judge on your screen, hotspot positions are one-line nudges.
+- 🦁 MEMBERSHIP DESK: first time into the merch store you stop at the gym front desk (new GTA-style scene: worker, membership papers + pen, glowing lion wall). Sign the paper (name/email/password + confirm password, 👁️ show/hide on every password field), Log in tab (email+password, Forgot password link, 👁️), or Continue as Guest — shopping is NEVER locked.
+- 🪪 CARD HANDOFF: signing animates your membership card (lion logo + your name) with a rip-out keychain card, then you enter the store. Returning login hands your card back, then cuts to a slow walking-in zoom/pan across the whole fitness center/store before shopping. Log out keeps the device account so returning login works; forgot-password explains email reset is not wired yet (re-sign-up sets a new password). Saved on the device, name shows in the store header, log out in settings. Honest flag: device-only account, no server login yet.
+- 🎵 MUSIC FRAMEWORK READY (KG optional): small 🔊 toggle, settings on/off + volume (starts 0.25), ⏮ ▶️ ⏭, playlist slots commented in app.js, drop MP3s in assets/music/ (README-MUSIC.md inside). Optional ad-1.mp3 plays after every 3 songs. No tracks ship; missing files are silent, zero errors. Starts only after first tap.
+- 🪑 MANAGER'S OFFICE = SETTINGS: gear button (hover spins/pops) opens the new GTA office scene (desk, chair, green lamp, lion wall) with theme switcher + scene tint, music controls, account, and the Aa font cycler. Old 🎨 floating button retired into the office.
+- 🎨 LOGO PACK: lion heads cropped from store/curtains/desk/office + full logos + transparent UNTAMED wordmarks (green/white/black, MERCH + FIT) in untamed-logo-pack.zip; small wordmark + lion badge mixed into the store scene (tap-through, never blocks sections).
+- 61 products, entrance scene, fitting rooms, cart/checkout all stay. Cache-bust ?v=24.
