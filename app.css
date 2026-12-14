@@ -1039,3 +1039,20 @@ body.zoom-phone .fc-stage{transform-origin:15% 68%}
 #pfDevice.landscape #pfFitFallback h3{font-size:23px;margin:4px}
 @media(max-width:700px){#pfDevice.landscape{width:96vw;height:min(500px,78dvh)}}
 @media(prefers-reduced-motion:reduce){#pfTurnCut>img,.pf-turn-phone{animation-duration:.01s!important}}
+
+/* ===== v49 full-window splash/entrance, no fake hoodie, panel right, form no-scroll ===== */
+.splash-pan{inset:0!important}.splash-bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:center;animation:gymPanCover 16s ease-in-out infinite alternate}
+@keyframes gymPanCover{from{transform:scale(1.08);object-position:38% center}to{transform:scale(1.08);object-position:62% center}}
+@media(prefers-reduced-motion:reduce){.splash-bg{animation:none;transform:none;object-position:center}}
+#center,.fc-stage{width:100vw;height:100dvh;overflow:hidden}.fc-bg{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center}
+.iam-hoodie{display:none!important}
+#office .office-bg{object-position:58% center}
+.office-panel{left:auto!important;right:max(10px,env(safe-area-inset-right))!important;width:min(430px,37vw);max-height:calc(100dvh - 20px)}
+@media(orientation:portrait){.office-panel{width:min(360px,68vw)}}
+@media(max-width:760px){.office-panel{right:max(8px,env(safe-area-inset-right))!important;transform:translateY(-50%)!important}}
+#memberDesk .member-paper{max-height:calc(100dvh - 20px);overflow:hidden;padding:12px 18px 10px}
+#memberDesk .paper-head img{width:34px!important;height:34px!important;object-fit:contain}
+#memberDesk .member-paper label{margin-bottom:6px;font-size:13px}
+#memberDesk .member-paper input{padding:6px 9px;font-size:15px}
+#memberDesk .member-paper .big-btn{padding:9px;font-size:15px;margin-top:4px}
+@media(max-height:620px){#memberDesk .paper-note{display:none}}
