@@ -1063,7 +1063,7 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
     var ow=lsGet('untamedOwner',{})||{};
     if($('ownerNote'))$('ownerNote').textContent=ow.note||'';
     if($('ownerEdit'))$('ownerEdit').hidden=!isOwner();
-    if($('ownerWallHint'))$('ownerWallHint').textContent=isOwner()?'👑 You are the owner — this wall is yours to edit.':'🚪 KG holds the door — “Go ahead.” Owner info is read-only.';
+    if($('ownerWallHint'))$('ownerWallHint').textContent=isOwner()?'👑 You are the owner — this wall is yours to edit.':'🚪 KG holds the door — “Go ahead.” Owner info is read-only.';if(typeof applyOwnerImage==='function')applyOwnerImage();
     var box=$('officeAccount');if(!box)return;
     if(session&&member){
       box.innerHTML='<b>'+(isOwner()?'👑 ':'🦁 ')+member.name+(isOwner()?' · OWNER':'')+'</b><br>'+member.email+
@@ -1102,6 +1102,32 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
   }
   window.__untamedOpenOffice=openOffice;
   $('gearBtn').addEventListener('click',openOffice);
+
+  /* v41 owner image upload (privacy: lion logo default, no face; owner-only, saved on this device) */
+  function applyOwnerImage(){
+    var img=$('ownerImage'),lbl=$('ownerImageLabel');if(!img)return;
+    var saved=null;try{saved=localStorage.getItem('untamedOwnerImage');}catch(e){}
+    img.src=saved||'assets/lion-logo.png';
+    img.alt=saved?'Owner chosen image':'Untamed lion logo';
+    if(lbl)lbl.textContent=isOwner()?'🖼️ Click to change image':'🔒 Owner image';
+  }
+  if($('ownerImageBtn'))$('ownerImageBtn').addEventListener('click',function(){
+    if(!isOwner()){if($('ownerWallHint'))$('ownerWallHint').textContent='🔒 Only the owner (logged in) can change this image.';return;}
+    $('ownerImageFile').click();
+  });
+  if($('ownerImageFile'))$('ownerImageFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];this.value='';if(!f||!isOwner())return;
+    var rd=new FileReader();
+    rd.onload=function(){var im=new Image();im.onload=function(){
+      var max=640,sc=Math.min(1,max/Math.max(im.width,im.height));
+      var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      try{localStorage.setItem('untamedOwnerImage',cv.toDataURL('image/jpeg',0.85));}catch(e){}
+      applyOwnerImage();
+    };im.src=rd.result;};
+    rd.readAsDataURL(f);
+  });
+  applyOwnerImage();
   if($('ownerNoteSave'))$('ownerNoteSave').addEventListener('click',function(){
     if(!isOwner())return;
     var ow=lsGet('untamedOwner',{})||{};ow.note=$('ownerNoteInput').value.trim()||ow.note;
@@ -1121,28 +1147,39 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
  var flow=$('phoneFlow'),grab=$('pfGrab'),pov=$('pfPov'),dev=$('pfDevice'),timers=[];
  function later(fn,ms){timers.push(setTimeout(fn,ms))}
  function clearT(){timers.forEach(clearTimeout);timers=[]}
- function showScreen(id){if(id!=='pfFitApp')dev.classList.remove('landscape');['pfHome','pfFitSplash','pfFitApp','pfCenter','pfMusic','pfBrowser','pfPhotos','pfSettings'].forEach(function(x){$(x).hidden=x!==id})}
+ function showScreen(id){if(id!=='pfFitApp'&&id!=='pfBrowser')dev.classList.remove('landscape');['pfHome','pfFitSplash','pfFitApp','pfCenter','pfMusic','pfBrowser','pfPhotos','pfSettings'].forEach(function(x){$(x).hidden=x!==id})}
+ var turning=false;
+ function turnCut(toLandscape,mid){
+   if(turning)return; turning=true;
+   var cut=$('pfTurnCut'); $('pfTurnText').textContent=toLandscape?'↻ Turning phone sideways…':'↺ Turning phone back up…';
+   cut.className=toLandscape?'to-side':'to-up'; cut.hidden=false; dev.classList.add('turning-cut');
+   later(function(){if(toLandscape)dev.classList.add('landscape');else dev.classList.remove('landscape');if(mid)mid()},390);
+   later(function(){cut.hidden=true;dev.classList.remove('turning-cut');turning=false},820);
+ }
+ function goHome(){
+   if(dev.classList.contains('landscape'))turnCut(false,function(){showScreen('pfHome')});
+   else showScreen('pfHome');
+ }
  function toOS(){clearT();grab.classList.remove('on');pov.classList.add('on','zoom');
    later(function(){dev.hidden=false;showScreen('pfHome');$('pfSkip').hidden=true},650)}
- window.__pfStart=function(){flow.hidden=false;dev.hidden=true;dev.classList.remove('full');
-   $('pfSkip').hidden=false;pov.classList.remove('on','zoom');grab.classList.add('on');
-   var f=flow.querySelector('.pf-fade');
-   later(function(){f.classList.add('on')},1400);
-   later(function(){grab.classList.remove('on');pov.classList.add('on');f.classList.remove('on')},1850);
-   later(toOS,3300)};
+ window.__pfStart=function(){flow.hidden=false;dev.hidden=true;dev.classList.remove('full','landscape');
+   $('pfSkip').hidden=false;grab.classList.remove('on');pov.classList.add('on');pov.classList.remove('zoom');
+   /* v45: stay in his seat, first-person look-left — no grab/pop-up-by-desk scene */
+   later(function(){pov.classList.add('zoom')},250);
+   later(toOS,1500)};
  $('pfSkip').addEventListener('click',toOS);
- $('pfClose').addEventListener('click',function(){clearT();flow.hidden=true;
+ $('pfClose').addEventListener('click',function(){clearT();turning=false;$('pfTurnCut').hidden=true;dev.classList.remove('landscape','turning-cut');flow.hidden=true;
    document.getElementById('center').style.display=''});
  $('pfExpand').addEventListener('click',function(){dev.classList.toggle('full');
    this.textContent=dev.classList.contains('full')?'🗗':'⛶'});
  Array.prototype.forEach.call(document.querySelectorAll('[data-home]'),function(b){
-   b.addEventListener('click',function(){showScreen('pfHome')})});
+   b.addEventListener('click',goHome)});
  Array.prototype.forEach.call(document.querySelectorAll('.pf-apps button'),function(b){
    b.addEventListener('click',function(){var a=b.dataset.app;
      if(a==='fit')showScreen('pfFitSplash');
      else if(a==='center'){fillMemberCard();showScreen('pfCenter')}
      else if(a==='music')showScreen('pfMusic');
-     else if(a==='browser'){showScreen('pfBrowser');if(!$('pfWeb').src)$('pfWeb').src=$('pfUrl').value}
+     else if(a==='browser'){turnCut(true,function(){showScreen('pfBrowser');if(!$('pfWeb').src)$('pfWeb').src=$('pfUrl').value})}
      else if(a==='photos')showScreen('pfPhotos');
      else if(a==='merch'){flow.hidden=true;document.getElementById('doorChoice').click()}
      else if(a==='settings')showScreen('pfSettings')
@@ -1170,7 +1207,9 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
    if(q)return q;var saved=localStorage.getItem('untamedFitUrl');if(saved)return saved;}catch(e){}
    return 'http://localhost:9688/';}
  var fitLoaded=false;
- function openFit(){showScreen('pfFitApp');dev.classList.remove('turning');void dev.offsetWidth;
+ function openFit(){
+   if(!dev.classList.contains('landscape')){turnCut(true,function(){openFit()});return}
+   showScreen('pfFitApp');dev.classList.remove('turning');void dev.offsetWidth;
    dev.classList.add('turning','landscape');
    var url=fitUrl();$('pfFitUrl').textContent=url;
    $('pfFitStatus').textContent='Connecting to Untamed Fit…';
@@ -1202,5 +1241,44 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
    $('pfWeb').src=u;$('pfOpenFull').href=u});
  setInterval(function(){var d=new Date();$('pfClock').textContent=
    ((d.getHours()+11)%12+1)+':'+String(d.getMinutes()).padStart(2,'0')},1000);
- window.__pf={start:window.__pfStart,toOS:toOS,showScreen:showScreen,openFit:openFit,fitUrl:fitUrl,setWall:setWall,fillMemberCard:fillMemberCard};
+ window.__pf={start:window.__pfStart,toOS:toOS,showScreen:showScreen,goHome:goHome,turnCut:turnCut,openFit:openFit,fitUrl:fitUrl,setWall:setWall,fillMemberCard:fillMemberCard};
+})();
+
+/* clear gear tour */
+(function(){var steps=[['#phoneChoice','📱 Front Desk Phone','The phone glowing on the counter opens Untamed Fit, music, browser and settings.'],['#doorChoice','🦁 Merch Store','Walk through the merch door to shop Untamed gear.'],['#promoBtn','🔥 Promotions','New drops, deals and KG announcements land here.'],['#sectionsBtn','☰ Store Sections','Inside the store, this picks a department.'],['#cartBtn','🛒 Cart','Your picks wait here. Go to the counter to check out.'],['#gearBtn','⚙️ Settings','This real gear opens the manager\'s office: account, theme colors, music and fonts.'],['#tourBtn','🧭 Tour','Tap Tour any time to see this again. Train Untamed! 🦁']];var i=0,active=[];
+ function vis(el){if(!el)return false;var r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&r.bottom>0&&r.top<innerHeight}
+ function show(){var st=active[i],el=document.querySelector(st[0]);if(!el)return end();var r=el.getBoundingClientRect(),pad=8,ring=document.getElementById('tourRing');
+  ring.style.left=Math.max(4,r.left-pad)+'px';ring.style.top=Math.max(4,r.top-pad)+'px';ring.style.width=(r.width+pad*2)+'px';ring.style.height=(r.height+pad*2)+'px';
+  document.getElementById('tourTitle').textContent=st[1];document.getElementById('tourText').textContent=st[2];
+  document.getElementById('tourCount').textContent=(i+1)+' / '+active.length;
+  document.getElementById('tourBack').disabled=i===0;
+  document.getElementById('tourNext').textContent=i===active.length-1?'Finish ✓':'Next →';}
+ function start(){var office=document.getElementById('office');if(office)office.hidden=true;
+  active=steps.filter(function(st){return vis(document.querySelector(st[0]))});if(!active.length)return;
+  i=0;document.getElementById('tourOverlay').hidden=false;show();document.getElementById('tourNext').focus();}
+ function end(){document.getElementById('tourOverlay').hidden=true}
+ document.getElementById('tourBtn').addEventListener('click',start);
+ var ot=document.getElementById('officeTour');if(ot)ot.addEventListener('click',start);
+ document.getElementById('tourNext').addEventListener('click',function(){if(i>=active.length-1)end();else{i++;show()}});
+ document.getElementById('tourBack').addEventListener('click',function(){if(i>0){i--;show()}});
+ document.getElementById('tourEnd').addEventListener('click',end);
+ addEventListener('resize',function(){if(!document.getElementById('tourOverlay').hidden)show()});
+ addEventListener('keydown',function(e){if(e.key==='Escape')end()});
+})();
+
+/* v42: shop entry = phone sign-in; saved member = badge tap scan */
+(function(){
+ var bypass=false;
+ function ls(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+ function badge(name,done){
+  var o=document.createElement('div');o.className='badge-scan';o.setAttribute('role','status');
+  o.innerHTML='<div class="badge-stage"><div class="badge-card">🦁 UNTAMED<br><small>'+name+'</small></div><div class="badge-reader">📶</div><div class="badge-ok">✅ Beep! Welcome back — walk right in 🚶</div><p>Tap your badge…</p></div>';
+  document.body.appendChild(o);var fin=function(){if(o.parentNode)o.remove();done()};setTimeout(fin,2200);o.addEventListener('click',fin);
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('#doorChoice,#fitToStore');if(!t||bypass)return;
+  var m=ls('untamedMember'),s=ls('untamedSession');
+  if(m&&s){e.preventDefault();e.stopPropagation();badge(m.name||'Member',function(){bypass=true;t.click();bypass=false});}
+  else{setTimeout(function(){var d=document.getElementById('memberDesk');if(d){d.classList.add('phone-entry');var say=d.querySelector('.desk-say');if(say)say.textContent='📱 Sign in on the phone to enter Untamed Merch — or continue as guest.';}},50);}
+ },true);
 })();

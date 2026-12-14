@@ -913,3 +913,129 @@ body.zoom-phone .fc-stage{transform-origin:15% 68%}
 .pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .pf-chips button{background:#1b5e20;color:#fff;border:1px solid #43a047;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}
 .pf-chips button:hover{box-shadow:0 0 14px rgba(67,160,71,.8)}
+
+/* v54/v40 clear settings gear + tour */
+#officeBtn,#gearBtn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;width:58px!important;height:58px!important;padding:5px!important;border-style:solid!important;color:var(--theme2,#ffb74d)!important}
+#officeBtn .gear-svg,#gearBtn .gear-svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 6px var(--theme-soft))}
+#officeBtn span,#gearBtn span{font-size:9px;font-weight:900;letter-spacing:.4px;line-height:1;color:#fff}
+#tourBtn{position:fixed;right:12px;z-index:320;width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.88);border:2px solid var(--theme2,#ffb74d);box-shadow:0 0 16px var(--theme-soft);cursor:pointer;font-size:22px;color:#fff;transition:transform .2s}
+#tourBtn span{font-size:9px;font-weight:900;line-height:1}
+#tourBtn:hover,#tourBtn:focus-visible{transform:scale(1.1);outline:none;box-shadow:0 0 26px var(--theme-soft)}
+#tourOverlay{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.45)}
+#tourOverlay[hidden]{display:none}
+#tourRing{position:fixed;border:4px solid var(--theme2,#ffb74d);border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.35),0 0 28px var(--theme2,#ffb74d);pointer-events:none;transition:all .3s ease;animation:tourPulse 1.4s infinite}
+@keyframes tourPulse{50%{box-shadow:0 0 0 9999px rgba(0,0,0,.35),0 0 44px var(--theme2,#ffb74d)}}
+#tourCard{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,94vw);background:rgba(5,5,5,.96);color:#fff;border:2px solid var(--theme2,#ffb74d);border-radius:18px;padding:16px 18px;box-shadow:0 24px 70px #000,0 0 30px var(--theme-soft);z-index:951}
+#tourTitle{font-size:20px;letter-spacing:.5px}
+#tourText{margin:8px 0 14px;line-height:1.5;font-size:16px}
+.tour-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tour-row span{margin-right:auto;font-weight:800;opacity:.8}
+.tour-row button{padding:10px 16px;border-radius:999px;border:2px solid var(--theme2,#ffb74d);background:#000;color:#fff;font-weight:900;cursor:pointer}
+.tour-row button:hover{transform:scale(1.05)}
+#tourNext{background:var(--theme,#f57c00);color:#000}
+@media(prefers-reduced-motion:reduce){#tourRing{animation:none;transition:none}}
+
+#tourBtn{bottom:78px}
+.office-head .gear-svg{width:26px;height:26px;vertical-align:-6px;color:var(--theme2,#69f0ae)}
+
+/* v41 owner image: lion logo by default (privacy — no face), bigger box, owner click-to-upload */
+.owner-image-btn{flex:0 0 auto;width:168px;min-height:168px;padding:10px;border-radius:18px;border:3px solid #d4af37;background:radial-gradient(circle at 50% 35%,#06351c,#020604 78%);box-shadow:0 0 22px rgba(212,175,55,.5);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:#f6d365;font-weight:800}
+.owner-image-btn img{width:148px;height:128px;object-fit:contain;border:none;border-radius:10px}
+.owner-image-btn span{font-size:12px;line-height:1.2;text-align:center}
+.owner-image-btn:hover{transform:scale(1.03);box-shadow:0 0 30px rgba(212,175,55,.85)}
+@media(max-width:560px){.owner-wall{flex-wrap:wrap}.owner-image-btn{width:150px;min-height:150px}.owner-image-btn img{width:130px;height:112px}}
+
+/* phone-entry + badge scan */
+#memberDesk.phone-entry .paper-form,#memberDesk.phone-entry .member-paper{width:min(370px,92vw)!important;max-height:92dvh;overflow:auto;border:10px solid #111;border-radius:38px;box-shadow:0 24px 70px #000c,inset 0 0 0 2px #ffffff33;padding-top:34px;position:relative}
+#memberDesk.phone-entry .paper-form:before,#memberDesk.phone-entry .member-paper:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:20px;background:#111;border-radius:12px;z-index:3}
+.badge-scan{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,#ffffff22,transparent 35%),#000a;backdrop-filter:blur(3px);color:#fff;text-align:center;font-family:inherit}
+.badge-scan[hidden]{display:none}
+.badge-stage{position:relative;width:min(420px,90vw)}
+.badge-card{margin:auto;width:190px;height:120px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:22px;transform:rotate(-8deg) translateY(30px);animation:badgeTap 1.5s ease forwards;box-shadow:0 18px 40px #000a}
+.badge-reader{margin:28px auto 8px;width:150px;height:110px;border-radius:18px;background:#151515;border:3px solid #ffffff55;display:grid;place-items:center;font-size:44px;position:relative}
+.badge-reader:after{content:"";position:absolute;inset:10px;border:2px dashed #ffffff66;border-radius:12px;animation:badgePulse .7s infinite alternate}
+.badge-ok{font-size:28px;font-weight:900;opacity:0;animation:badgeOk .4s 1.25s forwards}
+@keyframes badgeTap{0%{transform:rotate(-10deg) translateY(55px)}55%{transform:rotate(0) translateY(18px) scale(.96)}75%{transform:rotate(0) translateY(28px)}100%{transform:rotate(0) translateY(10px)}}
+@keyframes badgePulse{from{opacity:.35}to{opacity:1}}
+@keyframes badgeOk{to{opacity:1}}
+
+.badge-card{background:linear-gradient(135deg,#18c964,#07130b);color:#fff;border:2px solid #7dffb0}
+
+/* entrance hotspots: invisible, subtle shape-traced glow only — no big box/fill */
+.hotspot,.fc-hot{background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important;cursor:pointer}
+.hotspot:hover,.hotspot:focus-visible,.hotspot:active,.fc-hot:hover,.fc-hot:focus-visible,.fc-hot:active{background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important;transform:none!important;filter:none!important}
+.hotspot .bldg-outline,.fc-hot .shape-outline{opacity:0;transition:opacity .2s;filter:drop-shadow(0 0 3px var(--theme))}
+.hotspot:hover .bldg-outline,.hotspot:focus-visible .bldg-outline,.fc-hot:hover .shape-outline,.fc-hot:focus-visible .shape-outline{opacity:.65}
+.hotspot .bldg-outline polygon,.fc-hot .shape-outline polygon{fill:transparent!important;fill-opacity:0!important;stroke:var(--theme2)!important;stroke-width:1.2!important;stroke-linejoin:round}
+.hotspot-chip,.fc-chip{font-size:12px;padding:4px 10px}
+
+/* v44 hover: barely traced outline only, no boxes/fill; mobile tap pulse */
+.fitting-sign{display:none!important}
+.hotspot,.fc-hot,.shop-hot,.door-hotspot,.person-hotspot,.bench-player,.bleacher-person{background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important}
+.hotspot:hover,.fc-hot:hover,.shop-hot:hover,.door-hotspot:hover,.hotspot:focus-visible,.fc-hot:focus-visible,.shop-hot:focus-visible,.door-hotspot:focus-visible{background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important;transform:none!important;filter:none!important}
+.shape-outline,.bldg-outline{opacity:0!important;transition:opacity .18s ease!important;filter:drop-shadow(0 0 2px var(--theme))!important;pointer-events:none}
+.shape-outline polygon,.bldg-outline polygon,.shape-outline path,.bldg-outline path{fill:none!important;fill-opacity:0!important;stroke:var(--theme2)!important;stroke-width:1.15!important;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hotspot:hover .shape-outline,.hotspot:hover .bldg-outline,.fc-hot:hover .shape-outline,.shop-hot:hover .shape-outline,.hotspot:focus-visible .shape-outline,.hotspot:focus-visible .bldg-outline,.fc-hot:focus-visible .shape-outline,.shop-hot:focus-visible .shape-outline,.shop-hot.picked .shape-outline{opacity:.72!important}
+.hotspot-chip,.fc-chip,.shop-hot span{opacity:0;transition:opacity .18s}
+.hotspot:hover .hotspot-chip,.fc-hot:hover .fc-chip,.shop-hot:hover span{opacity:.92}
+@media(hover:none) and (pointer:coarse){
+ .shape-outline,.bldg-outline{animation:tapTrace 2.6s ease-in-out infinite}
+ .hotspot-chip,.fc-chip{opacity:.9;animation:tapHint 2.6s ease-in-out infinite}
+ @keyframes tapTrace{0%,100%{opacity:.16}50%{opacity:.55}}
+ @keyframes tapHint{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+}
+@media(prefers-reduced-motion:reduce){.shape-outline,.bldg-outline,.hotspot-chip,.fc-chip{animation:none!important}}
+
+/* v45 first-person phone POV: beanie head big right, look left at workout floor */
+#pfPov{object-position:center}
+#pfPov.zoom{transform:scale(1.03);transform-origin:62% 55%}
+#pfDevice{left:57%;top:54%;width:min(320px,78vw);height:min(640px,84dvh)}
+#pfDevice.landscape,#pfDevice.full{left:50%;top:50%}
+#pfDevice.landscape{width:min(88vw,1000px);height:min(78dvh,620px)}
+#pfDevice.full{width:100vw;height:100dvh}
+@keyframes pfTurn{0%{transform:translate(-50%,-50%) rotate(0)}45%{transform:translate(-50%,-50%) rotate(-7deg) scale(.94)}100%{transform:translate(-50%,-50%) rotate(0)}}
+@media(max-width:700px){#pfDevice{left:50%;width:min(300px,82vw);height:min(600px,82dvh)}#pfDevice.landscape{width:96vw;height:74dvh}}
+
+/* v46 front desk: tiny phone-only glow, no big pick-up button */
+.fc-phone{left:11.4%;top:66.2%;width:6.2%;height:4.6%;border-radius:7px}
+.fc-phone .shape-outline polygon{fill:transparent;stroke:transparent}
+.fc-phone:hover,.fc-phone:focus-visible{outline:2px solid rgba(74,222,128,.95);outline-offset:2px;box-shadow:0 0 14px rgba(34,197,94,.9),inset 0 0 10px rgba(74,222,128,.35)}
+.fc-phone .phone-tiny{top:-20px;bottom:auto;font-size:10px;padding:2px 7px;opacity:0}
+.fc-phone:hover .phone-tiny,.fc-phone:focus-visible .phone-tiny{opacity:.95}
+@media(hover:none){.fc-phone{animation:phoneGlowU 2.4s ease-in-out infinite}.fc-phone .phone-tiny{opacity:.9}}
+@keyframes phoneGlowU{0%,100%{outline:1px solid rgba(74,222,128,.25);box-shadow:0 0 3px rgba(34,197,94,.25)}50%{outline:2px solid rgba(74,222,128,.9);box-shadow:0 0 14px rgba(34,197,94,.85)}}
+@media(max-width:640px){.fc-phone{left:9%;width:11%;height:6%}}
+
+/* v47 thicker solid phone bezel — wallpaper stays inside frame only */
+#pfDevice{border:14px solid #070a08!important;border-radius:48px!important;background:#070a08!important;box-shadow:inset 0 0 0 2px #374151,inset 0 0 0 4px #000,0 0 0 2px #1f2937,0 0 44px rgba(34,197,94,.5),0 30px 70px rgba(0,0,0,.85)!important;overflow:hidden}
+#pfDevice.landscape{border-radius:40px!important}
+#pfDevice.full{border:none!important;border-radius:0!important;box-shadow:none!important}
+#pfDevice .pf-screen,#pfDevice .pf-wall{border-radius:32px}
+#pfDevice.landscape .pf-screen,#pfDevice.landscape .pf-wall{border-radius:24px}
+#pfDevice.full .pf-screen,#pfDevice.full .pf-wall{border-radius:0}
+.pf-notch{top:4px}
+
+/* v48 phone turn cutscenes + smaller landscape fit */
+#pfTurnCut{position:absolute;inset:0;z-index:40;overflow:hidden;background:#000}
+#pfTurnCut[hidden]{display:none}
+#pfTurnCut>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pfCutZoom .82s ease both}
+.pf-turn-shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,transparent 0 24%,rgba(0,0,0,.58) 78%)}
+.pf-turn-phone{position:absolute;left:50%;top:50%;width:104px;height:196px;margin:-98px 0 0 -52px;border:11px solid #070a08;border-radius:30px;background:linear-gradient(160deg,#062b14,#021207 55%,#0a3d1c);box-shadow:0 24px 60px #000c,inset 0 0 0 2px #ffffff2a,0 0 34px rgba(34,197,94,.55);display:grid;place-items:center;font-size:44px}
+#pfTurnCut.to-side .pf-turn-phone{animation:pfTurnSide .82s cubic-bezier(.55,.05,.25,1) both}
+#pfTurnCut.to-up .pf-turn-phone{animation:pfTurnUp .82s cubic-bezier(.55,.05,.25,1) both}
+@keyframes pfTurnSide{0%{transform:rotate(0) scale(.92)}55%{transform:rotate(-96deg) scale(.82)}100%{transform:rotate(-90deg) scale(.9)}}
+@keyframes pfTurnUp{0%{transform:rotate(-90deg) scale(.9)}55%{transform:rotate(6deg) scale(.86)}100%{transform:rotate(0) scale(.94)}}
+@keyframes pfCutZoom{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+#pfTurnText{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;padding:9px 16px;border-radius:999px;background:rgba(2,12,6,.85);border:1px solid rgba(74,222,128,.75);color:#dcfce7;font-weight:800;white-space:nowrap;box-shadow:0 8px 28px #000a}
+#pfDevice.turning-cut{opacity:.12;filter:blur(2px);transition:opacity .25s,filter .25s}
+#pfDevice .pf-apppage,#pfDevice .pf-screen{font-size:15px}
+#pfDevice.landscape{width:min(920px,92vw);height:min(540px,80dvh)}
+#pfDevice.landscape .pf-screen{font-size:13px;line-height:1.35}
+#pfDevice.landscape .pf-fitbar{padding:6px 9px;gap:7px}
+#pfDevice.landscape .pf-fitbar b{font-size:15px}
+#pfDevice.landscape .pf-back{padding:5px 10px;font-size:13px}
+#pfDevice.landscape #pfFitFallback{padding:12px 20px}
+#pfDevice.landscape #pfFitFallback img{width:74px}
+#pfDevice.landscape #pfFitFallback h3{font-size:23px;margin:4px}
+@media(max-width:700px){#pfDevice.landscape{width:96vw;height:min(500px,78dvh)}}
+@media(prefers-reduced-motion:reduce){#pfTurnCut>img,.pf-turn-phone{animation-duration:.01s!important}}

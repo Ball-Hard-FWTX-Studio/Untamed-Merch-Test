@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/store-scene.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=39">
+<link rel="stylesheet" href="app.css?v=48">
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -59,11 +59,11 @@
 <!-- FITNESS CENTER ENTRANCE -->
 <main id="center" aria-label="Untamed Fitness Center entrance">
   <div class="fc-stage">
-    <img class="fc-bg" src="assets/fitness-center-entrance.jpg" alt="Inside the Untamed Fitness Center — curved front counter with workers and computers, phone on the counter, gym behind, Untamed Merch store in the back right">
+    <img class="fc-bg" src="assets/front-desk.jpg" alt="Untamed front desk — beanie worker seated behind curved counter, papers and phone in front of him, gym and merch store behind">
     <div class="fc-title">UNTAMED <span>FITNESS CENTER</span></div>
-    <button id="phoneChoice" class="fc-hot fc-phone" aria-label="Pick up the phone on the counter — Untamed Fit app">
+    <button id="phoneChoice" class="fc-hot fc-phone" aria-label="Phone on the front desk counter">
       <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="8,42 72,18 96,48 58,86 14,78 2,58"/></svg>
-      <span class="fc-chip always">📱 Pick up the phone</span>
+      <span class="fc-chip phone-tiny">tap phone</span>
     </button>
     <button id="doorChoice" class="fc-hot fc-merch" aria-label="Walk into the Untamed Merch store">
       <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="10,4 92,2 99,40 96,96 30,99 4,70 3,26"/></svg>
@@ -75,7 +75,7 @@
       <h2>🔥 Promotions</h2>
       <p id="promoText">New drops, deals &amp; KG announcements land here.</p>
     </div>
-    <p class="fc-hint">Tap the phone on the counter, or walk into the merch store 🎮</p>
+    
     <footer class="fc-foot">Untamed Merch • Train Untamed. Dress Untamed.</footer>
   </div>
 </main>
@@ -84,8 +84,14 @@
 <!-- v27 PHONE FLOW (v25 flow, Untamed-branded OS): grab -> POV -> phone OS -->
 <section id="phoneFlow" hidden aria-label="Worker phone">
   <img id="pfGrab" class="pf-frame" src="assets/phone-grab.jpg" alt="Worker grabbing his phone off the counter">
-  <img id="pfPov" class="pf-frame" src="assets/phone-pov-beanie.jpg" alt="Same beanie guy holding his phone at the counter, green gym and merch store behind">
+  <img id="pfPov" class="pf-frame" src="assets/phone-pov-firstperson.jpg" alt="Over-the-shoulder first-person view: big back of beanie head at right, hands holding phone, looking left at people working out in same room">
   <div class="pf-fade" aria-hidden="true"></div>
+  <div id="pfTurnCut" hidden aria-hidden="true">
+    <img src="assets/phone-pov-firstperson.jpg" alt="">
+    <div class="pf-turn-shade"></div>
+    <div class="pf-turn-phone" aria-hidden="true"><span>🦁</span></div>
+    <p id="pfTurnText">Turning phone sideways…</p>
+  </div>
   <div id="pfDevice" hidden>
     <div class="pf-notch"></div>
     <div class="pf-status"><span id="pfClock">9:41</span><span>📶 🔋</span>
@@ -228,7 +234,6 @@
   <img class="logo-overlay keychain-overlay" src="assets/lion-white.png" alt="" aria-hidden="true">
   <img class="logo-overlay wordmark-overlay" src="assets/untamed-wordmark.png" alt="" aria-hidden="true">
   <img class="logo-overlay lion-overlay" src="assets/lion-wall-badge.jpg" alt="" aria-hidden="true">
-  <div class="fitting-sign" style="left:88%;top:23%;width:24%;text-align:center" aria-hidden="true">Fitting Rooms</div>
   <button class="shop-hot" data-section="__fitting" style="left:73%;top:18%;width:27%;height:50%" aria-label="Fitting rooms — try items on"><span>🚪 FITTING ROOMS — try it on</span></button>
   <button class="shop-hot" data-section="Jackets & Activewear" style="left:66.5%;top:68.5%;width:33.5%;height:25%" aria-label="Weight platform — train in Untamed activewear"><span>🏋️ TRAINING — walk up</span></button>
   </div>
@@ -245,7 +250,7 @@
     <div id="priceTag" hidden></div><div class="tryon-caption"><b id="gtaPreviewName"></b><span id="gtaPreviewPrice"></span><small id="tryOnNote">👤 Trying it on… tap item for details</small></div>
   </div>
  </div>
- <div class="shop-top"><button class="back" data-back>← Fitness Center</button><span class="shop-title">UNTAMED PRO SHOP</span><span id="memberChip" class="member-chip" title="Your membership">👋 Guest</span>
+ <div class="shop-top"><button class="back" data-back>🛎️ Front Desk</button><span class="shop-title">UNTAMED PRO SHOP</span><span id="memberChip" class="member-chip" title="Your membership">👋 Guest</span>
  <button class="big-btn ghost" id="shopGridBtn">▦ Grid view</button>
  <button id="zoomOutBtn" class="big-btn ghost" hidden>← Whole store</button>
  <button class="big-btn" id="cartBtn">🛒 Cart (0)</button>
@@ -355,7 +360,7 @@
   </div>
 </section>
 <section id="storeGrid" hidden aria-label="Untamed merch storefront">
- <div class="storegrid-top"><button class="back" data-back>← Fitness Center</button><h2>🛍️ UNTAMED MERCH <span id="productCount" class="product-count"></span></h2>
+ <div class="storegrid-top"><button class="back" data-back>🛎️ Front Desk</button><h2>🛍️ UNTAMED MERCH <span id="productCount" class="product-count"></span></h2>
  <a class="big-btn ghost" href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Untamed Printify ↗</a></div>
  <button class="big-btn ghost" id="gridToShop">🎮 Back to Pro Shop</button><p class="tag">Tap a product to buy it on Printify — thanks for the support! 🦁</p>
  <div id="productGrid" class="product-grid"></div>
@@ -373,7 +378,7 @@
 
 <!-- STORE TOP BAR (only while shopping, so users can get back) -->
 <div id="storeBar" hidden>
-  <button class="back" data-back>← Fitness Center</button>
+  <button class="back" data-back>🛎️ Front Desk</button>
   <span>UNTAMED MERCH STORE</span>
   <a href="https://untamed-fitness-training.printify.me/" target="_blank" rel="noopener">Open ↗</a>
 </div>
@@ -434,11 +439,11 @@
   <img class="office-bg" src="assets/managers-office.jpg" alt="Manager's office — desk, chair, green lamp, glowing lion logo on the wall">
   <div class="office-shade" aria-hidden="true"></div>
   <div class="office-panel">
-    <div class="office-head"><span>🪑 MANAGER'S OFFICE</span><button id="officeClose" aria-label="Close settings">✕</button></div>
+    <div class="office-head"><span><svg class="gear-svg" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(0 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(45 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(90 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(135 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(180 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(225 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(270 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="10"/><g transform="rotate(-20 50 50)" fill="#eafff0"><rect x="34" y="46" width="32" height="8" rx="3"/><rect x="27" y="38" width="8" height="24" rx="3"/><rect x="36" y="41" width="6" height="18" rx="2"/><rect x="58" y="41" width="6" height="18" rx="2"/><rect x="65" y="38" width="8" height="24" rx="3"/></g></svg> MANAGER'S OFFICE</span><button id="officeClose" aria-label="Close settings">✕</button></div>
     <p class="office-sub">Settings live in the boss's office. Everything saves on this device.</p>
     <section id="ownerWall"><h3>👑 Owner</h3>
       <div class="owner-wall">
-        <img src="assets/owner-kg.jpg" alt="KG, Untamed owner">
+        <button type="button" id="ownerImageBtn" class="owner-image-btn" data-tip="Owner: click to put your own image here" aria-label="Owner image — Untamed lion logo. Owner can click to upload a different image"><img id="ownerImage" src="assets/lion-logo.png" alt="Untamed lion logo"><span id="ownerImageLabel">🖼️ Click to change image</span></button><input type="file" id="ownerImageFile" accept="image/*" hidden>
         <div><b>Kevin “KG” Gilliam</b> <span class="owner-tag">👑 OWNER</span>
         <p id="ownerNote">Founder of Untamed Fitness Center — train Untamed. 🦁</p>
         <div id="ownerEdit" hidden>
@@ -473,6 +478,8 @@
     <div id="officeAccount" class="office-account"></div>
     <h3>🔤 Menu font</h3>
     <button id="officeFont" class="office-wide">Aa — tap for next menu font</button>
+    <h3>🧭 Store tour</h3>
+    <button id="officeTour" class="office-wide">🧭 Take the tour</button>
   </div>
 </section>
 
@@ -483,12 +490,13 @@
 </div>
 
 <!-- v24 floating controls: gear (office) + sound toggle -->
-<button id="gearBtn" aria-label="Open settings — manager's office" data-tip="Settings — manager's office">
-  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l6 12 13-5 3 14 14 1-3 14 12 7-9 11 9 11-12 7 3 14-14 1-3 14-13-5-6 12-6-12-13 5-3-14-14-1 3-14-12-7 9-11-9-11 12-7-3-14 14-1 3-14 13 5z"/><circle cx="50" cy="50" r="16"/></svg>
-</button>
+<button id="gearBtn" aria-label="Open settings — manager's office" data-tip="Settings — manager's office"><svg class="gear-svg" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(0 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(45 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(90 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(135 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(180 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(225 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(270 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="10"/><g transform="rotate(-20 50 50)" fill="#eafff0"><rect x="34" y="46" width="32" height="8" rx="3"/><rect x="27" y="38" width="8" height="24" rx="3"/><rect x="36" y="41" width="6" height="18" rx="2"/><rect x="58" y="41" width="6" height="18" rx="2"/><rect x="65" y="38" width="8" height="24" rx="3"/></g></svg><span>Settings</span></button>
+<button id="tourBtn" data-tip="Take a quick tour" aria-label="Take a quick tour of the store">🧭<span>Tour</span></button>
+<div id="tourOverlay" hidden role="dialog" aria-label="Store tour"><div id="tourRing" aria-hidden="true"></div><div id="tourCard"><b id="tourTitle"></b><p id="tourText"></p><div class="tour-row"><span id="tourCount"></span><button id="tourBack">← Back</button><button id="tourNext">Next →</button><button id="tourEnd">End tour</button></div></div></div>
+
 <button id="soundBtn" aria-label="Toggle store music" data-tip="Store music on/off">🔊</button>
 
 <script src="catalog.js"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=48"></script>
 </body>
 </html>
