@@ -1107,7 +1107,7 @@ var UNTAMED_AD = { title: 'Untamed ad', src: 'assets/music/ad-1.mp3', every: 3 }
   function applyOwnerImage(){
     var img=$('ownerImage'),lbl=$('ownerImageLabel');if(!img)return;
     var saved=null;try{saved=localStorage.getItem('untamedOwnerImage');}catch(e){}
-    img.src=saved||'assets/lion-logo.png';
+    img.src=saved||'assets/kevin-untamed-logo.png';
     img.alt=saved?'Owner chosen image':'Untamed lion logo';
     if(lbl)lbl.textContent=isOwner()?'🖼️ Click to change image':'🔒 Owner image';
   }
