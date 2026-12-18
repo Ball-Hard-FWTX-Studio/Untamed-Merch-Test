@@ -22,6 +22,7 @@
   var storeScene = document.getElementById('storeScene');
   var storeGrid = document.getElementById('storeGrid');
   var counterPage = document.getElementById('counterPage');
+  var lionsDen = document.getElementById('lionsDen');
 
 
   function renderProducts(){var pc=document.getElementById('productCount');if(pc)pc.textContent='· '+catalog.products.length+' products';var g0=document.getElementById('productGrid');if(g0)g0.innerHTML='';
@@ -37,8 +38,8 @@
   renderProducts();
   /* Printify API live catalog (local server) — silent fallback to catalog.js on GitHub Pages/file:// */
   if(/^https?:$/.test(location.protocol))fetch('api/catalog').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.products&&d.products.length){catalog.products=d.products;window.__printifyLive=d.source;renderProducts();}}).catch(function(){});
-  function showGrid(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeScene.hidden=true;counterPage.hidden=true;storeGrid.hidden=false;}
-  function showShop(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeGrid.hidden=true;counterPage.hidden=true;storeScene.hidden=false;}
+  function showGrid(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeScene.hidden=true;counterPage.hidden=true;if(lionsDen)lionsDen.hidden=true;storeGrid.hidden=false;}
+  function showShop(){document.body.classList.remove('shopping');storeBar.hidden=true;storeGate.hidden=true;fitPage.hidden=true;center.style.display='none';storeGrid.hidden=true;counterPage.hidden=true;if(lionsDen)lionsDen.hidden=true;storeScene.hidden=false;}
 
   /* ================= ANIMATED FITNESS-CENTER SPLASH =================
      One reusable overlay: the node in index.html paints instantly on load;
@@ -149,7 +150,7 @@
     fitPage.hidden = true;
     storeBar.hidden = true;
     storeGate.hidden = true;
-    storeScene.hidden = true; storeGrid.hidden = true; counterPage.hidden = true;
+    storeScene.hidden = true; storeGrid.hidden = true; counterPage.hidden = true; if(lionsDen)lionsDen.hidden=true;
     center.style.display = '';
   }
   function showStore() { showShop(); } /* v5: merch door -> GTA Untamed Pro Shop */
@@ -167,6 +168,7 @@
     setTimeout(enterStoreWithSplash, 950);
   });
 
+  var lionsBtn=document.getElementById('lionsDenBtn'); if(lionsBtn&&lionsDen)lionsBtn.addEventListener('click',function(){center.style.display='none';lionsDen.hidden=false;window.scrollTo(0,0);});
   document.getElementById('fitToStore').addEventListener('click', enterStoreWithSplash);
   Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) {
     b.addEventListener('click', showCenter);

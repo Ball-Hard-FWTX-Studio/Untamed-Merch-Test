@@ -17,6 +17,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Alfa+Slab+One&family=Permanent+Marker&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=49">
+<style>
+/* UNTAMED Den add-on section (preview) — expanded gym */
+.fc-lions-btn{position:absolute;left:14px;bottom:52px;z-index:6;background:rgba(3,20,10,.88);color:#dcfce7;border:2px solid #4ade80;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#lionsDen{position:fixed;inset:0;z-index:40;background:#03140a;color:#fff;overflow:auto}
+#lionsDen[hidden]{display:none}
+.lions-stage{position:relative;min-height:100%}
+.lions-bg{width:100%;height:100dvh;object-fit:cover;display:block}
+.lions-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 62%,rgba(0,0,0,.72))}
+.lions-title{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:Anton,sans-serif;font-size:clamp(34px,7vw,72px);letter-spacing:2px;text-shadow:0 3px 14px #000}
+.lions-title span{color:#4ade80}
+.lions-back{position:absolute;top:16px;left:14px;z-index:2;background:rgba(3,20,10,.9);color:#dcfce7;border:2px solid #4ade80;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}
+.gym-map{position:absolute;left:12px;right:12px;bottom:74px;z-index:3;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.gym-map span{background:rgba(3,20,10,.9);border:1px solid #4ade80;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:800}
+.gym-map .new-wing{background:#14532d;border:2px solid #facc15;color:#fef9c3}
+.lions-caption{position:absolute;left:16px;right:16px;bottom:22px;text-align:center;font-size:clamp(15px,2.6vw,22px);font-weight:700;text-shadow:0 2px 10px #000}
+</style>
 </head>
 <body>
 <!-- ANIMATED FITNESS-CENTER SPLASH v3: first in DOM, paints instantly (no black
@@ -69,6 +85,7 @@
       <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="10,4 92,2 99,40 96,96 30,99 4,70 3,26"/></svg>
       <span class="fc-chip">🛍️ Untamed Merch →</span>
     </button>
+    <button id="lionsDenBtn" class="fc-lions-btn" aria-label="Enter the UNTAMED Den, new add-on wing">🦁 UNTAMED Den — New Wing →</button>
     <button id="promoBtn" class="fc-promo-btn" aria-haspopup="dialog">🔥 Promotions</button>
     <div id="promoPanel" hidden role="dialog" aria-label="Promotions">
       <button id="promoClose" aria-label="Close promotions">✕</button>
@@ -76,7 +93,7 @@
       <p id="promoText">New drops, deals &amp; KG announcements land here.</p>
     </div>
     
-    <footer class="fc-foot">Untamed Merch • Train Untamed. Dress Untamed.</footer>
+    <footer class="fc-foot">Expanded gym: Front Desk • Training Floor • Pro Shop • 🦁 UNTAMED Den (new wing)</footer>
   </div>
 </main>
 
@@ -190,6 +207,19 @@
     </div>
   </div>
   <button id="pfSkip">Skip ›</button>
+</section>
+
+
+<!-- THE UNTAMED DEN — add-on wing, expanded gym -->
+<section id="lionsDen" hidden aria-label="The UNTAMED Den">
+  <div class="lions-stage">
+    <img class="lions-bg" src="assets/lions-den.svg" alt="The UNTAMED Den — Coach KG at his desk in the Untamed office, trophies and folded merch on shelves, lion logo on the wall, gym visible through the window">
+    <div class="lions-shade"></div>
+    <button class="lions-back" data-back>🛎️ Front Desk</button>
+    <div class="lions-title">THE <span>UNTAMED DEN</span></div>
+    <nav class="gym-map" aria-label="Expanded gym layout"><span>🛎️ Front Desk</span><span>🏋️ Training Floor</span><span>🛍️ Pro Shop</span><span class="new-wing">🦁 UNTAMED DEN — NEW ADD-ON WING</span></nav>
+    <p class="lions-caption">New add-on wing 🦁 Coach KG's office — where the work gets planned. Train Untamed.</p>
+  </div>
 </section>
 
 <!-- FIT APP PAGE (phone zoom lands here) -->
