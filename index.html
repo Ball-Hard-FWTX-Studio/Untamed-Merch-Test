@@ -38,6 +38,21 @@
 #timeOut[hidden]{display:none}
 .timeout-menu{position:absolute;left:12px;right:12px;bottom:118px;z-index:3;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .timeout-menu span{background:rgba(3,20,10,.92);border:1px solid #facc15;color:#fef9c3;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800}
+/* UNTAMED Den v2: small title so wall logo shows + info cards below scene */
+.den-title-small{top:14px;left:auto;right:14px;font-size:clamp(19px,3.2vw,32px);letter-spacing:3px;background:rgba(3,20,10,.72);width:fit-content;margin:0;padding:5px 16px;border:1px solid #4ade80;border-radius:999px}
+.den-shade-light{background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 28%,transparent 68%,rgba(0,0,0,.66))}
+.den-info{background:#03140a;padding:26px 16px 44px}
+.den-info h2{text-align:center;font-family:Anton,sans-serif;letter-spacing:2px;margin:0 0 6px;font-size:clamp(24px,4vw,38px)}
+.den-info h2 span{color:#4ade80}
+.den-sub{text-align:center;color:#bbf7d0;margin:0 auto 20px;max-width:720px;line-height:1.5}
+.den-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.den-card{background:rgba(20,83,45,.35);border:1px solid #4ade80;border-radius:16px;padding:18px;line-height:1.55}
+.den-card h3{margin:0 0 10px;font-size:20px}
+.den-card p{margin:0 0 10px;color:#ecfdf5}
+.den-card .small{font-size:13px;color:#bbf7d0}
+.den-ask{display:block;text-align:center;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 16px;margin-top:12px}
+.den-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.den-chips span{border:1px solid #4ade80;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -220,12 +235,38 @@
 <!-- THE UNTAMED DEN — add-on wing, expanded gym -->
 <section id="lionsDen" hidden aria-label="The UNTAMED Den">
   <div class="lions-stage">
-    <img class="lions-bg" src="assets/lions-den.svg" alt="The UNTAMED Den — Coach KG at his desk in the Untamed office, trophies and folded merch on shelves, lion logo on the wall, gym visible through the window">
-    <div class="lions-shade"></div>
+    <img class="lions-bg" src="assets/lions-den.svg" alt="The UNTAMED Den — Coach KG at his desk in the Untamed office, trophies and folded merch on shelves, UNTAMED lion logo on the wall, gym visible through the window">
+    <div class="lions-shade den-shade-light"></div>
     <button class="lions-back" data-back>🛎️ Front Desk</button>
-    <div class="lions-title">THE <span>UNTAMED DEN</span></div>
+    <div class="lions-title den-title-small">THE <span>UNTAMED DEN</span></div>
     <nav class="gym-map" aria-label="Expanded gym layout"><span>🛎️ Front Desk</span><span>🏋️ Training Floor</span><span>🛍️ Pro Shop</span><span class="new-wing">🦁 UNTAMED DEN</span><span>⏱️ Time Out</span></nav>
-    <p class="lions-caption">New add-on wing 🦁 Coach KG's office — where the work gets planned. Train Untamed.</p>
+    <p class="lions-caption">Ask. Learn. Train Untamed. 🦁 Scroll down ↓</p>
+  </div>
+  <div class="den-info">
+    <h2>WELCOME TO THE <span>UNTAMED DEN</span></h2>
+    <p class="den-sub">This is where you ask questions about training, learn the history behind Untamed Fitness, and meet the man behind the brand.</p>
+    <div class="den-grid">
+      <article class="den-card">
+        <h3>❓ Ask About Training</h3>
+        <p>Got a question about getting started, booking a session, or which program fits you? Ask Coach KG.</p>
+        <div class="den-chips"><span>Getting started</span><span>Book a session</span><span>Programs</span><span>Merch &amp; sizes</span></div>
+        <p class="small">Sessions: 30 min $30 • 45 min $40 • 60 min $50 • 90 min $70</p>
+        <a class="den-ask" href="mailto:untamedfitapp@gmail.com?subject=Training%20question%20for%20Coach%20KG">Ask Coach KG →</a>
+      </article>
+      <article class="den-card">
+        <h3>🦁 History &amp; Mission</h3>
+        <p><b>Untamed Fitness Training</b> started in <b>2019</b> in <b>Fort Worth, Texas</b> — built by Coach KG around one standard:</p>
+        <p><b>Train Untamed. No excuses.</b></p>
+        <p>Today Untamed is growing into training, the Untamed Fit app, workout programs, and clothing — all carrying the roaring lion.</p>
+        <p class="small">Mission: help people show up, put in the work, and stay consistent.</p>
+      </article>
+      <article class="den-card">
+        <h3>👤 Meet Kevin Gilliam</h3>
+        <p><b>Kevin Gilliam — Coach KG</b> — is a Fort Worth fitness trainer and the founder of Untamed Fitness Training.</p>
+        <p>He also works security, builds the Untamed Fit app with his cousin Rambo, and is growing Untamed into a brand that pays people to wear the gear through the Untamed Pride ambassador program.</p>
+        <p class="small">Fort Worth, TX • Coach KG 🦁 Train Untamed. No excuses.</p>
+      </article>
+    </div>
   </div>
 </section>
 
