@@ -32,6 +32,12 @@
 .gym-map span{background:rgba(3,20,10,.9);border:1px solid #4ade80;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:800}
 .gym-map .new-wing{background:#14532d;border:2px solid #facc15;color:#fef9c3}
 .lions-caption{position:absolute;left:16px;right:16px;bottom:22px;text-align:center;font-size:clamp(15px,2.6vw,22px);font-weight:700;text-shadow:0 2px 10px #000}
+
+.fc-timeout-btn{position:absolute;left:14px;bottom:104px;z-index:6;background:rgba(3,20,10,.88);color:#dcfce7;border:2px solid #facc15;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#timeOut{position:fixed;inset:0;z-index:40;background:#03140a;color:#fff;overflow:auto}
+#timeOut[hidden]{display:none}
+.timeout-menu{position:absolute;left:12px;right:12px;bottom:118px;z-index:3;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.timeout-menu span{background:rgba(3,20,10,.92);border:1px solid #facc15;color:#fef9c3;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800}
 </style>
 </head>
 <body>
@@ -85,6 +91,7 @@
       <svg class="shape-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="10,4 92,2 99,40 96,96 30,99 4,70 3,26"/></svg>
       <span class="fc-chip">🛍️ Untamed Merch →</span>
     </button>
+    <button id="timeOutBtn" class="fc-timeout-btn" aria-label="Enter Time Out, the Untamed kitchen and meal pickup">⏱️ Time Out →</button>
     <button id="lionsDenBtn" class="fc-lions-btn" aria-label="Enter the UNTAMED Den, new add-on wing">🦁 UNTAMED Den — New Wing →</button>
     <button id="promoBtn" class="fc-promo-btn" aria-haspopup="dialog">🔥 Promotions</button>
     <div id="promoPanel" hidden role="dialog" aria-label="Promotions">
@@ -93,7 +100,7 @@
       <p id="promoText">New drops, deals &amp; KG announcements land here.</p>
     </div>
     
-    <footer class="fc-foot">Expanded gym: Front Desk • Training Floor • Pro Shop • 🦁 UNTAMED Den (new wing)</footer>
+    <footer class="fc-foot">Expanded gym: Front Desk • Training Floor • Pro Shop • 🦁 UNTAMED Den • ⏱️ Time Out (new)</footer>
   </div>
 </main>
 
@@ -217,8 +224,24 @@
     <div class="lions-shade"></div>
     <button class="lions-back" data-back>🛎️ Front Desk</button>
     <div class="lions-title">THE <span>UNTAMED DEN</span></div>
-    <nav class="gym-map" aria-label="Expanded gym layout"><span>🛎️ Front Desk</span><span>🏋️ Training Floor</span><span>🛍️ Pro Shop</span><span class="new-wing">🦁 UNTAMED DEN — NEW ADD-ON WING</span></nav>
+    <nav class="gym-map" aria-label="Expanded gym layout"><span>🛎️ Front Desk</span><span>🏋️ Training Floor</span><span>🛍️ Pro Shop</span><span class="new-wing">🦁 UNTAMED DEN</span><span>⏱️ Time Out</span></nav>
     <p class="lions-caption">New add-on wing 🦁 Coach KG's office — where the work gets planned. Train Untamed.</p>
+  </div>
+</section>
+
+
+<!-- TIME OUT — kitchen / trainer break area + meal pickup -->
+<section id="timeOut" hidden aria-label="Time Out kitchen">
+  <div class="lions-stage">
+    <img class="lions-bg" src="assets/time-out.svg" alt="Time Out — Untamed gym kitchen with roaring lion logo on the wall, meal-prep pickup counter with bags, protein shake blender station, energy drink fridge, and trainers eating at a table">
+    <div class="lions-shade"></div>
+    <button class="lions-back" data-back>🛎️ Front Desk</button>
+    <div class="lions-title">⏱️ TIME <span>OUT</span></div>
+    <div class="timeout-menu" aria-label="Time Out menu and pickup">
+      <span>🍱 Meal Plans — purchase &amp; pick up</span><span>🥤 Protein Shakes</span><span>⚡ Energy Drinks</span><span>🍎 Gym Foods &amp; Snacks</span><span>🛍️ Pickup Counter</span>
+    </div>
+    <nav class="gym-map" aria-label="Expanded gym layout"><span>🛎️ Front Desk</span><span>🏋️ Training Floor</span><span>🛍️ Pro Shop</span><span>🦁 UNTAMED Den</span><span class="new-wing">⏱️ TIME OUT — NEW</span></nav>
+    <p class="lions-caption">Trainers eat here 🍽️ Purchase &amp; pick up meal plans, protein shakes, energy drinks &amp; gym foods. Fuel Untamed.</p>
   </div>
 </section>
 
