@@ -53,6 +53,19 @@
 .den-ask{display:block;text-align:center;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 16px;margin-top:12px}
 .den-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .den-chips span{border:1px solid #4ade80;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}
+.timeout-info{background:#03140a;padding:26px 16px 44px}
+.timeout-info h2{text-align:center;font-family:Anton,sans-serif;letter-spacing:2px;margin:0 0 6px;font-size:clamp(24px,4vw,38px)}
+.timeout-info h2 span{color:#facc15}
+.timeout-sub{text-align:center;color:#fef9c3;margin:0 auto 20px;max-width:760px;line-height:1.5}
+.timeout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.timeout-card{background:rgba(113,63,18,.28);border:1px solid #facc15;border-radius:16px;padding:18px;line-height:1.55}
+.timeout-card h3{margin:0 0 10px;font-size:20px}
+.timeout-card ul{list-style:none;margin:0;padding:0}
+.timeout-card li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid rgba(250,204,21,.25)}
+.timeout-card li:last-child{border-bottom:0}
+.timeout-card b{color:#fde68a;white-space:nowrap}
+.timeout-card .small{font-size:13px;color:#fef9c3}
+.timeout-ask{display:block;text-align:center;background:#ca8a04;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 16px;margin:18px auto 0;max-width:420px}
 </style>
 </head>
 <body>
@@ -282,7 +295,46 @@
       <span>🍱 Meal Plans — purchase &amp; pick up</span><span>🥤 Protein Shakes</span><span>⚡ Energy Drinks</span><span>🍎 Gym Foods &amp; Snacks</span><span>🛍️ Pickup Counter</span>
     </div>
     <nav class="gym-map" aria-label="Expanded gym layout"><span>🛎️ Front Desk</span><span>🏋️ Training Floor</span><span>🛍️ Pro Shop</span><span>🦁 UNTAMED Den</span><span class="new-wing">⏱️ TIME OUT — NEW</span></nav>
-    <p class="lions-caption">Trainers eat here 🍽️ Purchase &amp; pick up meal plans, protein shakes, energy drinks &amp; gym foods. Fuel Untamed.</p>
+    <p class="lions-caption">Trainers eat here 🍽️ Purchase &amp; pick up meal plans, protein shakes, energy drinks &amp; gym foods. Fuel Untamed. Scroll down for menu &amp; prices ↓</p>
+  </div>
+  <div class="timeout-info">
+    <h2>TIME OUT <span>MENU &amp; PRICES</span></h2>
+    <p class="timeout-sub">Meal plans, protein shakes, energy drinks &amp; high-protein snacks. Ask Coach KG to order &amp; arrange pickup — no online checkout here yet.</p>
+    <div class="timeout-grid">
+      <article class="timeout-card"><h3>🍱 Meal Plan Packages</h3><ul>
+        <li><span>Starter 5 — 5 meals</span><b>$64.99</b></li>
+        <li><span>Weekly 10 — 10 meals ⭐</span><b>$119.99</b></li>
+        <li><span>Athlete 15 — 15 meals</span><b>$169.99</b></li>
+        <li><span>Meal Plan Guide (digital)</span><b>$29.99</b></li>
+        <li><span>Guide + Weekly 10 Bundle</span><b>$139.99</b></li></ul>
+        <p class="small">Pickup by pre-order. Ask Coach KG for pickup days.</p></article>
+      <article class="timeout-card"><h3>🥤 Protein Shakes</h3><ul>
+        <li><span>Classic Whey</span><b>$7.99</b></li>
+        <li><span>Premium — banana + peanut butter</span><b>$9.99</b></li>
+        <li><span>Mass Builder</span><b>$11.99</b></li>
+        <li><span>Add-ons: extra scoop / creatine / collagen</span><b>+$2.00</b></li></ul></article>
+      <article class="timeout-card"><h3>⚡ Energy Drinks</h3><ul>
+        <li><span>Single energy drink (12–16 oz)</span><b>$3.49</b></li>
+        <li><span>2-pack deal</span><b>$6.49</b></li>
+        <li><span>Pre-workout shot / stick pack</span><b>$2.99</b></li></ul></article>
+      <article class="timeout-card"><h3>💪 High-Protein Snacks</h3><ul>
+        <li><span>Protein bar · ~20g</span><b>$3.49</b></li>
+        <li><span>Beef/turkey jerky · ~10–15g</span><b>$5.99</b></li>
+        <li><span>Protein chips · ~19g</span><b>$3.99</b></li>
+        <li><span>Greek yogurt cup · ~15g</span><b>$3.99</b></li>
+        <li><span>Cottage cheese cup · ~14g</span><b>$3.99</b></li>
+        <li><span>Tuna pouch · ~16g</span><b>$3.49</b></li>
+        <li><span>Hard-boiled eggs (2-pack) · ~12g</span><b>$3.49</b></li>
+        <li><span>Protein trail mix · ~10g</span><b>$4.49</b></li>
+        <li><span>RTD protein shake · ~30g</span><b>$4.99</b></li></ul>
+        <p class="small">Protein grams approximate — check the label.</p></article>
+      <article class="timeout-card"><h3>🔥 Bundles</h3><ul>
+        <li><span>Post-Workout — classic shake + protein bar</span><b>$10.99</b></li>
+        <li><span>Fuel Up — premium shake + jerky</span><b>$14.99</b></li>
+        <li><span>Grab &amp; Go — energy drink + protein chips</span><b>$6.99</b></li>
+        <li><span>Trainer Shift Pack — RTD shake + tuna + trail mix</span><b>$11.99</b></li></ul></article>
+    </div>
+    <a class="timeout-ask" href="mailto:untamedfitapp@gmail.com?subject=Time%20Out%20order%20%2F%20pickup%20question">Ask Coach KG to order →</a>
   </div>
 </section>
 
